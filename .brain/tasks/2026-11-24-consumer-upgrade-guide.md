@@ -42,9 +42,12 @@ Before deploying:
    Gmail) and `CRON_SECRET`. Pending: add the Resend DNS records in Cloudflare
    (DKIM TXT `resend._domainkey`, CNAME `send` → `send.forge.rmta.net`, CNAME
    `rsend` → `rsend-euw1.forge.rmta.net`, both DNS only, and TXT `_dmarc`
-   `v=DMARC1; p=none;`), verify the domain in Resend, then redeploy so the
-   env vars take effect. The root's Cloudflare Email Routing MX/SPF records are
-   untouched.
+   `v=DMARC1; p=none;`) — **done 2026-11-24**: records added in Cloudflare,
+   domain Verified in Resend (DKIM, SPF/send, rsend), production redeployed
+   from `ecac9fb`, and `/api/cron/email` now returns 401 without the secret.
+   The root's Cloudflare Email Routing MX/SPF records are untouched.
+   Remaining: opt operators in under Settings → Email and use "Send test
+   digest to me" (needs an operator sign-in).
 
 Deploy:
 
