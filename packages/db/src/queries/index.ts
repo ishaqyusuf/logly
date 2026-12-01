@@ -506,7 +506,6 @@ export async function getDashboardEventSummary(
       }
     : null;
   const [
-    totals,
     trend,
     names,
     previousNames,
@@ -517,18 +516,6 @@ export async function getDashboardEventSummary(
     mobilePlatformRows,
     mobileVersionRows,
   ] = await Promise.all([
-    db
-      .select({ count: sql<number>`count(*)::int` })
-      .from(analyticsEvents)
-      .innerJoin(
-        analyticsProjects,
-        eq(analyticsEvents.projectId, analyticsProjects.id),
-      )
-      .innerJoin(
-        analyticsOrganizations,
-        eq(analyticsProjects.organizationId, analyticsOrganizations.id),
-      )
-      .where(eventConditions(query)),
     db
       .select({
         date: sql<string>`to_char(date_trunc('day', ${analyticsEvents.occurredAt}), 'YYYY-MM-DD')`,
@@ -747,7 +734,7 @@ export async function getDashboardEventSummary(
   );
 
   return {
-    totalEvents: totals[0]?.count ?? 0,
+    totalEvents: names.reduce((total, row) => total + row.count, 0),
     geography: summarizeCountries(geographyRows),
     acquisition: {
       totalVisits: acquisitionRows.reduce((total, row) => total + row.count, 0),
@@ -862,7 +849,7 @@ export async function getDashboardEventFilterOptions(
     };
   }
   const rows = await db
-    .select({
+    .selectDistinct({
       project: analyticsProjects.slug,
       name: analyticsEvents.name,
       source: analyticsEvents.source,
@@ -942,6 +929,88 @@ export async function listDashboardGroups(query: {
   return { data: [...rows].slice(0, 50), hasMore: rows.length > 50 };
 }
 
+function dashboardProjectFilter(
+  projectSlug?: string,
+  organizationSlug?: string,
+) {
+  return and(
+    projectSlug ? eq(analyticsProjects.slug, projectSlug) : undefined,
+    organizationSlug
+      ? eq(analyticsOrganizations.slug, organizationSlug)
+      : undefined,
+  );
+}
+
+export async function listDashboardProjects(
+  projectSlug?: string,
+  organizationSlug?: string,
+) {
+  const db = getDatabase();
+  if (!db) return getDemoAnalytics().projects;
+  const projectFilter = dashboardProjectFilter(projectSlug, organizationSlug);
+  const startOfToday = new Date();
+  startOfToday.setUTCHours(0, 0, 0, 0);
+  const today = db
+    .select({
+      events: sql<number>`count(*)::int`.as("events"),
+      visitors:
+        sql<number>`count(distinct ${analyticsEvents.visitorKey})::int`.as(
+          "visitors",
+        ),
+    })
+    .from(analyticsEvents)
+    .where(
+      and(
+        eq(analyticsEvents.projectId, analyticsProjects.id),
+        gte(analyticsEvents.occurredAt, startOfToday),
+      ),
+    )
+    .as("today");
+  const projects = await db
+    .select({
+      id: analyticsProjects.id,
+      organizationId: analyticsOrganizations.id,
+      organizationSlug: analyticsOrganizations.slug,
+      slug: analyticsProjects.slug,
+      name: analyticsProjects.name,
+      allowedOrigins: analyticsProjects.allowedOrigins,
+      eventsToday: today.events,
+      visitorsToday: today.visitors,
+      lastEventAt: sql<Date | null>`(select latest.occurred_at from ${analyticsEvents} latest where latest.project_id = ${analyticsProjects.id} order by latest.occurred_at desc limit 1)`,
+    })
+    .from(analyticsProjects)
+    .innerJoin(
+      analyticsOrganizations,
+      eq(analyticsProjects.organizationId, analyticsOrganizations.id),
+    )
+    .innerJoinLateral(today, sql`true`)
+    .where(projectFilter)
+    .orderBy(analyticsProjects.name);
+  const trackingAlerts = await listTrackingAlertStates(
+    projects.map((project) => project.id),
+  );
+  return projects.map((project) => {
+    const lastEventAt = coerceDatabaseTimestamp(project.lastEventAt);
+    return {
+      id: project.id,
+      organizationId: project.organizationId,
+      organizationSlug: project.organizationSlug,
+      slug: project.slug,
+      name: project.name,
+      origin: project.allowedOrigins[0] ?? "Not configured",
+      status: lastEventAt
+        ? Date.now() - lastEventAt.getTime() < 24 * 60 * 60 * 1000
+          ? ("healthy" as const)
+          : ("quiet" as const)
+        : ("attention" as const),
+      eventsToday: project.eventsToday,
+      visitorsToday: project.visitorsToday,
+      lastEventAt: lastEventAt?.toISOString() ?? null,
+      trackingAlert: trackingAlerts.get(project.id),
+    };
+  });
+}
+
 export async function getDashboardData(
   projectSlug?: string,
   organizationSlug?: string,
@@ -1009,23 +1078,29 @@ export async function getDashboardData(
     organizationSlug,
     rangeStart,
   );
-  const projectFilter = and(
-    projectSlug ? eq(analyticsProjects.slug, projectSlug) : undefined,
-    organizationSlug
-      ? eq(analyticsOrganizations.slug, organizationSlug)
-      : undefined,
-  );
+  const projectFilter = dashboardProjectFilter(projectSlug, organizationSlug);
   const healthStart = new Date(Date.now() - 86_400_000).toISOString();
+  // An inactive project still has a last receipt outside the health window.
+  const latestReceipt = db
+    .select({
+      at: sql`max((select latest.received_at from ${analyticsEvents} latest
+      where latest.project_id = ${analyticsProjects.id}
+      order by latest.received_at desc limit 1))`,
+    })
+    .from(analyticsProjects)
+    .innerJoin(
+      analyticsOrganizations,
+      eq(analyticsProjects.organizationId, analyticsOrganizations.id),
+    )
+    .where(projectFilter);
   const [health] = await db
     .select({
-      recentEvents: sql<number>`count(*) filter (where ${analyticsEvents.receivedAt} >= ${healthStart})::int`,
-      lastReceivedAt: sql<
-        Date | string | null
-      >`max(${analyticsEvents.receivedAt})`,
+      recentEvents: sql<number>`count(*)::int`,
+      lastReceivedAt: sql<Date | string | null>`(${latestReceipt})`,
       averageLagSeconds: sql<
         number | null
-      >`avg(extract(epoch from (${analyticsEvents.receivedAt} - ${analyticsEvents.occurredAt}))) filter (where ${analyticsEvents.receivedAt} >= ${healthStart} and ${analyticsEvents.receivedAt} >= ${analyticsEvents.occurredAt})::float8`,
-      clockSkewEvents: sql<number>`count(*) filter (where ${analyticsEvents.receivedAt} >= ${healthStart} and ${analyticsEvents.occurredAt} > ${analyticsEvents.receivedAt})::int`,
+      >`avg(extract(epoch from (${analyticsEvents.receivedAt} - ${analyticsEvents.occurredAt}))) filter (where ${analyticsEvents.receivedAt} >= ${analyticsEvents.occurredAt})::float8`,
+      clockSkewEvents: sql<number>`count(*) filter (where ${analyticsEvents.occurredAt} > ${analyticsEvents.receivedAt})::int`,
     })
     .from(analyticsEvents)
     .innerJoin(
@@ -1036,7 +1111,12 @@ export async function getDashboardData(
       analyticsOrganizations,
       eq(analyticsProjects.organizationId, analyticsOrganizations.id),
     )
-    .where(projectFilter);
+    .where(
+      and(
+        projectFilter,
+        sql`${analyticsEvents.receivedAt} >= ${healthStart}::timestamptz`,
+      ),
+    );
   const [overview] = await db
     .select({
       uniqueVisitors: sql<number>`count(distinct ${analyticsEvents.visitorKey})::int`,
@@ -1098,32 +1178,7 @@ export async function getDashboardData(
     getOverviewTopEvents(db, projectFilter, { rangeStart, previousStart }),
   ]);
 
-  const startOfToday = new Date();
-  startOfToday.setUTCHours(0, 0, 0, 0);
-  const projects = await db
-    .select({
-      id: analyticsProjects.id,
-      organizationId: analyticsOrganizations.id,
-      organizationSlug: analyticsOrganizations.slug,
-      slug: analyticsProjects.slug,
-      name: analyticsProjects.name,
-      allowedOrigins: analyticsProjects.allowedOrigins,
-      eventsToday: sql<number>`count(${analyticsEvents.id}) filter (where ${gte(analyticsEvents.occurredAt, startOfToday)})::int`,
-      visitorsToday: sql<number>`count(distinct ${analyticsEvents.visitorKey}) filter (where ${gte(analyticsEvents.occurredAt, startOfToday)})::int`,
-      lastEventAt: sql<Date | null>`max(${analyticsEvents.occurredAt})`,
-    })
-    .from(analyticsProjects)
-    .innerJoin(
-      analyticsOrganizations,
-      eq(analyticsProjects.organizationId, analyticsOrganizations.id),
-    )
-    .leftJoin(
-      analyticsEvents,
-      eq(analyticsEvents.projectId, analyticsProjects.id),
-    )
-    .where(projectFilter)
-    .groupBy(analyticsProjects.id, analyticsOrganizations.id)
-    .orderBy(analyticsProjects.name);
+  const projects = await listDashboardProjects(projectSlug, organizationSlug);
   const organizations = await db
     .select({
       id: analyticsOrganizations.id,
@@ -1138,9 +1193,6 @@ export async function getDashboardData(
     )
     .groupBy(analyticsOrganizations.id)
     .orderBy(analyticsOrganizations.name);
-  const trackingAlerts = await listTrackingAlertStates(
-    projects.map((project) => project.id),
-  );
   return {
     mode: "database" as const,
     overview: {
@@ -1181,26 +1233,7 @@ export async function getDashboardData(
     },
     events,
     organizations,
-    projects: projects.map((project) => {
-      const lastEventAt = coerceDatabaseTimestamp(project.lastEventAt);
-      return {
-        id: project.id,
-        organizationId: project.organizationId,
-        organizationSlug: project.organizationSlug,
-        slug: project.slug,
-        name: project.name,
-        origin: project.allowedOrigins[0] ?? "Not configured",
-        status: lastEventAt
-          ? Date.now() - lastEventAt.getTime() < 24 * 60 * 60 * 1000
-            ? ("healthy" as const)
-            : ("quiet" as const)
-          : ("attention" as const),
-        eventsToday: project.eventsToday,
-        visitorsToday: project.visitorsToday,
-        lastEventAt: lastEventAt?.toISOString() ?? null,
-        trackingAlert: trackingAlerts.get(project.id),
-      };
-    }),
+    projects,
   };
 }
 

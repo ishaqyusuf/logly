@@ -149,3 +149,7 @@ kinds off is deleted.
 the idempotency claim. Neither table stores an email address; addresses are
 read from `user` at send time. No retention job yet: about one row per
 recipient per project per week.
+
+## Project receipt-time index (2026-12-01)
+
+`analytics_events_project_received_idx` indexes `(project_id, received_at)` for the collection-health receipt window and all-time latest receipt per project. Occurrence-time indexes continue to serve event-time reporting.

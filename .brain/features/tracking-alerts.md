@@ -37,8 +37,10 @@ Detects when a project's event volume drops far below normal or stops.
   `evaluateTrackingAlerts` before emailing transitions.
 - Frequency: at most once per project per 5 minutes, and only while someone
   uses the dashboard. Between checks, reads reuse stored state.
-- Cost per check: one claim upsert, one query of 8 indexed counts per claimed
-  project, then one or two small writes per project.
+- A stale evaluation runs four statements: the claim, eight indexed window counts
+  per project in one query, the open-alert list, and an atomic batch for state
+  and history. A fresh claim needs only its upsert. The batch checks the claim
+  timestamp before recording a transition.
 - Timeout: a read waits at most 1.5s for evaluation (the admin read client
   times out at 4s). On timeout or error the read continues with stored state,
   and the next stale read retries.

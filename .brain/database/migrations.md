@@ -153,3 +153,7 @@ chained to `0012_snapshot.json`). Verified in disposable schemas by
 `0013` apply in journal order there and in production) and not applied to
 production; `deploy:prepare` applies it at the coordinated release. The next
 free number is `0014`.
+
+## Project receipt-time index (2026-12-01)
+
+Migration 0014 adds a btree on project and receipt time. The transactional build limits lock acquisition to one second and the statement to five seconds. A timeout rolls the migration back and fails deployment preparation. The prior deployment can run with the index present. See the [plans, fixture write cost and route audit](../tasks/2026-12-01-api-query-audit/README.md).

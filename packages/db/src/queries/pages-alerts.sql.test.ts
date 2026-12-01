@@ -147,7 +147,7 @@ describe.skipIf(!runnable)("pages and tracking alerts SQL", () => {
     expect(report.pages.map((page) => page.route)).toEqual(["Home"]);
   });
 
-  test("opens, throttles, and resolves a tracking-quiet alert", async () => {
+  test("opens, throttles, updates, and resolves a tracking-quiet alert", async () => {
     const first = await evaluateTrackingAlerts(now, db);
     expect(first.evaluated).toBe(4);
     // A second read within five minutes claims nothing.
@@ -163,19 +163,31 @@ describe.skipIf(!runnable)("pages and tracking alerts SQL", () => {
     expect(states.get(projects["pg-small"] ?? "")?.status).toBe("low_volume");
     expect(states.get(projects["pg-small"] ?? "")?.openedAt).toBeNull();
 
-    // Traffic recovers; the next evaluation after the interval resolves it.
     const sqlClient = client as ReturnType<typeof postgres>;
+    await sqlClient`insert into analytics_events (project_id, event_id, name, source, occurred_at)
+      values (${projects["pg-busy"] ?? null}, gen_random_uuid(), 'tick', 'server', '2026-11-24T10:00Z')`;
+    const partialRecovery = new Date(now.getTime() + 6 * 60_000);
+    await evaluateTrackingAlerts(partialRecovery, db);
+    const open = await getTrackingAlertsReport({ project: "pg-busy" }, db);
+    expect(open?.history).toEqual([
+      expect.objectContaining({
+        severity: "drop",
+        openedAt: now.toISOString(),
+        resolvedAt: null,
+      }),
+    ]);
+
     await sqlClient`insert into analytics_events (project_id, event_id, name, source, occurred_at)
       select ${projects["pg-busy"] ?? null}, gen_random_uuid(), 'tick', 'server',
         '2026-11-24T10:00:00Z'::timestamptz + (n || ' seconds')::interval
       from generate_series(1, 30) n`;
-    const later = new Date(now.getTime() + 6 * 60_000);
+    const later = new Date(partialRecovery.getTime() + 6 * 60_000);
     expect((await evaluateTrackingAlerts(later, db)).evaluated).toBe(4);
     const report = await getTrackingAlertsReport({ project: "pg-busy" }, db);
     expect(report?.state.status).toBe("ok");
     expect(report?.history).toEqual([
       expect.objectContaining({
-        severity: "stopped",
+        severity: "drop",
         openedAt: now.toISOString(),
         resolvedAt: later.toISOString(),
         baselineEvents: 40,

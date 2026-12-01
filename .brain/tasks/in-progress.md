@@ -1,5 +1,9 @@
 # In Progress
 
+## API query audit — 2026-12-01
+
+The [route audit, measurements and SQL plans](2026-12-01-api-query-audit/README.md) cover collector, dashboard and auth handlers. Migration 0014 supports receipt-time health reads.
+
 ## Event catalog — 2026-11-24
 
 - Status: committed locally on `main` (`f4dc58f`), unreleased (feature 7 of
@@ -21,9 +25,8 @@
   and its checks pass. Browser QA on the local stack with an admin session:
   `/catalog`, the edit sheet (PUT 200), the funnel builder badge and hidden
   note, Events filter options without the hidden name, 375px width.
-- Follow-ups: `getDashboardEventFilterOptions` still reads every event row
-  of the project to list names (pre-existing, unbounded); switch it to the
-  catalog's skip scan. A daily per-name rollup if catalog reads slow down.
+- Event options now return distinct dimension tuples from SQL (2026-12-01).
+  A daily per-name rollup remains a follow-up if catalog reads slow down.
 
 ## Weekly email digest — 2026-11-24
 

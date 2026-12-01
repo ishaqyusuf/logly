@@ -273,6 +273,10 @@ export const analyticsEvents = pgTable(
       table.projectId,
       table.occurredAt,
     ),
+    index("analytics_events_project_received_idx").on(
+      table.projectId,
+      table.receivedAt,
+    ),
     index("analytics_events_project_name_idx").on(table.projectId, table.name),
     // Breakdown reads: name-filtered windows and JSON property containment.
     index("analytics_events_project_name_occurred_idx").on(
