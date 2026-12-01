@@ -16,6 +16,7 @@ import {
   ingestEventBatch,
   listDashboardEventPage,
   listDashboardGroups,
+  listDashboardProjects,
   listReleases,
   recordRelease,
   refreshTrackingAlerts,
@@ -244,7 +245,8 @@ export function createCollectorApp() {
     const project = context.req.query("project");
     const globallyAuthorized = Boolean(configured && bearer === configured);
     const projectAuthorized = Boolean(
-      project &&
+      !globallyAuthorized &&
+        project &&
         bearer &&
         (await verifyProjectCredential(project, bearer, "read")),
     );
@@ -547,11 +549,11 @@ export function createCollectorApp() {
     ),
   );
   app.get("/v1/dashboard/projects", async (context) => {
-    const data = await getDashboardData(
+    const data = await listDashboardProjects(
       context.req.query("project"),
       context.req.query("organization"),
     );
-    return context.json({ data: data.projects });
+    return context.json({ data });
   });
 
   return app;

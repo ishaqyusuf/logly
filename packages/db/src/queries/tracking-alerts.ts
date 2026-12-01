@@ -111,7 +111,7 @@ export async function evaluateTrackingAlerts(
   if (!recent) return { evaluated: 0 };
   const open = new Map(openAlerts.map((alert) => [alert.projectId, alert]));
 
-  for (const projectId of projectIds) {
+  const decisions = projectIds.map((projectId) => {
     const counts = byProject.get(projectId) ?? [];
     const observed = counts[0] ?? 0;
     const alert = open.get(projectId);
@@ -121,45 +121,46 @@ export async function evaluateTrackingAlerts(
       open: (alert?.severity as TrackingAlertSeverity | undefined) ?? null,
     });
     const { action } = decision;
-    if (action.type === "open") {
-      await db
-        .insert(analyticsTrackingAlerts)
-        .values({
-          projectId,
-          severity: action.severity,
-          openedAt: now,
-          observedEvents: observed,
-          baselineEvents: decision.baseline,
-        })
-        .onConflictDoNothing();
-    } else if (action.type === "update" && alert) {
-      await db
-        .update(analyticsTrackingAlerts)
-        .set({ severity: action.severity })
-        .where(eq(analyticsTrackingAlerts.id, alert.id));
-    } else if (action.type === "resolve" && alert) {
-      await db
-        .update(analyticsTrackingAlerts)
-        .set({ resolvedAt: now })
-        .where(
-          and(
-            eq(analyticsTrackingAlerts.id, alert.id),
-            isNull(analyticsTrackingAlerts.resolvedAt),
-          ),
-        );
-    }
-    await db
-      .update(analyticsTrackingAlertState)
-      .set({
-        status: decision.status,
-        observedEvents: observed,
-        baselineEvents: decision.baseline,
-        windowStart: recent.start,
-        windowEnd: recent.end,
-        evaluatedAt: now,
-      })
-      .where(eq(analyticsTrackingAlertState.projectId, projectId));
-  }
+    return {
+      project_id: projectId,
+      alert_id: alert?.id ?? null,
+      status: decision.status,
+      observed,
+      baseline: decision.baseline,
+      action: action.type,
+      severity: "severity" in action ? action.severity : null,
+    };
+  });
+
+  // Persist history only for claims this evaluation still owns. A single
+  // statement commits the state and its matching transition together.
+  await db.execute(sql`
+    with decisions as (
+      select * from jsonb_to_recordset(${JSON.stringify(decisions)}::jsonb) as d(
+        project_id uuid, alert_id uuid, status text, observed int, baseline int,
+        action text, severity text
+      )
+    ), applied as (
+      update analytics_tracking_alert_state s
+      set status = d.status, observed_events = d.observed, baseline_events = d.baseline,
+        window_start = ${recent.start.toISOString()}::timestamptz,
+        window_end = ${recent.end.toISOString()}::timestamptz
+      from decisions d
+      where s.project_id = d.project_id and s.evaluated_at = ${now.toISOString()}::timestamptz
+      returning d.*
+    ), opened as (
+      insert into analytics_tracking_alerts
+        (project_id, severity, opened_at, observed_events, baseline_events)
+      select project_id, severity, ${now.toISOString()}::timestamptz, observed, baseline
+      from applied where action = 'open'
+      on conflict do nothing
+    )
+    update analytics_tracking_alerts a
+    set severity = coalesce(d.severity, a.severity),
+        resolved_at = case when d.action = 'resolve' then ${now.toISOString()}::timestamptz end
+    from applied d
+    where a.id = d.alert_id and a.resolved_at is null and d.action in ('update', 'resolve')
+  `);
   return { evaluated: projectIds.length };
 }
 

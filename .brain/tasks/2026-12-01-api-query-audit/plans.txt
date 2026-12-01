@@ -1,0 +1,401 @@
+PostgreSQL 16.14 — EXPLAIN (ANALYZE, BUFFERS), synthetic fixtures.
+Each heading identifies one prepared application statement replayed in a rollback transaction.
+Query parameters came from the corresponding HTTP request. UUIDs belong to the fixture.
+
+
+Portfolio project statistics (before)
+
+Sort  (cost=26418.70..26418.76 rows=24 width=74) (actual time=252.502..252.508 rows=12 loops=1)
+  Sort Key: analytics_projects.name
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=2915, temp read=1779 written=1783
+  ->  GroupAggregate  (cost=23777.77..26418.15 rows=24 width=74) (actual time=210.413..252.487 rows=12 loops=1)
+        Group Key: analytics_projects.id, analytics_organizations.id
+        Buffers: shared hit=2915, temp read=1779 written=1783
+        ->  Sort  (cost=23777.77..24107.77 rows=132001 width=94) (actual time=206.046..241.376 rows=132002 loops=1)
+              Sort Key: analytics_projects.id, analytics_organizations.id, analytics_events.visitor_key
+              Sort Method: external merge  Disk: 14232kB
+              Buffers: shared hit=2915, temp read=1779 written=1783
+              ->  Hash Join  (cost=2.31..5781.96 rows=132001 width=94) (actual time=0.015..34.072 rows=132002 loops=1)
+                    Hash Cond: (analytics_projects.organization_id = analytics_organizations.id)
+                    Buffers: shared hit=2912
+                    ->  Hash Right Join  (cost=1.27..4700.16 rows=132001 width=87) (actual time=0.008..22.414 rows=132002 loops=1)
+                          Hash Cond: (analytics_events.project_id = analytics_projects.id)
+                          Buffers: shared hit=2911
+                          ->  Seq Scan on analytics_events  (cost=0.00..4230.01 rows=132001 width=52) (actual time=0.002..10.467 rows=132001 loops=1)
+                                Buffers: shared hit=2910
+                          ->  Hash  (cost=1.12..1.12 rows=12 width=51) (actual time=0.005..0.005 rows=12 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on analytics_projects  (cost=0.00..1.12 rows=12 width=51) (actual time=0.002..0.003 rows=12 loops=1)
+                                      Buffers: shared hit=1
+                    ->  Hash  (cost=1.02..1.02 rows=2 width=23) (actual time=0.004..0.004 rows=2 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on analytics_organizations  (cost=0.00..1.02 rows=2 width=23) (actual time=0.003..0.003 rows=2 loops=1)
+                                Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=21
+Planning Time: 0.200 ms
+Execution Time: 253.706 ms
+
+
+Portfolio project statistics (after)
+
+Sort  (cost=9979.01..9979.04 rows=12 width=74) (actual time=1.628..1.629 rows=12 loops=1)
+  Sort Key: analytics_projects.name
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=807
+  ->  Nested Loop  (cost=831.92..9978.80 rows=12 width=74) (actual time=0.234..1.603 rows=12 loops=1)
+        Buffers: shared hit=804
+        ->  Hash Join  (cost=1.04..2.26 rows=12 width=58) (actual time=0.017..0.021 rows=12 loops=1)
+              Hash Cond: (analytics_projects.organization_id = analytics_organizations.id)
+              Buffers: shared hit=2
+              ->  Seq Scan on analytics_projects  (cost=0.00..1.12 rows=12 width=51) (actual time=0.004..0.005 rows=12 loops=1)
+                    Buffers: shared hit=1
+              ->  Hash  (cost=1.02..1.02 rows=2 width=23) (actual time=0.005..0.005 rows=2 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on analytics_organizations  (cost=0.00..1.02 rows=2 width=23) (actual time=0.002..0.002 rows=2 loops=1)
+                          Buffers: shared hit=1
+        ->  Aggregate  (cost=830.88..830.89 rows=1 width=8) (actual time=0.127..0.127 rows=1 loops=12)
+              Buffers: shared hit=765
+              ->  Sort  (cost=828.87..829.54 rows=268 width=12) (actual time=0.109..0.115 rows=240 loops=12)
+                    Sort Key: analytics_events.visitor_key
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=765
+                    ->  Bitmap Heap Scan on analytics_events  (cost=15.17..818.06 rows=268 width=12) (actual time=0.020..0.067 rows=240 loops=12)
+                          Recheck Cond: ((project_id = analytics_projects.id) AND (occurred_at >= '2026-12-01 00:00:00+00'::timestamp with time zone))
+                          Heap Blocks: exact=702
+                          Buffers: shared hit=765
+                          ->  Bitmap Index Scan on analytics_events_project_occurred_idx  (cost=0.00..15.10 rows=268 width=0) (actual time=0.018..0.018 rows=240 loops=12)
+                                Index Cond: ((project_id = analytics_projects.id) AND (occurred_at >= '2026-12-01 00:00:00+00'::timestamp with time zone))
+                                Buffers: shared hit=63
+        SubPlan 1
+          ->  Limit  (cost=0.42..0.47 rows=1 width=8) (actual time=0.005..0.005 rows=1 loops=12)
+                Buffers: shared hit=37
+                ->  Index Only Scan Backward using analytics_events_project_occurred_idx on analytics_events latest  (cost=0.42..638.42 rows=12000 width=8) (actual time=0.004..0.004 rows=1 loops=12)
+                      Index Cond: (project_id = analytics_projects.id)
+                      Heap Fetches: 0
+                      Buffers: shared hit=37
+Planning:
+  Buffers: shared hit=471
+Planning Time: 1.519 ms
+Execution Time: 1.724 ms
+
+
+One project, event-option tuples (before)
+
+Nested Loop  (cost=153.29..3335.49 rows=11000 width=22) (actual time=0.690..6.700 rows=12000 loops=1)
+  Buffers: shared hit=2927
+  ->  Nested Loop  (cost=0.00..2.19 rows=1 width=19) (actual time=0.005..0.007 rows=1 loops=1)
+        Join Filter: (analytics_projects.organization_id = analytics_organizations.id)
+        Buffers: shared hit=2
+        ->  Seq Scan on analytics_projects  (cost=0.00..1.15 rows=1 width=35) (actual time=0.003..0.005 rows=1 loops=1)
+              Filter: (slug = 'p1'::text)
+              Rows Removed by Filter: 11
+              Buffers: shared hit=1
+        ->  Seq Scan on analytics_organizations  (cost=0.00..1.02 rows=2 width=16) (actual time=0.001..0.001 rows=1 loops=1)
+              Buffers: shared hit=1
+  ->  Bitmap Heap Scan on analytics_events  (cost=153.29..3213.30 rows=12000 width=35) (actual time=0.684..6.155 rows=12000 loops=1)
+        Recheck Cond: (project_id = analytics_projects.id)
+        Heap Blocks: exact=2909
+        Buffers: shared hit=2925
+        ->  Bitmap Index Scan on analytics_events_project_name_idx  (cost=0.00..150.29 rows=12000 width=0) (actual time=0.456..0.456 rows=12000 loops=1)
+              Index Cond: (project_id = analytics_projects.id)
+              Buffers: shared hit=16
+Planning:
+  Buffers: shared hit=218
+Planning Time: 0.598 ms
+Execution Time: 6.978 ms
+
+
+One project, event-option tuples (after)
+
+HashAggregate  (cost=3417.99..3419.27 rows=128 width=22) (actual time=9.628..9.636 rows=64 loops=1)
+  Group Key: analytics_events.name, analytics_events.source, analytics_events.platform
+  Batches: 1  Memory Usage: 40kB
+  Buffers: shared hit=2927
+  ->  Nested Loop  (cost=153.29..3335.49 rows=11000 width=22) (actual time=0.873..7.710 rows=12000 loops=1)
+        Buffers: shared hit=2927
+        ->  Nested Loop  (cost=0.00..2.19 rows=1 width=19) (actual time=0.011..0.017 rows=1 loops=1)
+              Join Filter: (analytics_projects.organization_id = analytics_organizations.id)
+              Buffers: shared hit=2
+              ->  Seq Scan on analytics_projects  (cost=0.00..1.15 rows=1 width=35) (actual time=0.008..0.013 rows=1 loops=1)
+                    Filter: (slug = 'p1'::text)
+                    Rows Removed by Filter: 11
+                    Buffers: shared hit=1
+              ->  Seq Scan on analytics_organizations  (cost=0.00..1.02 rows=2 width=16) (actual time=0.002..0.002 rows=1 loops=1)
+                    Buffers: shared hit=1
+        ->  Bitmap Heap Scan on analytics_events  (cost=153.29..3213.30 rows=12000 width=35) (actual time=0.860..7.125 rows=12000 loops=1)
+              Recheck Cond: (project_id = analytics_projects.id)
+              Heap Blocks: exact=2909
+              Buffers: shared hit=2925
+              ->  Bitmap Index Scan on analytics_events_project_name_idx  (cost=0.00..150.29 rows=12000 width=0) (actual time=0.603..0.604 rows=12000 loops=1)
+                    Index Cond: (project_id = analytics_projects.id)
+                    Buffers: shared hit=16
+Planning:
+  Buffers: shared hit=458
+Planning Time: 1.143 ms
+Execution Time: 9.706 ms
+
+
+One project, receipt health (before)
+
+Aggregate  (cost=3637.99..3638.01 rows=1 width=24) (actual time=4.058..4.059 rows=1 loops=1)
+  Buffers: shared hit=2927
+  ->  Nested Loop  (cost=153.29..3335.49 rows=11000 width=16) (actual time=0.633..3.555 rows=12000 loops=1)
+        Buffers: shared hit=2927
+        ->  Nested Loop  (cost=0.00..2.19 rows=1 width=16) (actual time=0.005..0.008 rows=1 loops=1)
+              Join Filter: (analytics_projects.organization_id = analytics_organizations.id)
+              Buffers: shared hit=2
+              ->  Seq Scan on analytics_projects  (cost=0.00..1.15 rows=1 width=32) (actual time=0.003..0.006 rows=1 loops=1)
+                    Filter: (slug = 'p1'::text)
+                    Rows Removed by Filter: 11
+                    Buffers: shared hit=1
+              ->  Seq Scan on analytics_organizations  (cost=0.00..1.02 rows=2 width=16) (actual time=0.001..0.001 rows=1 loops=1)
+                    Buffers: shared hit=1
+        ->  Bitmap Heap Scan on analytics_events  (cost=153.29..3213.30 rows=12000 width=32) (actual time=0.627..2.989 rows=12000 loops=1)
+              Recheck Cond: (project_id = analytics_projects.id)
+              Heap Blocks: exact=2909
+              Buffers: shared hit=2925
+              ->  Bitmap Index Scan on analytics_events_project_name_idx  (cost=0.00..150.29 rows=12000 width=0) (actual time=0.407..0.407 rows=12000 loops=1)
+                    Index Cond: (project_id = analytics_projects.id)
+                    Buffers: shared hit=16
+Planning:
+  Buffers: shared hit=27
+Planning Time: 0.210 ms
+Execution Time: 4.084 ms
+
+
+One project, receipt health (after)
+
+Aggregate  (cost=1412.57..1412.58 rows=1 width=24) (actual time=0.349..0.350 rows=1 loops=1)
+  Buffers: shared hit=130
+  InitPlan 2 (returns $1)
+    ->  Aggregate  (cost=2.65..2.66 rows=1 width=8) (actual time=0.077..0.077 rows=1 loops=1)
+          Buffers: shared hit=6
+          ->  Nested Loop  (cost=0.00..2.19 rows=1 width=16) (actual time=0.003..0.004 rows=1 loops=1)
+                Join Filter: (analytics_projects_1.organization_id = analytics_organizations_1.id)
+                Buffers: shared hit=2
+                ->  Seq Scan on analytics_projects analytics_projects_1  (cost=0.00..1.15 rows=1 width=32) (actual time=0.002..0.003 rows=1 loops=1)
+                      Filter: (slug = 'p1'::text)
+                      Rows Removed by Filter: 11
+                      Buffers: shared hit=1
+                ->  Seq Scan on analytics_organizations analytics_organizations_1  (cost=0.00..1.02 rows=2 width=16) (actual time=0.001..0.001 rows=1 loops=1)
+                      Buffers: shared hit=1
+          SubPlan 1
+            ->  Limit  (cost=0.42..0.46 rows=1 width=8) (actual time=0.071..0.071 rows=1 loops=1)
+                  Buffers: shared hit=4
+                  ->  Index Only Scan Backward using analytics_events_project_received_idx on analytics_events latest  (cost=0.42..450.42 rows=12000 width=8) (actual time=0.070..0.070 rows=1 loops=1)
+                        Index Cond: (project_id = analytics_projects_1.id)
+                        Heap Fetches: 0
+                        Buffers: shared hit=4
+  ->  Nested Loop  (cost=17.97..1401.22 rows=496 width=16) (actual time=0.045..0.200 rows=480 loops=1)
+        Buffers: shared hit=124
+        ->  Nested Loop  (cost=0.00..2.19 rows=1 width=16) (actual time=0.009..0.010 rows=1 loops=1)
+              Join Filter: (analytics_projects.organization_id = analytics_organizations.id)
+              Buffers: shared hit=2
+              ->  Seq Scan on analytics_projects  (cost=0.00..1.15 rows=1 width=32) (actual time=0.004..0.005 rows=1 loops=1)
+                    Filter: (slug = 'p1'::text)
+                    Rows Removed by Filter: 11
+                    Buffers: shared hit=1
+              ->  Seq Scan on analytics_organizations  (cost=0.00..1.02 rows=2 width=16) (actual time=0.004..0.004 rows=1 loops=1)
+                    Buffers: shared hit=1
+        ->  Bitmap Heap Scan on analytics_events  (cost=17.97..1393.61 rows=541 width=32) (actual time=0.034..0.168 rows=480 loops=1)
+              Recheck Cond: ((project_id = analytics_projects.id) AND (received_at >= '2026-11-30 12:00:00+00'::timestamp with time zone))
+              Heap Blocks: exact=117
+              Buffers: shared hit=122
+              ->  Bitmap Index Scan on analytics_events_project_received_idx  (cost=0.00..17.83 rows=541 width=0) (actual time=0.025..0.025 rows=480 loops=1)
+                    Index Cond: ((project_id = analytics_projects.id) AND (received_at >= '2026-11-30 12:00:00+00'::timestamp with time zone))
+                    Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=35
+Planning Time: 0.364 ms
+Execution Time: 0.389 ms
+
+
+Current event-name counts, also used for total after change (before)
+
+Sort  (cost=796.81..796.89 rows=32 width=20) (actual time=1.177..1.178 rows=32 loops=1)
+  Sort Key: (count(*)) DESC, analytics_events.name
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=144
+  ->  HashAggregate  (cost=795.61..796.01 rows=32 width=20) (actual time=1.164..1.166 rows=32 loops=1)
+        Group Key: analytics_events.name
+        Batches: 1  Memory Usage: 24kB
+        Buffers: shared hit=141
+        ->  Nested Loop  (cost=0.42..777.15 rows=3691 width=8) (actual time=0.020..0.870 rows=4033 loops=1)
+              Buffers: shared hit=141
+              ->  Nested Loop  (cost=0.00..2.19 rows=1 width=16) (actual time=0.005..0.007 rows=1 loops=1)
+                    Join Filter: (analytics_projects.organization_id = analytics_organizations.id)
+                    Buffers: shared hit=2
+                    ->  Seq Scan on analytics_projects  (cost=0.00..1.15 rows=1 width=32) (actual time=0.003..0.004 rows=1 loops=1)
+                          Filter: (slug = 'p1'::text)
+                          Rows Removed by Filter: 11
+                          Buffers: shared hit=1
+                    ->  Seq Scan on analytics_organizations  (cost=0.00..1.02 rows=2 width=16) (actual time=0.001..0.001 rows=1 loops=1)
+                          Buffers: shared hit=1
+              ->  Index Only Scan using analytics_events_project_name_occurred_idx on analytics_events  (cost=0.42..734.69 rows=4027 width=24) (actual time=0.014..0.691 rows=4033 loops=1)
+                    Index Cond: ((project_id = analytics_projects.id) AND (occurred_at >= '2026-11-24 00:00:00+00'::timestamp with time zone) AND (occurred_at <= '2026-12-01 00:00:00+00'::timestamp with time zone))
+                    Heap Fetches: 0
+                    Buffers: shared hit=139
+Planning:
+  Buffers: shared hit=25
+Planning Time: 0.204 ms
+Execution Time: 1.196 ms
+
+
+Current event-name counts, also used for total after change (after)
+
+Sort  (cost=796.81..796.89 rows=32 width=20) (actual time=1.843..1.845 rows=32 loops=1)
+  Sort Key: (count(*)) DESC, analytics_events.name
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=144
+  ->  HashAggregate  (cost=795.61..796.01 rows=32 width=20) (actual time=1.828..1.830 rows=32 loops=1)
+        Group Key: analytics_events.name
+        Batches: 1  Memory Usage: 24kB
+        Buffers: shared hit=141
+        ->  Nested Loop  (cost=0.42..777.15 rows=3691 width=8) (actual time=0.064..1.357 rows=4033 loops=1)
+              Buffers: shared hit=141
+              ->  Nested Loop  (cost=0.00..2.19 rows=1 width=16) (actual time=0.007..0.009 rows=1 loops=1)
+                    Join Filter: (analytics_projects.organization_id = analytics_organizations.id)
+                    Buffers: shared hit=2
+                    ->  Seq Scan on analytics_projects  (cost=0.00..1.15 rows=1 width=32) (actual time=0.004..0.006 rows=1 loops=1)
+                          Filter: (slug = 'p1'::text)
+                          Rows Removed by Filter: 11
+                          Buffers: shared hit=1
+                    ->  Seq Scan on analytics_organizations  (cost=0.00..1.02 rows=2 width=16) (actual time=0.001..0.001 rows=1 loops=1)
+                          Buffers: shared hit=1
+              ->  Index Only Scan using analytics_events_project_name_occurred_idx on analytics_events  (cost=0.42..734.69 rows=4027 width=24) (actual time=0.056..1.171 rows=4033 loops=1)
+                    Index Cond: ((project_id = analytics_projects.id) AND (occurred_at >= '2026-11-24 00:00:00+00'::timestamp with time zone) AND (occurred_at <= '2026-12-01 00:00:00+00'::timestamp with time zone))
+                    Heap Fetches: 0
+                    Buffers: shared hit=139
+Planning:
+  Buffers: shared hit=25
+Planning Time: 0.238 ms
+Execution Time: 1.870 ms
+
+
+Removed separate scalar count (before)
+
+Aggregate  (cost=286.72..286.73 rows=1 width=4) (actual time=0.621..0.622 rows=1 loops=1)
+  Buffers: shared hit=42
+  ->  Nested Loop  (cost=0.42..277.49 rows=3691 width=0) (actual time=0.058..0.521 rows=4033 loops=1)
+        Buffers: shared hit=42
+        ->  Nested Loop  (cost=0.00..2.19 rows=1 width=16) (actual time=0.005..0.006 rows=1 loops=1)
+              Join Filter: (analytics_projects.organization_id = analytics_organizations.id)
+              Buffers: shared hit=2
+              ->  Seq Scan on analytics_projects  (cost=0.00..1.15 rows=1 width=32) (actual time=0.003..0.004 rows=1 loops=1)
+                    Filter: (slug = 'p1'::text)
+                    Rows Removed by Filter: 11
+                    Buffers: shared hit=1
+              ->  Seq Scan on analytics_organizations  (cost=0.00..1.02 rows=2 width=16) (actual time=0.001..0.001 rows=1 loops=1)
+                    Buffers: shared hit=1
+        ->  Index Only Scan using analytics_events_project_occurred_idx on analytics_events  (cost=0.42..235.03 rows=4027 width=16) (actual time=0.052..0.345 rows=4033 loops=1)
+              Index Cond: ((project_id = analytics_projects.id) AND (occurred_at >= '2026-11-24 00:00:00+00'::timestamp with time zone) AND (occurred_at <= '2026-12-01 00:00:00+00'::timestamp with time zone))
+              Heap Fetches: 0
+              Buffers: shared hit=40
+Planning:
+  Buffers: shared hit=226
+Planning Time: 0.734 ms
+Execution Time: 0.639 ms
+
+
+Former individual alert insert (before)
+
+Insert on analytics_tracking_alerts  (cost=0.00..0.01 rows=0 width=0) (actual time=0.025..0.025 rows=0 loops=1)
+  Conflict Resolution: NOTHING
+  Tuples Inserted: 1
+  Conflicting Tuples: 0
+  Buffers: shared hit=7
+  ->  Result  (cost=0.00..0.01 rows=1 width=88) (actual time=0.013..0.013 rows=1 loops=1)
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.024 ms
+Trigger for constraint analytics_tracking_alerts_project_id_analytics_projects_id_fk: time=0.032 calls=1
+Execution Time: 0.062 ms
+
+
+Former individual state update (before)
+
+Update on analytics_tracking_alert_state  (cost=0.15..8.17 rows=0 width=0) (actual time=0.011..0.011 rows=0 loops=1)
+  Buffers: shared hit=5
+  ->  Index Scan using analytics_tracking_alert_state_pkey on analytics_tracking_alert_state  (cost=0.15..8.17 rows=1 width=70) (actual time=0.002..0.002 rows=1 loops=1)
+        Index Cond: (project_id = '7551a6d2-4d71-4b78-8bab-b749c6ed9fcf'::uuid)
+        Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=2
+Planning Time: 0.024 ms
+Trigger for constraint analytics_tracking_alert_state_project_id_analytics_projects_id: time=0.009 calls=1
+Execution Time: 0.026 ms
+
+
+Former individual severity change (before)
+
+Update on analytics_tracking_alerts  (cost=0.15..8.17 rows=0 width=0) (actual time=0.008..0.008 rows=0 loops=1)
+  Buffers: shared hit=5
+  ->  Index Scan using analytics_tracking_alerts_pkey on analytics_tracking_alerts  (cost=0.15..8.17 rows=1 width=38) (actual time=0.001..0.002 rows=1 loops=1)
+        Index Cond: (id = '5cbb9e5d-4290-41a1-9a3c-5fa95e200c74'::uuid)
+        Buffers: shared hit=2
+Planning Time: 0.015 ms
+Trigger for constraint analytics_tracking_alerts_project_id_analytics_projects_id_fk: time=0.022 calls=1
+Execution Time: 0.038 ms
+
+
+Former individual recovery update (before)
+
+Update on analytics_tracking_alerts  (cost=0.15..8.17 rows=0 width=0) (actual time=0.008..0.008 rows=0 loops=1)
+  Buffers: shared hit=8
+  ->  Index Scan using analytics_tracking_alerts_pkey on analytics_tracking_alerts  (cost=0.15..8.17 rows=1 width=14) (actual time=0.001..0.002 rows=1 loops=1)
+        Index Cond: (id = 'a2bdb3a5-a930-4523-a5ae-ad450eb1ed0b'::uuid)
+        Filter: (resolved_at IS NULL)
+        Buffers: shared hit=2
+Planning Time: 0.015 ms
+Trigger for constraint analytics_tracking_alerts_project_id_analytics_projects_id_fk: time=0.015 calls=1
+Execution Time: 0.026 ms
+
+
+Atomic state and history batch (after)
+
+Update on analytics_tracking_alerts a  (cost=20.86..28.93 rows=0 width=0) (actual time=0.114..0.114 rows=0 loops=1)
+  Buffers: shared hit=50
+  CTE applied
+    ->  Update on analytics_tracking_alert_state s  (cost=19.43..20.69 rows=1 width=318) (actual time=0.072..0.088 rows=12 loops=1)
+          Buffers: shared hit=37
+          ->  Hash Join  (cost=19.43..20.69 rows=1 width=318) (actual time=0.054..0.058 rows=12 loops=1)
+                Hash Cond: (d_1.project_id = s.project_id)
+                Buffers: shared hit=1
+                ->  Function Scan on jsonb_to_recordset d_1  (cost=0.00..1.00 rows=100 width=296) (actual time=0.025..0.028 rows=12 loops=1)
+                ->  Hash  (cost=19.38..19.38 rows=4 width=22) (actual time=0.023..0.023 rows=12 loops=1)
+                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                      Buffers: shared hit=1
+                      ->  Seq Scan on analytics_tracking_alert_state s  (cost=0.00..19.38 rows=4 width=22) (actual time=0.003..0.004 rows=12 loops=1)
+                            Filter: (evaluated_at = '2026-12-01 12:00:00+00'::timestamp with time zone)
+                            Buffers: shared hit=1
+  CTE opened
+    ->  Insert on analytics_tracking_alerts  (cost=0.00..0.02 rows=0 width=0) (actual time=0.054..0.054 rows=0 loops=1)
+          Conflict Resolution: NOTHING
+          Tuples Inserted: 2
+          Conflicting Tuples: 0
+          Buffers: shared hit=14
+          ->  CTE Scan on applied  (cost=0.00..0.02 rows=1 width=88) (actual time=0.020..0.025 rows=2 loops=1)
+                Filter: (action = 'open'::text)
+                Rows Removed by Filter: 10
+  ->  Nested Loop  (cost=0.15..8.21 rows=1 width=150) (actual time=0.082..0.099 rows=2 loops=1)
+        Buffers: shared hit=41
+        ->  CTE Scan on applied d  (cost=0.00..0.02 rows=1 width=184) (actual time=0.078..0.095 rows=2 loops=1)
+              Filter: (action = ANY ('{update,resolve}'::text[]))
+              Rows Removed by Filter: 10
+              Buffers: shared hit=37
+        ->  Index Scan using analytics_tracking_alerts_pkey on analytics_tracking_alerts a  (cost=0.15..8.17 rows=1 width=30) (actual time=0.001..0.001 rows=1 loops=2)
+              Index Cond: (id = d.alert_id)
+              Filter: (resolved_at IS NULL)
+              Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=46
+Planning Time: 0.209 ms
+Trigger for constraint analytics_tracking_alert_state_project_id_analytics_projects_id on analytics_tracking_alert_state: time=0.052 calls=12
+Trigger for constraint analytics_tracking_alerts_project_id_analytics_projects_id_fk on analytics_tracking_alerts: time=0.022 calls=2
+Trigger for constraint analytics_tracking_alerts_project_id_analytics_projects_id_fk on analytics_tracking_alerts: time=0.039 calls=2
+Execution Time: 0.315 ms
