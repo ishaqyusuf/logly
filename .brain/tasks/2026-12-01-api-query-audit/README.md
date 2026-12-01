@@ -94,3 +94,13 @@ Sequential scans on the two organizations, twelve projects and small state/confi
 ## Production baseline
 
 Vercel's production metrics for November 30 UTC grouped the collector under the route template `/v1/[...path]`: 481 invocations, 12,755 ms function CPU (26.5 CPU seconds per 1,000 calls), 1,154 ms p95 function duration, zero 5xx. The daily email cron recorded one invocation, 280 ms CPU, 1,284 ms duration and zero 5xx. This baseline aggregates ingestion and reads. A newly deployed revision has no matching full-day traffic window at release time. The pre-release read-only PostgreSQL check found all 13 existing journal hashes and estimated 26,091 events.
+
+## Production verification
+
+Local implementation `957957b` and release `934ea4e` have identical application, migration, and audit files. The release was committed directly against GitHub's existing main tip with an expected-parent check to exclude the previously committed local edit to the consumer upgrade guide. A full tree comparison found only that guide differed. The untracked local directory was outside both commits. [Production commit](https://github.com/ishaqyusuf/logly/commit/934ea4e76cb51473bf733d105000398e21b4364f)
+
+Vercel built main at `934ea4e` and logged migration success at 19:34:20 UTC on December 1. GitHub recorded successful production deployment 8206417664. The canonical alias resolved to Ready deployment `dpl_2xDpCggEavYJFaYcwYY6ePWpxj4U`. A read-only production database transaction matched all 14 journal entries to their committed timestamps and SQL hashes and verified the receipt index was ready and valid. [Vercel deployment](https://vercel.com/ishaqyusufs-projects/logly/2xDpCggEavYJFaYcwYY6ePWpxj4U)
+
+After promotion, the canonical health route returned 200 with the collector service payload. An anonymous project-list request returned 401. An existing signed-in browser session loaded a scoped seven-day Overview with stored event data and arrival health, then the Events page with its name summary and filter control. Authenticated production smoke used the dashboard session. The direct bearer-key cases were validated against the disposable fixture. [Production health](https://logly-chi.vercel.app/health)
+
+Workspace typecheck, lint, tests and production dashboard build passed. The separate disposable-database run passed all 86 database tests (363 assertions), and migration replay succeeded twice on a fresh database. The dashboard build reported its static routes and dynamic API routes; production traffic routing and scheduling were unchanged.
