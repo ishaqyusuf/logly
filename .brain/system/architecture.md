@@ -7,6 +7,8 @@ Record durable module and dependency boundaries.
 ## Boundaries
 
 - `apps/*` are deployable orchestration surfaces.
+- `apps/dashboard` is the only Next.js app. It uses Next.js 16.5.0 with React
+  19.2.7, Turbopack for development, and Webpack for production builds.
 - `packages/*` never import from apps.
 - `analytics-core` is framework-independent and browser-safe.
 - `analytics-next` owns React context and the same-origin route adapter.

@@ -470,3 +470,13 @@ Evidence: [Vercel runtime optimization](../.brain/tasks/2026-11-14-vercel-runtim
   the coordinated 8-feature release.
 
 Evidence: [funnel builder](../.brain/features/funnels.md).
+
+## Dashboard framework upgrade — 2026-12-02
+
+- [x] Upgrade the dashboard from Next.js 16.3.3 to 16.5.0 with Bun.
+- [x] Verify the dashboard resolves 16.5.0 after a frozen Bun install. Workspace
+  typecheck, lint and tests passed. The database suite also passed with its
+  disposable PostgreSQL fixtures enabled (86 tests).
+- [x] Force the Webpack production build and compare route classifications
+  with 16.3.3. The local server returned 200 for health and sign-in and
+  redirected unauthenticated Overview requests to sign-in with HTTP 307.
