@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { formatDistanceToNowStrict } from "date-fns";
 import { Activity, Radio } from "lucide-react";
 import Link from "next/link";
+import { prefetchGlobalSheets } from "@/components/sheets/global-sheets-provider";
 import { useEventParams } from "@/hooks/use-event-params";
 import { isLiveSessionExpired, liveEventsQuery } from "@/lib/live-events-query";
 
@@ -62,6 +63,8 @@ export function LiveEvents({
         {eventsQuery.data.data.map((event) => (
           <button
             key={event.id}
+            onMouseEnter={prefetchGlobalSheets}
+            onFocus={prefetchGlobalSheets}
             type="button"
             onClick={() =>
               void setParams({ eventId: event.id, eventType: "details" })

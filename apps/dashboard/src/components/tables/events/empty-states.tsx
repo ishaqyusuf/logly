@@ -3,7 +3,7 @@
 import {
   EmptyState as CoreEmptyState,
   NoResults as CoreNoResults,
-} from "@/components/tables/core";
+} from "@/components/tables/core/empty-states";
 import { useEventFilterParams } from "@/hooks/use-event-filter-params";
 
 export function EmptyState() {

@@ -2,19 +2,26 @@
 
 import { Button } from "@logly/ui/button";
 import type { AnalyticsEventRow } from "@logly/utils";
+import { AnimatePresence } from "framer-motion";
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
-import { BottomBar as CoreBottomBar } from "@/components/tables/core";
+import { BottomBar as CoreBottomBar } from "@/components/tables/core/bottom-bar";
 
-export function BottomBar({
-  selected,
-  onClear,
-}: {
+type BottomBarProps = {
   selected: AnalyticsEventRow[];
   onClear: () => void;
-}) {
+};
+
+export function BottomBar(props: BottomBarProps) {
+  return (
+    <AnimatePresence>
+      {props.selected.length > 0 && <SelectionActions {...props} />}
+    </AnimatePresence>
+  );
+}
+
+function SelectionActions({ selected, onClear }: BottomBarProps) {
   const [copied, setCopied] = useState(false);
-  if (!selected.length) return null;
   const copy = async () => {
     await navigator.clipboard.writeText(JSON.stringify(selected, null, 2));
     setCopied(true);

@@ -3,19 +3,27 @@
 import { Button } from "@logly/ui/button";
 import { LogOut } from "lucide-react";
 import { useState } from "react";
-import { signOut } from "@/lib/auth-client";
+
+function prefetchAuthClient() {
+  void import("@/lib/auth-client").catch(() => {});
+}
 
 export function SignOutButton({ label }: { label: string }) {
   const [isPending, setIsPending] = useState(false);
 
   async function handleSignOut() {
     setIsPending(true);
-    const result = await signOut();
-    if (result.error) {
+    try {
+      const { signOut } = await import("@/lib/auth-client");
+      const result = await signOut();
+      if (result.error) {
+        setIsPending(false);
+        return;
+      }
+      window.location.href = "/sign-in";
+    } catch {
       setIsPending(false);
-      return;
     }
-    window.location.href = "/sign-in";
   }
 
   return (
@@ -23,6 +31,8 @@ export function SignOutButton({ label }: { label: string }) {
       aria-label={`Sign out ${label}`}
       className="h-9 w-9 rounded-full border bg-white p-0 text-xs font-semibold text-[#6f6b63]"
       disabled={isPending}
+      onFocus={prefetchAuthClient}
+      onMouseEnter={prefetchAuthClient}
       onClick={handleSignOut}
       title={`Sign out ${label}`}
       type="button"

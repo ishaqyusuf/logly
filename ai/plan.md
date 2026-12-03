@@ -1,5 +1,10 @@
 # Implementation Plan
 
+## Dashboard cold-load JavaScript — 2026-12-03
+
+Measure production route loads, defer interaction-only modules, and verify
+keyboard, pointer and direct URL activation. The [benchmark report](../.brain/tasks/2026-12-03-dashboard-cold-load.md) records scope and results.
+
 ## Generic group analytics — 2026-10-01
 
 - [x] Implement SDK context, generic groups, collector/storage and Events filters.

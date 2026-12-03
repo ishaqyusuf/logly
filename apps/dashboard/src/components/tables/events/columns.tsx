@@ -9,6 +9,7 @@ import { CircleDot, Server, UserRound } from "lucide-react";
 import { DeprecatedBadge } from "@/components/event-catalog/deprecated-events";
 import { formatCountry } from "@/lib/country-display";
 import { ActionsMenu } from "./actions-menu";
+import { prefetchBottomBar } from "./prefetch-bottom-bar";
 
 export const columns: ColumnDef<AnalyticsEventRow>[] = [
   {
@@ -26,6 +27,8 @@ export const columns: ColumnDef<AnalyticsEventRow>[] = [
         onCheckedChange={(value) =>
           table.toggleAllPageRowsSelected(Boolean(value))
         }
+        onMouseEnter={prefetchBottomBar}
+        onFocus={prefetchBottomBar}
         aria-label="Select all"
       />
     ),
@@ -33,6 +36,8 @@ export const columns: ColumnDef<AnalyticsEventRow>[] = [
       <Checkbox
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(Boolean(value))}
+        onMouseEnter={prefetchBottomBar}
+        onFocus={prefetchBottomBar}
         aria-label="Select event"
       />
     ),
