@@ -4,6 +4,7 @@ import { Badge } from "@logly/ui/badge";
 import type { AnalyticsProjectSummary } from "@logly/utils";
 import { formatDistanceToNowStrict } from "date-fns";
 import { ArrowUpRight, Globe2, Radio } from "lucide-react";
+import { prefetchGlobalSheets } from "@/components/sheets/global-sheets-provider";
 import { useProjectParams } from "@/hooks/use-project-params";
 
 const bars = [28, 42, 35, 58, 51, 66, 61, 77, 69, 84];
@@ -20,6 +21,8 @@ export function ProjectsGrid({
         <button
           type="button"
           key={project.id}
+          onMouseEnter={prefetchGlobalSheets}
+          onFocus={prefetchGlobalSheets}
           onClick={() =>
             void setParams({ projectId: project.id, projectType: "details" })
           }

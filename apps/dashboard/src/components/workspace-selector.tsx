@@ -16,6 +16,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type FormEvent, useEffect, useRef, useState } from "react";
+import { prefetchGlobalSheets } from "@/components/sheets/global-sheets-provider";
 import { resolveProjectWorkspace } from "@/lib/project-workspace";
 
 function isTrackingAlertOpen(status?: string) {
@@ -278,6 +279,8 @@ export function WorkspaceSelector({
               ) : null}
             </div>
             <Link
+              onMouseEnter={prefetchGlobalSheets}
+              onFocus={prefetchGlobalSheets}
               href={
                 (activeOrganization
                   ? `/settings?organization=${activeOrganization.slug}&projectType=create`

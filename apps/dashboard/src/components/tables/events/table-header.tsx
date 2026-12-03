@@ -14,6 +14,7 @@ import { HorizontalPagination } from "@/components/horizontal-pagination";
 import { DraggableHeader } from "@/components/tables/draggable-header";
 import { ResizeHandle } from "@/components/tables/resize-handle";
 import { useEventFilterParams } from "@/hooks/use-event-filter-params";
+import { prefetchBottomBar } from "./prefetch-bottom-bar";
 
 const NON_REORDERABLE = new Set(["select", "event", "actions"]);
 const SORT_FIELDS: Record<string, string> = {
@@ -133,6 +134,8 @@ function HeaderContent({
     return (
       <input
         type="checkbox"
+        onMouseEnter={prefetchBottomBar}
+        onFocus={prefetchBottomBar}
         aria-label="Select all events"
         checked={header.getContext().table.getIsAllPageRowsSelected()}
         onChange={(event) =>

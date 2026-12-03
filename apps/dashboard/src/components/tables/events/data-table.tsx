@@ -14,19 +14,25 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { AnimatePresence } from "framer-motion";
+import dynamic from "next/dynamic";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { EventHeader } from "@/components/event-header";
+import { prefetchGlobalSheets } from "@/components/sheets/global-sheets-provider";
 import { VirtualRow } from "@/components/tables/core/virtual-row";
 import { useEventFilterParams } from "@/hooks/use-event-filter-params";
 import { useEventParams } from "@/hooks/use-event-params";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
 import { useTableDnd } from "@/hooks/use-table-dnd";
 import { useTableSettings } from "@/hooks/use-table-settings";
-import { BottomBar } from "./bottom-bar";
+
 import { columns } from "./columns";
 import { EmptyState, NoResults } from "./empty-states";
 import { DataTableHeader } from "./table-header";
+
+const BottomBar = dynamic(
+  () => import("./bottom-bar").then((module) => module.BottomBar),
+  { ssr: false },
+);
 
 const NON_CLICKABLE_COLUMNS = new Set(["select", "actions"]);
 const COLUMN_IDS = columns
@@ -54,6 +60,7 @@ export function DataTable({
   const parentRef = useRef<HTMLDivElement>(null);
   const { filter, hasFilters } = useEventFilterParams();
   const { setParams } = useEventParams();
+  const [selectionUsed, setSelectionUsed] = useState(false);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const {
     columnVisibility,
@@ -135,7 +142,10 @@ export function DataTable({
     enableRowSelection: true,
     enableColumnResizing: true,
     columnResizeMode: "onChange",
-    onRowSelectionChange: setRowSelection,
+    onRowSelectionChange: (update) => {
+      setSelectionUsed(true);
+      setRowSelection(update);
+    },
     onColumnVisibilityChange: setColumnVisibility,
     onColumnSizingChange: setColumnSizing,
     onColumnOrderChange: setColumnOrder,
@@ -219,6 +229,8 @@ export function DataTable({
               <Table className="min-w-[900px]">
                 <DataTableHeader table={table} containerRef={parentRef} />
                 <TableBody
+                  onMouseEnter={prefetchGlobalSheets}
+                  onFocus={prefetchGlobalSheets}
                   className="relative block"
                   style={{ height: rowVirtualizer.getTotalSize() }}
                 >
@@ -250,16 +262,14 @@ export function DataTable({
               </div>
             )}
           </div>
-          <AnimatePresence>
-            {Object.keys(rowSelection).length > 0 && (
-              <BottomBar
-                selected={table
-                  .getSelectedRowModel()
-                  .rows.map((row) => row.original)}
-                onClear={() => setRowSelection({})}
-              />
-            )}
-          </AnimatePresence>
+          {selectionUsed && (
+            <BottomBar
+              selected={table
+                .getSelectedRowModel()
+                .rows.map((row) => row.original)}
+              onClear={() => setRowSelection({})}
+            />
+          )}
         </div>
       )}
     </div>
