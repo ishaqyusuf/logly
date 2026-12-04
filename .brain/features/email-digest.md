@@ -83,6 +83,11 @@ opened and resolved between two runs gets only the recovered email.
 - Unsubscribe tokens are HMAC-SHA256 over `u1.<subscription id>.<kind>` with a
   key derived from `BETTER_AUTH_SECRET`; rotating that secret revokes links.
 
+## Related
+
+- [Portfolio reports](portfolio-reports.md): one cross-project report on a
+  daily, weekly or monthly schedule, sent by the same cron and transport.
+
 ## Follow-ups
 
 - Hourly cron on a Pro plan for faster alert emails.

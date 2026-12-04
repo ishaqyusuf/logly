@@ -416,3 +416,21 @@ totals: { users } }`.
 - Users are per-project `visitorKey`s, so rates are lower bounds. See
   `../features/retention.md` and ADR 0017. Deploy markers map onto cohorts
   with `groupReleasesByCohort`.
+
+### Portfolio reports — 2026-12-04 (local, unreleased)
+
+Types live in `packages/utils/src/reports.ts`. See `../features/portfolio-reports.md`.
+
+- `ReportSchedule`:
+  - Fields: `{ id, enabled, cadence: "daily"|"weekly"|"monthly", dayOfWeek (1–7), sendHour (0–23 local), timezone (IANA), organizationSlug|null, recipientUserIds[], sections: { attention, movers, releases, pages }, excludedProjectSlugs[], nextRunAt|null, updatedAt }`.
+  - `nextRunAt` is the first cron run at or after the next send time. It is null when the schedule is off or has no recipients.
+- `ReportScheduleUpdate`: any subset of the editable fields. `sections`, when present, must include all four booleans.
+- `ReportSettingsResponse`: `{ schedule, operators: [{ id, name, role, isSelf }], sending: { enabled, reason|null }, cron: { schedule, hourly } }`. It never includes email addresses.
+- `PortfolioReport`:
+  - `{ cadence, timezone, period: { start, end, label }, previousPeriod, scope: { organizationSlug|null, name }, totals: { visitors, previousVisitors, events, previousEvents, projects, attention, releases }, projects[] }`.
+  - `totals` leave out excluded projects.
+- `PortfolioProjectRow`:
+  - Fields: `{ slug, name, organizationSlug, organizationName, surface: "web"|"mobile"|"mixed"|"none", visitors, previousVisitors, events, previousEvents, dailyVisitors[14], health: "collecting"|"quiet"|"stopped"|"idle", lastEventAt|null, alert: { kind, openedAt }|null, topMover: { name, current, previous }|null, latestRelease: { version, deployedAt }|null, excluded }`.
+  - `latestRelease` is the latest release deployed within the period.
+  - `health`: an open stopped alert gives `stopped`; an open dropped alert gives `quiet`; an event in the last 24 h gives `collecting`; otherwise `idle`.
+- `ReportDelivery`: `{ periodKey, periodLabel, cadence, sentAt, recipients, delivered, failed }`.

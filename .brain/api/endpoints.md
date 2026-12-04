@@ -167,3 +167,32 @@ Dashboard route handlers (feature 8, [ADR 0020](../decisions/0020-email-channel-
   one-click) unsubscribes. 400 page for an invalid token.
 
 All are request-rendered (`ƒ`). No collector (`/v1`) contract changes.
+
+## Portfolio reports — 2026-12-04 (local, unreleased)
+
+Dashboard route handlers. See `../features/portfolio-reports.md` and [ADR 0021](../decisions/0021-portfolio-reports-scheduled-cross-project-email.md). Shapes are in `contracts.md`.
+
+- `GET /api/reports` (admin session): returns `ReportSettingsResponse`. The first call creates the switched-off workspace schedule.
+- `PUT /api/reports` (admin session and trusted same origin):
+  - Body: a `ReportScheduleUpdate`, at most 8 KB, with no unknown fields.
+  - Returns 200 with the `ReportSchedule`.
+  - 400 for validation errors, an unknown organization (`{ error }`), unknown recipients (`{ error, userIds }`) or unknown projects (`{ error, slugs }`).
+  - 403 for a cross-origin request; 413 when the body is too large.
+- `GET /api/reports/portfolio?cadence=&organization=&sections=` (admin session):
+  - Returns the `PortfolioReport` for the last complete period, for the saved schedule with optional overrides.
+  - `organization=all` (or empty) means every project.
+  - 404 for an unknown organization.
+- `GET /api/reports/preview?cadence=&organization=&sections=&format=text` (admin session):
+  - Returns the rendered HTML, with a restrictive CSP and the `X-Report-Subject` header, or the text version (`Subject: …\n\n<text>`).
+  - The email has no unsubscribe link.
+- `POST /api/reports/test` (admin session and same origin):
+  - Sends the saved report, marked `[Test]` and not recorded, to the signed-in admin only.
+  - 409 `{ error, reason }` when sending is disabled; 502 when the provider rejects it.
+- `GET /api/reports/history` (admin session): returns `ReportDelivery[]`, the last 20 periods.
+- `GET|POST /api/reports/unsubscribe?token=<signed>` (public, exempt from the proxy):
+  - GET renders an inert confirmation form.
+  - POST (form or RFC 8058 one-click) removes the recipient.
+  - Returns a 400 page for an invalid token.
+- `GET /api/cron/email` now also returns `reports: { status, reason?, sent, failed, schedules, truncated }`.
+
+All are request-rendered (`ƒ`). Unauthorized requests get 401 (the auth check fails closed). There are no collector (`/v1`) changes and no `vercel.json` change.

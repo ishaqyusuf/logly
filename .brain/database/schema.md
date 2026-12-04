@@ -153,3 +153,49 @@ recipient per project per week.
 ## Project receipt-time index (2026-12-01)
 
 `analytics_events_project_received_idx` indexes `(project_id, received_at)` for the collection-health receipt window and all-time latest receipt per project. Occurrence-time indexes continue to serve event-time reporting.
+
+## Portfolio reports — 2026-12-04 (local, unreleased)
+
+See `../features/portfolio-reports.md` and ADR 0021.
+
+`analytics_report_schedules`:
+
+- Columns:
+  - `id` uuid PK
+  - `key` text, default `'portfolio'`, unique `analytics_report_schedules_key_idx`; one workspace row
+  - `enabled`
+  - `cadence` (`daily`|`weekly`|`monthly`)
+  - `day_of_week` (1–7, Monday = 1)
+  - `send_hour` (0–23, local)
+  - `timezone` (IANA, default `UTC`)
+  - `organization_id` (FK, `on delete set null`; null = every project)
+  - `sections` jsonb (`{attention, movers, releases, pages}`)
+  - `excluded_project_ids` uuid[] (default `{}`, at most 50; deleted projects drop out at read time)
+  - `created_by` (FK `user.id`, `on delete set null`)
+  - `created_at`, `updated_at`
+- Check constraints on cadence, day and hour.
+
+`analytics_report_recipients`:
+
+- Columns: `schedule_id` (FK, cascade), `user_id` (FK `user.id`, cascade), `created_at`.
+- Primary key `(schedule_id, user_id)`.
+- Banned operators are skipped at read time.
+
+`analytics_report_sends`:
+
+- Columns:
+  - `id` uuid PK
+  - `schedule_id` (FK, cascade)
+  - `period_key` (`daily:YYYY-MM-DD`, `weekly:<local Monday>`, `monthly:YYYY-MM`)
+  - `cadence`
+  - `period_label`
+  - `user_id` (FK `user.id`, cascade)
+  - `status` (`sending`|`sent`|`failed`|`rejected`)
+  - `attempts`
+  - `provider_message_id`
+  - `error` (≤ 300 chars)
+  - `claimed_at`, `sent_at`, `created_at`
+- Unique `analytics_report_sends_unique_idx (schedule_id, period_key, user_id)` is the idempotency claim.
+- `analytics_report_sends_schedule_claimed_idx (schedule_id, claimed_at)` serves delivery history.
+
+None of these tables stores an email address. The portfolio read model uses the existing `(project_id, occurred_at)` event index, so there is no new event index. There is no retention job yet: about one send row per recipient per period.
