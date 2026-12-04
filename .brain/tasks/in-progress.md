@@ -1,5 +1,24 @@
 # In Progress
 
+## Dashboard redesign and portfolio reports workshop — 2026-12-04
+
+- Status: workshop published, waiting for the owner's pick; no product code
+  changed yet.
+- Review: `https://workshop.localhost/logly/dashboard/shell-redesign` with
+  01 Studio (refined current brand, labeled sidebar), 02 Ledger (Midday
+  monochrome, icon rail, recommended) and 03 Command (top tabs, dark-first).
+  Each covers Overview, Pages as a full Midday core table, and the new
+  Reports screen at desktop and 390px.
+- Findings for implementation: `components/tables/core` is a trimmed Midday
+  copy (no sticky-column, table-scroll, draggable or resizable header pieces);
+  Pages, Versions, Catalog, Funnel results, Retention and Settings → Email
+  still render hand-built tables.
+- Portfolio reports (cross-project email, daily/weekly/monthly, scope,
+  recipients, sections) extend the email digest. `analytics_email_sends`
+  requires `project_id`, so a portfolio send needs a migration. The Hobby
+  cron runs once daily at 07:00 UTC, so a user-chosen delivery time needs an
+  hourly scheduler (Pro plan or external trigger).
+
 ## API query audit — 2026-12-01
 
 The [route audit, measurements and SQL plans](2026-12-01-api-query-audit/README.md) cover collector, dashboard and auth handlers. Migration 0014 supports receipt-time health reads.
