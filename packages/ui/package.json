@@ -54,6 +54,10 @@
       "types": "./dist/native-select.d.ts",
       "import": "./dist/native-select.js"
     },
+    "./switch": {
+      "types": "./dist/switch.d.ts",
+      "import": "./dist/switch.js"
+    },
     "./field": {
       "types": "./dist/field.d.ts",
       "import": "./dist/field.js"
