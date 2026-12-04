@@ -7,6 +7,7 @@ const PUBLIC_PATHS = [
   "/api/auth",
   "/api/cron/",
   "/api/email/unsubscribe",
+  "/api/reports/unsubscribe",
   "/_next",
   "/favicon",
 ];
