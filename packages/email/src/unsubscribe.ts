@@ -53,3 +53,46 @@ export function verifyUnsubscribeToken(
     return null;
   return { subscriptionId, kind };
 }
+
+// --- Portfolio reports -------------------------------------------------------
+
+export type ReportUnsubscribeClaim = { scheduleId: string; userId: string };
+
+const REPORT_VERSION = "r1";
+
+/**
+ * Report unsubscribe links name a schedule and an operator id (base64url;
+ * Better Auth ids are not UUIDs), never an address. Same key as above.
+ */
+export function createReportUnsubscribeToken(
+  key: Buffer,
+  claim: ReportUnsubscribeClaim,
+) {
+  const payload = `${REPORT_VERSION}.${claim.scheduleId}.${Buffer.from(claim.userId).toString("base64url")}`;
+  return `${payload}.${sign(key, payload)}`;
+}
+
+export function verifyReportUnsubscribeToken(
+  key: Buffer,
+  token: string | null | undefined,
+): ReportUnsubscribeClaim | null {
+  if (!token || token.length > 300) return null;
+  const parts = token.split(".");
+  if (parts.length !== 4) return null;
+  const [version, scheduleId, encodedUser, signature] = parts as [
+    string,
+    string,
+    string,
+    string,
+  ];
+  if (version !== REPORT_VERSION || !UUID.test(scheduleId)) return null;
+  if (!/^[A-Za-z0-9_-]{1,270}$/.test(encodedUser)) return null;
+  const expected = Buffer.from(
+    sign(key, `${version}.${scheduleId}.${encodedUser}`),
+  );
+  const actual = Buffer.from(signature);
+  if (actual.length !== expected.length || !timingSafeEqual(actual, expected))
+    return null;
+  const userId = Buffer.from(encodedUser, "base64url").toString("utf8");
+  return userId ? { scheduleId, userId } : null;
+}

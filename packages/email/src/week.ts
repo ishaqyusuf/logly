@@ -26,7 +26,8 @@ export function isValidTimeZone(timeZone: string) {
   }
 }
 
-function localParts(instant: Date, timeZone: string) {
+/** Wall-clock parts of `instant` in `timeZone`; weekday 0 = Monday. */
+export function localParts(instant: Date, timeZone: string) {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone,
     hourCycle: "h23",
@@ -65,8 +66,11 @@ function zoneOffset(instant: Date, timeZone: string) {
   return asUtc - Math.floor(instant.getTime() / 1000) * 1000;
 }
 
-/** UTC instant of local midnight on the given UTC-encoded calendar day. */
-function localMidnight(calendarDay: number, timeZone: string) {
+/**
+ * UTC instant of the local wall time encoded as a UTC timestamp (a calendar
+ * day, optionally plus hours), e.g. local midnight of a UTC-encoded day.
+ */
+export function localMidnight(calendarDay: number, timeZone: string) {
   let guess = calendarDay - zoneOffset(new Date(calendarDay), timeZone);
   // One correction handles a DST change between the guess and the answer.
   guess = calendarDay - zoneOffset(new Date(guess), timeZone);

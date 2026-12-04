@@ -18,6 +18,7 @@ export * from "./event-catalog";
 export * from "./event-context";
 export * from "./pages";
 export * from "./releases";
+export * from "./reports";
 export * from "./retention";
 export * from "./tracking-alerts";
 export type AnalyticsEventRow = ActorReadContext & {

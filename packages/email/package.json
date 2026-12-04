@@ -11,6 +11,9 @@
     "test": "bun test src",
     "typecheck": "tsc --noEmit"
   },
+  "dependencies": {
+    "@logly/utils": "workspace:*"
+  },
   "devDependencies": {
     "@types/bun": "latest",
     "@types/node": "^25.2.3",

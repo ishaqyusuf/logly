@@ -530,3 +530,115 @@ export const analyticsEmailSends = pgTable(
     ),
   ],
 );
+
+/**
+ * Portfolio report schedules (cross-project scheduled email). One row per
+ * `key`; the dashboard uses the single `portfolio` schedule. A null
+ * organization means every project. Excluded projects stay listed in the
+ * dashboard but are left out of the email and totals.
+ */
+export const analyticsReportSchedules = pgTable(
+  "analytics_report_schedules",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    key: text("key").notNull().default("portfolio"),
+    enabled: boolean("enabled").notNull().default(false),
+    cadence: text("cadence").notNull().default("weekly"),
+    dayOfWeek: integer("day_of_week").notNull().default(1),
+    sendHour: integer("send_hour").notNull().default(8),
+    timezone: text("timezone").notNull().default("UTC"),
+    organizationId: uuid("organization_id").references(
+      () => analyticsOrganizations.id,
+      { onDelete: "set null" },
+    ),
+    sections: jsonb("sections")
+      .$type<import("@logly/utils").ReportSections>()
+      .notNull()
+      .default({ attention: true, movers: true, releases: true, pages: false }),
+    excludedProjectIds: uuid("excluded_project_ids")
+      .array()
+      .notNull()
+      .default(sql`'{}'::uuid[]`),
+    createdBy: text("created_by").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("analytics_report_schedules_key_idx").on(table.key),
+    check(
+      "analytics_report_schedules_cadence_check",
+      sql`${table.cadence} in ('daily', 'weekly', 'monthly')`,
+    ),
+    check(
+      "analytics_report_schedules_day_check",
+      sql`${table.dayOfWeek} between 1 and 7`,
+    ),
+    check(
+      "analytics_report_schedules_hour_check",
+      sql`${table.sendHour} between 0 and 23`,
+    ),
+  ],
+);
+
+/** Operators who receive a report schedule. */
+export const analyticsReportRecipients = pgTable(
+  "analytics_report_recipients",
+  {
+    scheduleId: uuid("schedule_id")
+      .notNull()
+      .references(() => analyticsReportSchedules.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.scheduleId, table.userId] })],
+);
+
+/**
+ * Report send log and idempotency claim: one row per schedule, period
+ * (`<cadence>:<local start>`) and recipient. Never stores the address.
+ */
+export const analyticsReportSends = pgTable(
+  "analytics_report_sends",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    scheduleId: uuid("schedule_id")
+      .notNull()
+      .references(() => analyticsReportSchedules.id, { onDelete: "cascade" }),
+    periodKey: text("period_key").notNull(),
+    cadence: text("cadence").notNull(),
+    periodLabel: text("period_label").notNull(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    status: text("status").notNull().default("sending"),
+    attempts: integer("attempts").notNull().default(1),
+    providerMessageId: text("provider_message_id"),
+    error: text("error"),
+    claimedAt: timestamp("claimed_at", { withTimezone: true }).notNull(),
+    sentAt: timestamp("sent_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("analytics_report_sends_unique_idx").on(
+      table.scheduleId,
+      table.periodKey,
+      table.userId,
+    ),
+    index("analytics_report_sends_schedule_claimed_idx").on(
+      table.scheduleId,
+      table.claimedAt,
+    ),
+  ],
+);

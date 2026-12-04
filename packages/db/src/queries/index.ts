@@ -1288,6 +1288,30 @@ export {
   recordRelease,
 } from "./releases";
 export {
+  claimReportSend,
+  ensureReportSchedule,
+  finishReportSend,
+  getPortfolioReport,
+  getReportOrganization,
+  getReportSchedule,
+  getReportTopPages,
+  listEnabledReportSchedules,
+  listReportDeliveries,
+  listReportOperators,
+  listReportRecipients,
+  PORTFOLIO_SCHEDULE_KEY,
+  type PortfolioReportQuery,
+  REPORT_PROJECT_LIMIT,
+  type ReportDeliveryRow,
+  type ReportOperatorRow,
+  type ReportRecipientRow,
+  type ReportScheduleChanges,
+  type ReportScheduleRow,
+  removeReportRecipient,
+  type UpdateReportScheduleResult,
+  updateReportSchedule,
+} from "./reports";
+export {
   getDashboardRetention,
   type RetentionReportQuery,
 } from "./retention";
