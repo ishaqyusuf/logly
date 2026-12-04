@@ -30,7 +30,7 @@ export function OverviewRangeFilter({
             key={option}
             href={`/overview?${params}` as Route}
             aria-current={range === option ? "page" : undefined}
-            className={`inline-flex h-7 items-center rounded-md px-2.5 text-xs font-medium ${
+            className={`inline-flex h-7 items-center rounded-sm px-2.5 text-xs font-medium ${
               range === option
                 ? "border bg-background text-foreground "
                 : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"

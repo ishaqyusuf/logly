@@ -4,10 +4,11 @@ import type { SearchParams } from "nuqs/server";
 import { PagesEdgeList } from "@/components/pages/pages-edge-list";
 import { PagesFilters } from "@/components/pages/pages-filters";
 import { PagesMetrics } from "@/components/pages/pages-metrics";
-import { PagesTable } from "@/components/pages/pages-table";
 import { ScrollableContent } from "@/components/scrollable-content";
+import { PagesDataTable } from "@/components/tables/pages/data-table";
 import { getDashboardPages } from "@/lib/dashboard-data";
 import { loadProjectWorkspace } from "@/lib/project-workspace-server";
+import { getInitialTableSettings } from "@/utils/columns";
 
 export const metadata: Metadata = { title: "Pages" };
 export const dynamic = "force-dynamic";
@@ -35,12 +36,15 @@ export default async function PagesPage({
   });
   const { project, organization } = workspace;
   if (!project) throw new Error("A project workspace is required");
-  const report = await getDashboardPages({
-    project: project.slug,
-    organization: organization?.slug,
-    range,
-    view: requestedView,
-  });
+  const [report, tableSettings] = await Promise.all([
+    getDashboardPages({
+      project: project.slug,
+      organization: organization?.slug,
+      range,
+      view: requestedView,
+    }),
+    getInitialTableSettings("pages"),
+  ]);
   const scope = new URLSearchParams();
   if (organization) scope.set("organization", organization.slug);
   scope.set("project", project.slug);
@@ -76,10 +80,11 @@ export default async function PagesPage({
           noun={noun}
           previousLabel={previousLabels[range]}
         />
-        <PagesTable
+        <PagesDataTable
           pages={report.pages}
           noun={noun}
           previousLabel={previousLabels[range]}
+          initialSettings={tableSettings}
         />
         <div className="grid gap-5 md:grid-cols-2">
           <PagesEdgeList

@@ -61,7 +61,7 @@ export function EventContextFilter({ project }: { project: string }) {
           Group
           <select
             aria-label="Group"
-            className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+            className="h-10 w-full rounded-sm border bg-background px-3 text-sm"
             value={selected}
             onChange={(event) => {
               const option = options.find(
@@ -175,7 +175,7 @@ export function EventContextFilter({ project }: { project: string }) {
           Value type
           <select
             aria-label="Value type"
-            className="h-10 rounded-md border bg-background px-3 text-sm"
+            className="h-10 rounded-sm border bg-background px-3 text-sm"
             value={type}
             onChange={(event) => {
               setType(event.target.value);
@@ -198,7 +198,7 @@ export function EventContextFilter({ project }: { project: string }) {
               <select
                 id="property-value"
                 aria-label="Property value"
-                className="h-10 rounded-md border bg-background px-3 text-sm"
+                className="h-10 rounded-sm border bg-background px-3 text-sm"
                 value={value}
                 onChange={(event) => setValue(event.target.value)}
               >

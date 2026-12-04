@@ -118,7 +118,7 @@ export function ProjectKeySettings({
                 value={scope}
                 onChange={(event) => setScope(event.target.value as Scope)}
                 disabled={submitting}
-                className="h-9 w-full rounded-md border bg-background px-3 text-sm"
+                className="h-9 w-full rounded-sm border bg-background px-3 text-sm"
               >
                 <option value="client-ingest">
                   client-ingest — same-origin proxy

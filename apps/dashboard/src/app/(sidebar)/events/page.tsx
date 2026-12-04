@@ -66,14 +66,14 @@ export default async function EventsPage({
   };
   const [initialPage, options, initialSummary, initialSettings] =
     await Promise.all([
-    getDashboardEventPage(query),
-    getDashboardEventOptions({
-      organization: workspace.organization?.slug,
-      project: workspace.project.slug,
-    }),
-    getDashboardEventSummary(query),
-    getInitialTableSettings("events"),
-  ]);
+      getDashboardEventPage(query),
+      getDashboardEventOptions({
+        organization: workspace.organization?.slug,
+        project: workspace.project.slug,
+      }),
+      getDashboardEventSummary(query),
+      getInitialTableSettings("events"),
+    ]);
 
   return (
     <ScrollableContent>

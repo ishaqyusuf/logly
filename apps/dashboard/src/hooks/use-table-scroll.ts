@@ -202,7 +202,14 @@ export function useTableScroll(options: UseTableScrollOptions = {}) {
         });
       }
     },
-    [scrollAmount, useColumnWidths, startFromColumn, getColumnPositions],
+    [
+      scrollAmount,
+      useColumnWidths,
+      startFromColumn,
+      getColumnPositions,
+      checkScrollability,
+      syncColumnIndex,
+    ],
   );
 
   const scrollRight = useCallback(
@@ -259,7 +266,14 @@ export function useTableScroll(options: UseTableScrollOptions = {}) {
         });
       }
     },
-    [scrollAmount, useColumnWidths, startFromColumn, getColumnPositions],
+    [
+      scrollAmount,
+      useColumnWidths,
+      startFromColumn,
+      getColumnPositions,
+      syncColumnIndex,
+      checkScrollability,
+    ],
   );
 
   useEffect(() => {

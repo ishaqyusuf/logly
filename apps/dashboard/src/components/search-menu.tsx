@@ -36,11 +36,10 @@ export function SearchMenu({
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
 
-  useHotkeys(
-    "mod+k",
-    () => setOpen((value) => !value),
-    { preventDefault: true, enableOnFormTags: true },
-  );
+  useHotkeys("mod+k", () => setOpen((value) => !value), {
+    preventDefault: true,
+    enableOnFormTags: true,
+  });
 
   const results = useMemo<Result[]>(() => {
     const term = query.trim().toLowerCase();

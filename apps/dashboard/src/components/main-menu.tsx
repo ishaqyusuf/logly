@@ -34,7 +34,9 @@ export function MainMenu({
           <p
             className={cn(
               "overflow-hidden whitespace-nowrap pl-[9px] text-[10.5px] font-semibold uppercase tracking-[0.06em] text-muted-foreground transition-all duration-200",
-              isExpanded ? "h-[22px] leading-[22px] opacity-100" : "h-0 opacity-0",
+              isExpanded
+                ? "h-[22px] leading-[22px] opacity-100"
+                : "h-0 opacity-0",
             )}
           >
             {group.label}

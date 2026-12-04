@@ -158,7 +158,7 @@ export function RetentionGrid({
                       <td key={cell.period} className="border-t p-0.5">
                         <div
                           className={cn(
-                            "flex h-10 flex-col items-center justify-center rounded-md tabular-nums",
+                            "flex h-10 flex-col items-center justify-center rounded-sm tabular-nums",
                             partial && "border border-dashed border-input",
                             cell.rate > 0.55 && !partial
                               ? "text-white"

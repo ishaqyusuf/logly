@@ -26,10 +26,7 @@ export function VersionsPlatforms({
       {platforms.length ? (
         <div className="grid gap-4 px-[18px] pb-4 md:grid-cols-2">
           {platforms.map((platform) => (
-            <div
-              key={platform.platform}
-              className="min-w-0 border bg-card p-3"
-            >
+            <div key={platform.platform} className="min-w-0 border bg-card p-3">
               <div className="flex items-baseline justify-between gap-3">
                 <span className="text-xs font-medium">
                   {PLATFORM_LABELS[platform.platform]}

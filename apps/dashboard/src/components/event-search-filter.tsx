@@ -97,7 +97,7 @@ export function EventSearchFilter({ eventNames }: { eventNames: string[] }) {
             >
               <Filter className="size-4" />
               {selectedCount > 0 && (
-                <span className="absolute -right-2 -top-2 grid size-4 place-items-center rounded-full bg-positive text-[9px] font-semibold text-white">
+                <span className="absolute -right-2 -top-2 grid size-4 place-items-center rounded-full bg-foreground text-[9px] font-semibold text-background">
                   {selectedCount}
                 </span>
               )}
@@ -127,7 +127,7 @@ export function EventSearchFilter({ eventNames }: { eventNames: string[] }) {
                         : null,
                     })
                   }
-                  className="h-9 rounded-md border bg-background px-3 text-sm text-foreground"
+                  className="h-9 rounded-sm border bg-background px-3 text-sm text-foreground"
                 />
               </label>
               <label className="grid gap-1.5 text-xs text-muted-foreground">
@@ -144,7 +144,7 @@ export function EventSearchFilter({ eventNames }: { eventNames: string[] }) {
                         : null,
                     })
                   }
-                  className="h-9 rounded-md border bg-background px-3 text-sm text-foreground"
+                  className="h-9 rounded-sm border bg-background px-3 text-sm text-foreground"
                 />
               </label>
             </div>
@@ -281,7 +281,7 @@ function FilterChip({
     <button
       type="button"
       onClick={onRemove}
-      className="flex h-8 max-w-56 items-center gap-1.5 rounded-md border bg-background px-2.5 text-xs text-muted-foreground hover:text-foreground"
+      className="flex h-8 max-w-56 items-center gap-1.5 rounded-sm border bg-background px-2.5 text-xs text-muted-foreground hover:text-foreground"
     >
       <span className={cn("truncate", mono && "font-mono")}>{label}</span>
       <X className="size-3" />

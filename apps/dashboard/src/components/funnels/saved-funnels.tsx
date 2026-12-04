@@ -30,7 +30,7 @@ export function SavedFunnels({
         href={link()}
         aria-current={selected === null ? "page" : undefined}
         className={cn(
-          "rounded-md px-2 py-1.5 text-sm",
+          "rounded-sm px-2 py-1.5 text-sm",
           selected === null
             ? "bg-muted font-medium"
             : "text-muted-foreground hover:bg-muted",
@@ -49,7 +49,7 @@ export function SavedFunnels({
             href={link(funnel.id)}
             aria-current={selected === funnel.id ? "page" : undefined}
             className={cn(
-              "flex flex-col rounded-md px-2 py-1.5",
+              "flex flex-col rounded-sm px-2 py-1.5",
               selected === funnel.id ? "bg-muted" : "hover:bg-muted",
             )}
           >

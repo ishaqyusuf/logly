@@ -149,7 +149,7 @@ export function VersionsAdoptionChart({
               aria-pressed={mode === option}
               onClick={() => setMode(option)}
               className={cn(
-                "inline-flex h-7 items-center rounded-md px-2.5 text-xs font-medium",
+                "inline-flex h-7 items-center rounded-sm px-2.5 text-xs font-medium",
                 mode === option
                   ? "border bg-background text-foreground "
                   : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",

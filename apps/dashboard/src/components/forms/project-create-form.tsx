@@ -134,7 +134,7 @@ export function ProjectCreateForm({
         <span>Organization</span>
         <select
           id="project-organization"
-          className="h-9 w-full rounded-md border border-border bg-background px-3 text-sm outline-none focus:border-foreground/40 focus:ring-2 focus:ring-foreground/5"
+          className="h-9 w-full rounded-sm border border-border bg-background px-3 text-sm outline-none focus:border-foreground/40 focus:ring-2 focus:ring-foreground/5"
           onChange={(event) => setOrganizationId(event.target.value)}
           required
           value={organizationId}
@@ -161,7 +161,7 @@ export function ProjectCreateForm({
         <textarea
           id="project-allowed-origins"
           name="allowed-origins"
-          className="min-h-20 w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus:border-foreground/40 focus:ring-2 focus:ring-foreground/5"
+          className="min-h-20 w-full rounded-sm border border-border bg-background px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus:border-foreground/40 focus:ring-2 focus:ring-foreground/5"
           placeholder={
             "https://www.afterservice.app\nhttps://dashboard.afterservice.app"
           }

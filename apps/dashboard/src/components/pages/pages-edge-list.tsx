@@ -1,5 +1,5 @@
 import type { AnalyticsPageEdgeRow } from "@logly/utils";
-import { RouteLabel } from "@/components/pages/pages-table";
+import { RouteLabel } from "@/components/pages/route-label";
 
 /** Entry or exit routes with their share of visitor-days. */
 export function PagesEdgeList({

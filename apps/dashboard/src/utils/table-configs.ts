@@ -7,10 +7,7 @@ export const STICKY_COLUMNS: Record<TableId, StickyColumnConfig[]> = {
     { id: "select", width: 50 },
     { id: "event", width: 260 },
   ],
-  pages: [
-    { id: "select", width: 50 },
-    { id: "route", width: 260 },
-  ],
+  pages: [{ id: "route", width: 280 }],
   versions: [{ id: "version", width: 200 }],
   catalog: [{ id: "name", width: 260 }],
   portfolio: [
@@ -34,13 +31,17 @@ export const SORT_FIELD_MAPS: Record<TableId, Record<string, string>> = {
     viewsChange: "viewsChange",
     visitors: "visitors",
     visitorsChange: "visitorsChange",
-    entries: "entries",
-    exits: "exits",
     previousViews: "previousViews",
     previousVisitors: "previousVisitors",
   },
   versions: {},
-  catalog: {},
+  catalog: {
+    name: "name",
+    count: "count",
+    change: "change",
+    firstSeen: "firstSeen",
+    lastSeen: "lastSeen",
+  },
   portfolio: {
     project: "name",
     visitors: "visitors",
@@ -55,7 +56,7 @@ export const SORT_FIELD_MAPS: Record<TableId, Record<string, string>> = {
 /** Non-reorderable columns for each table (sticky + actions). */
 export const NON_REORDERABLE_COLUMNS: Record<TableId, Set<string>> = {
   events: new Set(["select", "event", "actions"]),
-  pages: new Set(["select", "route", "actions"]),
+  pages: new Set(["route"]),
   versions: new Set(["version"]),
   catalog: new Set(["name", "actions"]),
   portfolio: new Set(["select", "project", "actions"]),

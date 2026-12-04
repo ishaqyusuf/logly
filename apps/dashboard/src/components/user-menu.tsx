@@ -80,11 +80,8 @@ export function UserMenu({
           </span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <div
-          role="group"
-          aria-label="Theme"
-          className="grid grid-cols-3 gap-px border border-border bg-border"
-        >
+        <fieldset className="grid min-w-0 grid-cols-3 gap-px border border-border bg-border">
+          <legend className="sr-only">Theme</legend>
           {themes.map((option) => {
             const Icon = option.icon;
             const active = theme === option.value;
@@ -104,7 +101,7 @@ export function UserMenu({
               </button>
             );
           })}
-        </div>
+        </fieldset>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           disabled={signingOut}

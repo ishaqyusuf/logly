@@ -17,6 +17,7 @@ export function ResizeHandle<TData>({
   }
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: Midday's pointer-only column resize grip; widths are also reset from the Columns menu.
     <div
       onDoubleClick={() => header.column.resetSize()}
       onMouseDown={(e) => {

@@ -9,10 +9,7 @@ export function FunnelResults({ report }: { report: AnalyticsFunnel }) {
   const entrants = report.steps[0]?.visitors ?? 0;
   const last = report.steps.at(-1);
   return (
-    <section
-      aria-label="Funnel results"
-      className="border bg-background p-5"
-    >
+    <section aria-label="Funnel results" className="border bg-background p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
           <p className="text-sm font-semibold">Results</p>
@@ -23,7 +20,7 @@ export function FunnelResults({ report }: { report: AnalyticsFunnel }) {
           </p>
         </div>
         {report.capped ? (
-          <p className="rounded-md border border-warning/30 bg-warning/10 px-2 py-1 text-xs text-warning">
+          <p className="rounded-sm border border-warning/30 bg-warning/10 px-2 py-1 text-xs text-warning">
             Only the first {report.visitorCap.toLocaleString()} visitors to
             enter were followed. Narrow the date range for a complete count.
           </p>

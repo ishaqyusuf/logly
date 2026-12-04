@@ -17,7 +17,7 @@ import { useTableDnd } from "@/hooks/use-table-dnd";
 import { useTableScroll } from "@/hooks/use-table-scroll";
 import { TABLE_CONFIGS } from "@/utils/table-configs";
 import type { TableId } from "@/utils/table-settings";
-import { type DataTableSort, DataTableHeader } from "./data-table-header";
+import { DataTableHeader, type DataTableSort } from "./data-table-header";
 import { VirtualRow } from "./virtual-row";
 
 const DEFAULT_NON_CLICKABLE = new Set(["select", "actions"]);

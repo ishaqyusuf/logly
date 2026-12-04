@@ -10,7 +10,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { formatRate, periodLabel, RETENTION_COLOR } from "./retention-format";
+import { formatRate, periodLabel } from "./retention-format";
 
 function CurveTooltip({
   active,

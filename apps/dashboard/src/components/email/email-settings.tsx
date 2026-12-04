@@ -131,10 +131,7 @@ export function EmailSettings({
   };
 
   return (
-    <section
-      id="email"
-      className="scroll-mt-6 border bg-background"
-    >
+    <section id="email" className="scroll-mt-6 border bg-background">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b p-5">
         <div className="min-w-0">
           <h3 className="flex items-center gap-2 text-sm font-semibold">

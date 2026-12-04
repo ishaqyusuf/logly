@@ -10,10 +10,11 @@ import { headers } from "next/headers";
 import type { SearchParams } from "nuqs/server";
 import { CatalogFilters } from "@/components/event-catalog/catalog-filters";
 import { CatalogMetrics } from "@/components/event-catalog/catalog-metrics";
-import { CatalogTable } from "@/components/event-catalog/catalog-table";
 import { ScrollableContent } from "@/components/scrollable-content";
+import { CatalogDataTable } from "@/components/tables/catalog/data-table";
 import { getDashboardEventCatalog } from "@/lib/dashboard-data";
 import { loadProjectWorkspace } from "@/lib/project-workspace-server";
+import { getInitialTableSettings } from "@/utils/columns";
 
 export const metadata: Metadata = { title: "Event catalog" };
 export const dynamic = "force-dynamic";
@@ -42,7 +43,7 @@ export default async function CatalogPage({
   });
   const { project, organization } = workspace;
   if (!project) throw new Error("A project workspace is required");
-  const [session, catalog] = await Promise.all([
+  const [session, catalog, tableSettings] = await Promise.all([
     auth.api.getSession({ headers: await headers() }),
     getDashboardEventCatalog({
       project: project.slug,
@@ -50,6 +51,7 @@ export default async function CatalogPage({
       range,
       staleDays,
     }),
+    getInitialTableSettings("catalog"),
   ]);
   const scope = new URLSearchParams();
   if (organization) scope.set("organization", organization.slug);
@@ -81,11 +83,12 @@ export default async function CatalogPage({
           />
         </div>
         <CatalogMetrics catalog={catalog} />
-        <CatalogTable
+        <CatalogDataTable
           catalog={catalog}
           project={project.slug}
           canEdit={canEdit}
           previousLabel={previousLabels[range]}
+          initialSettings={tableSettings}
         />
       </div>
     </ScrollableContent>

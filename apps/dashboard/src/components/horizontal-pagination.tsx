@@ -29,7 +29,9 @@ export function HorizontalPagination({
         className="size-6 p-0"
         onClick={onScrollLeft}
       >
-        <ArrowLeft className={cn("size-3.5", canScrollLeft && "text-primary")} />
+        <ArrowLeft
+          className={cn("size-3.5", canScrollLeft && "text-primary")}
+        />
       </Button>
       <Button
         variant="outline"

@@ -96,10 +96,7 @@ export function ReleaseSettings({
   }
 
   return (
-    <section
-      id="releases"
-      className="scroll-mt-6 border bg-background"
-    >
+    <section id="releases" className="scroll-mt-6 border bg-background">
       <div className="border-b p-5">
         <h3 className="text-sm font-semibold">Releases</h3>
         <p className="mt-1 text-xs leading-5 text-muted-foreground">
@@ -141,7 +138,7 @@ export function ReleaseSettings({
               onChange={(event) =>
                 setEnvironment(event.target.value as ReleaseEnvironment)
               }
-              className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm"
+              className="flex h-9 w-full rounded-sm border border-input bg-transparent px-3 text-sm"
             >
               <option value="production">Production</option>
               <option value="preview">Preview</option>

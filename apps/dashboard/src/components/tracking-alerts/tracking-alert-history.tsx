@@ -20,10 +20,7 @@ export function TrackingAlertHistory({
 }) {
   const open = report ? isTrackingAlertOpen(report.state.status) : false;
   return (
-    <section
-      id="tracking-alerts"
-      className="scroll-mt-24 border bg-background"
-    >
+    <section id="tracking-alerts" className="scroll-mt-24 border bg-background">
       <div className="border-b p-5">
         <h3 className="text-sm font-semibold">Tracking alerts</h3>
         <p className="mt-1 text-xs text-muted-foreground">

@@ -37,7 +37,10 @@ export function RetentionMetrics({
   return (
     <section className="grid grid-cols-1 gap-px overflow-hidden border bg-border sm:grid-cols-3">
       {metrics.map((metric) => (
-        <div key={metric.label} className="min-w-0 bg-background px-[18px] py-4">
+        <div
+          key={metric.label}
+          className="min-w-0 bg-background px-[18px] py-4"
+        >
           <p className="text-xs text-muted-foreground">{metric.label}</p>
           <p className="mt-1.5 truncate text-2xl font-medium tabular-nums tracking-[-0.02em]">
             {metric.value}

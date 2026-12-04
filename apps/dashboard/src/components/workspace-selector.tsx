@@ -132,11 +132,11 @@ export function WorkspaceSelector({
           setOpen((value) => !value);
         }}
         className={cn(
-          "flex h-10 max-w-[min(64vw,360px)] items-center gap-2 rounded-md px-2 text-left text-sm font-medium transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "flex h-10 max-w-[min(64vw,360px)] items-center gap-2 rounded-sm px-2 text-left text-sm font-medium transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           open && "bg-muted",
         )}
       >
-        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-border bg-background text-positive">
+        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border border-border bg-background text-foreground">
           <Building2 className="h-3.5 w-3.5" />
         </span>
         <span className="truncate text-muted-foreground">
@@ -176,10 +176,10 @@ export function WorkspaceSelector({
                   className={cn(
                     "flex w-full items-center gap-2 px-2 py-2 text-left text-xs hover:bg-accent",
                     organization.id === activeOrganization?.id &&
-                      "bg-positive/10 text-positive",
+                      "bg-secondary text-foreground",
                   )}
                 >
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md border border-border bg-background font-semibold">
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-sm border border-border bg-background font-semibold">
                     {organization.name.slice(0, 1).toUpperCase()}
                   </span>
                   <span className="min-w-0 flex-1 truncate font-medium">
@@ -198,7 +198,7 @@ export function WorkspaceSelector({
               >
                 <input
                   aria-label="Team name"
-                  className="h-9 w-full rounded-md border border-border bg-background px-2 text-xs outline-none focus:border-positive"
+                  className="h-9 w-full rounded-sm border border-border bg-background px-2 text-xs outline-none focus:border-foreground/40"
                   onChange={(event) => setName(event.target.value)}
                   placeholder="Team name"
                   required
@@ -211,14 +211,14 @@ export function WorkspaceSelector({
                 ) : null}
                 <div className="flex gap-1">
                   <button
-                    className="h-8 flex-1 rounded-md bg-primary px-2 text-xs font-medium text-white disabled:opacity-50"
+                    className="h-8 flex-1 rounded-sm bg-primary px-2 text-xs font-medium text-primary-foreground disabled:opacity-50"
                     disabled={submitting}
                     type="submit"
                   >
                     {submitting ? "Creating…" : "Create"}
                   </button>
                   <button
-                    className="h-8 rounded-md border border-border px-2 text-xs"
+                    className="h-8 rounded-sm border border-border px-2 text-xs"
                     onClick={() => setCreating(false)}
                     type="button"
                   >
@@ -252,7 +252,7 @@ export function WorkspaceSelector({
                   className={cn(
                     "flex items-center gap-2 px-2 py-2 text-xs hover:bg-accent",
                     item.id === selectedProject?.id &&
-                      "bg-positive/10 font-semibold text-positive",
+                      "bg-secondary font-semibold text-foreground",
                   )}
                 >
                   <FolderKanban className="h-3.5 w-3.5 shrink-0" />

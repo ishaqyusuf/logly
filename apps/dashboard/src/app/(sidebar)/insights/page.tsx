@@ -79,10 +79,7 @@ export default async function InsightsPage({
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {summary.sources.map((source) => (
-              <div
-                key={source.source}
-                className="border bg-card p-4"
-              >
+              <div key={source.source} className="border bg-card p-4">
                 <div className="flex items-center justify-between">
                   <span className="text-sm capitalize">{source.source}</span>
                   <Badge variant="outline">

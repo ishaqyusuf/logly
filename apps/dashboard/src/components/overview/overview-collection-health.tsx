@@ -48,7 +48,7 @@ export function OverviewCollectionHealth({
       <div className="px-[18px]">
         <div
           className={cn(
-            "flex items-center gap-2.5 rounded-[10px] border p-3.5",
+            "flex items-center gap-2.5 border p-3.5",
             arriving
               ? "border-positive/30 bg-positive/5"
               : "border-border bg-card",

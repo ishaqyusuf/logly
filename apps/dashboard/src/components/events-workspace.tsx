@@ -5,10 +5,10 @@ import type {
   AnalyticsEventPage,
   AnalyticsEventSummary,
 } from "@logly/utils";
+import type { TableSettings } from "@/utils/table-settings";
 import { EventAnalytics } from "./event-analytics";
 import { DeprecatedEventsProvider } from "./event-catalog/deprecated-events";
 import { EventContextFilter } from "./event-context-filter";
-import type { TableSettings } from "@/utils/table-settings";
 import { DataTable } from "./tables/events/data-table";
 
 export function EventsWorkspace({

@@ -3,13 +3,14 @@ import { Smartphone } from "lucide-react";
 import type { Metadata } from "next";
 import type { SearchParams } from "nuqs/server";
 import { ScrollableContent } from "@/components/scrollable-content";
+import { VersionsDataTable } from "@/components/tables/versions/data-table";
 import { VersionsAdoptionChart } from "@/components/versions/versions-adoption-chart";
 import { VersionsMetrics } from "@/components/versions/versions-metrics";
 import { VersionsPlatforms } from "@/components/versions/versions-platforms";
 import { VersionsRangeFilter } from "@/components/versions/versions-range-filter";
-import { VersionsTable } from "@/components/versions/versions-table";
 import { getDashboardAppVersions, getReleases } from "@/lib/dashboard-data";
 import { loadProjectWorkspace } from "@/lib/project-workspace-server";
+import { getInitialTableSettings } from "@/utils/columns";
 
 export const metadata: Metadata = { title: "Versions" };
 export const dynamic = "force-dynamic";
@@ -36,7 +37,7 @@ export default async function VersionsPage({
   if (!project) throw new Error("A project workspace is required");
   // Releases are read over a window a day wider than the range; the chart
   // keeps only those inside its buckets.
-  const [report, releases] = await Promise.all([
+  const [report, releases, tableSettings] = await Promise.all([
     getDashboardAppVersions({
       project: project.slug,
       organization: organization?.slug,
@@ -49,6 +50,7 @@ export default async function VersionsPage({
       ).toISOString(),
       environment: "production",
     }),
+    getInitialTableSettings("versions"),
   ]);
   const scope = new URLSearchParams();
   if (organization) scope.set("organization", organization.slug);
@@ -78,7 +80,10 @@ export default async function VersionsPage({
           <>
             <VersionsMetrics report={report} />
             <VersionsAdoptionChart report={report} releases={releases} />
-            <VersionsTable versions={report.versions} />
+            <VersionsDataTable
+              versions={report.versions}
+              initialSettings={tableSettings}
+            />
             <VersionsPlatforms
               platforms={report.platforms}
               activeUsers={report.totals.activeUsers}

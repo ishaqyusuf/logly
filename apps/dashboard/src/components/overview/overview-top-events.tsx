@@ -55,11 +55,11 @@ export function OverviewTopEvents({
                 <TopEventChange event={event} />
               </span>
               <span
-                className="col-span-full h-[3px] overflow-hidden rounded-full bg-accent"
+                className="col-span-full h-[2px] overflow-hidden bg-accent"
                 aria-hidden
               >
                 <span
-                  className="block h-full rounded-full bg-positive/40 [li:first-child_&]:bg-positive"
+                  className="block h-full bg-foreground/30 [li:first-child_&]:bg-foreground/70"
                   style={{
                     width: `${max ? (event.count / max) * 100 : 0}%`,
                   }}

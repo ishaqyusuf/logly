@@ -130,7 +130,7 @@ export function OverviewMetrics({
         role="tablist"
         aria-label="Overview metric"
         onKeyDown={onTabKeyDown}
-        className="grid grid-cols-2 border-b lg:grid-cols-4"
+        className="scrollbar-hide flex snap-x snap-mandatory overflow-x-auto border-b md:grid md:grid-cols-4 md:overflow-visible"
       >
         {overviewMetrics.map((item, index) => {
           const Icon = metricConfig[item].icon;
@@ -149,25 +149,23 @@ export function OverviewMetrics({
               tabIndex={selected ? 0 : -1}
               onClick={() => void setMetric(item)}
               className={cn(
-                "relative flex flex-col gap-2.5 bg-card p-4 text-left transition-colors hover:bg-muted focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring sm:px-[22px] sm:py-[18px]",
-                index % 2 === 1 && "border-l",
-                index >= 2 && "border-t lg:border-t-0",
-                index === 2 && "lg:border-l",
+                "relative flex shrink-0 basis-[152px] snap-start flex-col gap-2 bg-card px-3.5 pb-3.5 pt-3 text-left transition-colors hover:bg-background focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring md:basis-auto md:px-5 md:pb-[18px] md:pt-4",
+                index > 0 && "border-l",
                 selected &&
-                  "bg-background hover:bg-background before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-positive",
+                  "bg-background before:absolute before:inset-x-0 before:-top-px before:h-0.5 before:bg-foreground",
               )}
             >
               <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                 <Icon
                   className={cn(
                     "size-3.5",
-                    selected ? "text-positive" : "text-muted-foreground",
+                    selected ? "text-foreground" : "text-muted-foreground",
                   )}
                 />
                 {metricConfig[item].label}
               </span>
-              <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                <span className="text-[22px] font-medium leading-none tracking-[-0.045em] tabular-nums sm:text-[30px]">
+              <span className="flex flex-col items-start gap-1 md:flex-row md:flex-wrap md:items-baseline md:gap-x-2.5">
+                <span className="text-[22px] font-medium leading-none tracking-[-0.03em] tabular-nums md:text-[28px]">
                   {metricValue(overview, item).toLocaleString()}
                 </span>
                 <MetricContext overview={overview} metric={item} />

@@ -4,8 +4,8 @@ import type { AnalyticsEventRow } from "@logly/utils";
 import type { Table } from "@tanstack/react-table";
 import { useMemo } from "react";
 import {
-  type DataTableSort,
   DataTableHeader as CoreTableHeader,
+  type DataTableSort,
   type TableScrollState,
 } from "@/components/tables/core";
 import { useEventFilterParams } from "@/hooks/use-event-filter-params";

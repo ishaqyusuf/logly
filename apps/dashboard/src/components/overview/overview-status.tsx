@@ -18,7 +18,7 @@ export function OverviewStatus({
   return (
     <span
       className={cn(
-        "inline-flex h-[26px] items-center gap-[7px] whitespace-nowrap rounded-full border px-2.5 text-xs font-medium",
+        "inline-flex h-[26px] items-center gap-[7px] whitespace-nowrap border px-2.5 text-xs font-medium",
         healthy
           ? "border-positive/30 bg-positive/5 text-positive"
           : "border-warning/30 bg-warning/10 text-warning",
