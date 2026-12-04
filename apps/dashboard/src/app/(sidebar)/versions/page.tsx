@@ -85,7 +85,7 @@ export default async function VersionsPage({
             />
           </>
         ) : (
-          <section className="flex flex-col items-center rounded-xl border border-dashed bg-white px-6 py-12 text-center">
+          <section className="flex flex-col items-center border border-dashed bg-background px-6 py-12 text-center">
             <Smartphone className="size-6 text-muted-foreground" />
             <h3 className="mt-3 text-sm font-semibold">
               No mobile app data for {project.name}

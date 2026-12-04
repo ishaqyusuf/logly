@@ -15,7 +15,7 @@ export function EventRangeFilter() {
     ? Math.round((Date.now() - new Date(filter.start).getTime()) / 3_600_000)
     : 24 * 7;
   return (
-    <div className="flex items-center rounded-lg border bg-white p-1">
+    <div className="flex items-center border bg-background p-1">
       {ranges.map((range) => (
         <Button
           key={range.label}

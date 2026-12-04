@@ -1,20 +1,41 @@
 "use client";
 
+import { cn } from "@logly/ui/cn";
 import type { Header } from "@tanstack/react-table";
+
+interface ResizeHandleProps<TData> {
+  header: Header<TData, unknown>;
+  className?: string;
+}
 
 export function ResizeHandle<TData>({
   header,
-}: {
-  header: Header<TData, unknown>;
-}) {
+  className,
+}: ResizeHandleProps<TData>) {
+  if (!header.column.getCanResize()) {
+    return null;
+  }
+
   return (
-    <button
-      type="button"
-      aria-label={`Resize ${header.column.id} column`}
+    <div
       onDoubleClick={() => header.column.resetSize()}
-      onMouseDown={header.getResizeHandler()}
-      onTouchStart={header.getResizeHandler()}
-      className="absolute -right-1 top-0 z-20 h-full w-2 cursor-col-resize touch-none select-none after:absolute after:left-1/2 after:top-1/4 after:h-1/2 after:w-px after:bg-border hover:after:bg-foreground/40"
+      onMouseDown={(e) => {
+        e.stopPropagation(); // Prevent drag from triggering
+        header.getResizeHandler()(e);
+      }}
+      onTouchStart={(e) => {
+        e.stopPropagation(); // Prevent drag from triggering
+        header.getResizeHandler()(e);
+      }}
+      onPointerDown={(e) => e.stopPropagation()} // Stop dnd-kit from capturing
+      className={cn(
+        "absolute right-0 top-0 h-full w-1 cursor-col-resize select-none touch-none",
+        "bg-transparent",
+        className,
+      )}
+      style={{
+        transform: "translateX(50%)",
+      }}
     />
   );
 }

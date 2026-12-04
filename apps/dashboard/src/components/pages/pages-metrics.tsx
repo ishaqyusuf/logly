@@ -33,7 +33,7 @@ export function PagesMetrics({
     },
   ];
   return (
-    <section className="grid overflow-hidden rounded-xl border bg-white shadow-soft sm:grid-cols-3">
+    <section className="grid overflow-hidden border bg-background sm:grid-cols-3">
       {metrics.map((metric) => (
         <div
           key={metric.label}

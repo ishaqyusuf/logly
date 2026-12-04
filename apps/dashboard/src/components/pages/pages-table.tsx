@@ -34,7 +34,7 @@ export function PagesTable({
 }) {
   const max = pages[0]?.views ?? 0;
   return (
-    <section className="overflow-hidden rounded-xl border bg-white shadow-soft">
+    <section className="overflow-hidden border bg-background">
       <div className="flex items-center justify-between gap-3 px-[18px] pb-3 pt-4">
         <h3 className="text-[13px] font-semibold">Top {noun}s</h3>
         <span className="text-[11px] text-muted-foreground">
@@ -45,7 +45,7 @@ export function PagesTable({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[520px] text-xs">
             <thead>
-              <tr className="border-y bg-[#fbfaf7] text-left text-[11px] text-muted-foreground">
+              <tr className="border-y bg-card text-left text-[11px] text-muted-foreground">
                 <th scope="col" className="px-[18px] py-2 font-medium">
                   Route
                 </th>
@@ -70,18 +70,18 @@ export function PagesTable({
               {pages.map((page) => (
                 <tr
                   key={page.route ?? "(no route)"}
-                  className="border-b border-[#f0ede7] last:border-b-0"
+                  className="border-b border-border last:border-b-0"
                 >
                   <td className="max-w-0 px-[18px] py-2.5">
                     <div className="truncate">
                       <RouteLabel route={page.route} />
                     </div>
                     <div
-                      className="mt-1.5 h-[3px] overflow-hidden rounded-full bg-[#f0ede7]"
+                      className="mt-1.5 h-[3px] overflow-hidden rounded-full bg-accent"
                       aria-hidden
                     >
                       <div
-                        className="h-full rounded-full bg-[#9cc2aa]"
+                        className="h-full rounded-full bg-positive/40"
                         style={{
                           width: `${max ? (page.views / max) * 100 : 0}%`,
                         }}

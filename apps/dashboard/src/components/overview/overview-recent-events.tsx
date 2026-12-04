@@ -18,7 +18,7 @@ export function OverviewRecentEvents({
   href: Route;
 }) {
   return (
-    <section className="flex flex-col overflow-hidden rounded-xl border bg-white shadow-soft">
+    <section className="flex flex-col overflow-hidden border bg-background">
       <div className="flex items-center justify-between gap-3 px-[18px] pb-3 pt-4">
         <h3 className="text-[13px] font-semibold">Recent events</h3>
         <span className="text-[11px] text-muted-foreground">Newest first</span>
@@ -30,9 +30,9 @@ export function OverviewRecentEvents({
             return (
               <li
                 key={event.id}
-                className="grid grid-cols-[22px_minmax(0,1fr)_auto] items-center gap-2.5 border-t border-[#f0ede7] py-2.5 first:border-t-0"
+                className="grid grid-cols-[22px_minmax(0,1fr)_auto] items-center gap-2.5 border-t border-border py-2.5 first:border-t-0"
               >
-                <span className="grid place-items-center text-[#a09c93]">
+                <span className="grid place-items-center text-muted-foreground">
                   <Icon className="size-3.5" aria-label={event.source} />
                 </span>
                 <div className="min-w-0">
@@ -63,7 +63,7 @@ export function OverviewRecentEvents({
       <div className="mt-auto flex justify-end border-t px-[18px] py-3">
         <Link
           href={href}
-          className="flex items-center gap-1 text-xs font-medium text-[#347b56]"
+          className="flex items-center gap-1 text-xs font-medium text-positive"
         >
           View stream <ArrowRight className="size-3.5" />
         </Link>

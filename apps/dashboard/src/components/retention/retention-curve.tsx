@@ -26,7 +26,7 @@ function CurveTooltip({
   const point = payload?.[0]?.payload;
   if (!active || !point) return null;
   return (
-    <div className="min-w-[180px] rounded-[10px] border border-[#e3dfd8] bg-white px-3 py-2 text-xs shadow-[0_12px_32px_rgba(16,16,16,.08)]">
+    <div className="min-w-[180px] border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
       <p className="mb-1 text-[11px] text-muted-foreground">
         {periodLabel(granularity, point.period)}
       </p>
@@ -57,7 +57,7 @@ export function RetentionCurve({
   const finished = data.filter((point) => point.rate !== null).length;
   const unit = report.granularity === "day" ? "day" : "week";
   return (
-    <section className="overflow-hidden rounded-xl border bg-white shadow-soft">
+    <section className="overflow-hidden border bg-background">
       <div className="px-[18px] pb-2 pt-4">
         <h3 className="text-[13px] font-semibold">Average retention</h3>
         <p className="mt-0.5 text-[11px] text-muted-foreground">
@@ -76,13 +76,13 @@ export function RetentionCurve({
               <CartesianGrid
                 strokeDasharray="3 3"
                 vertical={false}
-                stroke="#e8e5df"
+                stroke="var(--chart-grid)"
               />
               <XAxis
                 dataKey="period"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fontSize: 11, fill: "#77736c" }}
+                tick={{ fontSize: 11, fill: "var(--chart-axis)" }}
                 tickFormatter={(value: number) =>
                   `${unit === "day" ? "D" : "W"}${value}`
                 }
@@ -90,13 +90,13 @@ export function RetentionCurve({
               <YAxis
                 axisLine={false}
                 tickLine={false}
-                tick={{ fontSize: 11, fill: "#77736c" }}
+                tick={{ fontSize: 11, fill: "var(--chart-axis)" }}
                 domain={[0, 1]}
                 ticks={[0, 0.25, 0.5, 0.75, 1]}
                 tickFormatter={(value: number) => `${Math.round(value * 100)}%`}
               />
               <Tooltip
-                cursor={{ stroke: "#cfcac0" }}
+                cursor={{ stroke: "var(--chart-line-secondary)" }}
                 content={(props) => (
                   <CurveTooltip {...props} granularity={report.granularity} />
                 )}
@@ -104,9 +104,9 @@ export function RetentionCurve({
               <Line
                 type="linear"
                 dataKey="rate"
-                stroke={RETENTION_COLOR}
+                stroke="var(--chart-line)"
                 strokeWidth={2}
-                dot={{ r: 3, fill: RETENTION_COLOR, strokeWidth: 0 }}
+                dot={{ r: 3, fill: "var(--chart-line)", strokeWidth: 0 }}
                 activeDot={{ r: 4 }}
                 isAnimationActive={false}
               />
@@ -114,7 +114,7 @@ export function RetentionCurve({
           </ResponsiveContainer>
         </div>
       ) : (
-        <p className="mx-[18px] mb-4 rounded-lg border border-dashed p-6 text-center text-xs text-muted-foreground">
+        <p className="mx-[18px] mb-4 border border-dashed p-6 text-center text-xs text-muted-foreground">
           The curve appears once a cohort has finished its first {unit} after
           entry.
         </p>

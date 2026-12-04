@@ -125,7 +125,7 @@ export function OverviewMetrics({
   }
 
   return (
-    <section className="overflow-hidden rounded-xl border bg-white shadow-soft">
+    <section className="overflow-hidden border bg-background">
       <div
         role="tablist"
         aria-label="Overview metric"
@@ -149,19 +149,19 @@ export function OverviewMetrics({
               tabIndex={selected ? 0 : -1}
               onClick={() => void setMetric(item)}
               className={cn(
-                "relative flex flex-col gap-2.5 bg-[#faf9f6] p-4 text-left transition-colors hover:bg-[#f6f5f1] focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#347b56] sm:px-[22px] sm:py-[18px]",
+                "relative flex flex-col gap-2.5 bg-card p-4 text-left transition-colors hover:bg-muted focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring sm:px-[22px] sm:py-[18px]",
                 index % 2 === 1 && "border-l",
                 index >= 2 && "border-t lg:border-t-0",
                 index === 2 && "lg:border-l",
                 selected &&
-                  "bg-white hover:bg-white before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-[#347b56]",
+                  "bg-background hover:bg-background before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-positive",
               )}
             >
               <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                 <Icon
                   className={cn(
                     "size-3.5",
-                    selected ? "text-[#347b56]" : "text-[#a09c93]",
+                    selected ? "text-positive" : "text-muted-foreground",
                   )}
                 />
                 {metricConfig[item].label}
@@ -188,16 +188,16 @@ export function OverviewMetrics({
           {previous ? (
             <div className="flex items-center gap-4 text-[11px] text-muted-foreground">
               <span className="flex items-center gap-1.5">
-                <span className="w-3.5 border-t-2 border-[#347b56]" />
+                <span className="w-3.5 border-t-2 border-positive" />
                 This period
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-3.5 border-t-[1.5px] border-dashed border-[#9a958c]" />
+                <span className="w-3.5 border-t-[1.5px] border-dashed border-input" />
                 {previousLabel}
               </span>
               {releases?.length ? (
                 <span className="flex items-center gap-1.5">
-                  <span className="size-2 rotate-45 bg-[#b45309]" />
+                  <span className="size-2 rotate-45 bg-warning" />
                   Release
                 </span>
               ) : null}
@@ -213,7 +213,7 @@ export function OverviewMetrics({
               releases={releases}
             />
           ) : (
-            <div className="grid h-[300px] place-items-center rounded-lg border border-dashed text-center text-xs text-muted-foreground">
+            <div className="grid h-[300px] place-items-center border border-dashed text-center text-xs text-muted-foreground">
               {!hasActivity
                 ? `No events in the ${windowLabel}.`
                 : `${config.label} over time is not available from this collector yet.`}

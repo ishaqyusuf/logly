@@ -43,7 +43,7 @@ export function EventHeader(props: {
         </DropdownMenu>
         <Button
           variant="outline"
-          className="bg-white"
+          className="bg-background"
           data-logly-event="export_clicked"
           data-logly-prop-format="json"
           onClick={props.onExport}

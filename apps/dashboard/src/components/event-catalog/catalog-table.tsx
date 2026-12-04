@@ -125,7 +125,7 @@ export function CatalogTable({
   );
 
   return (
-    <section className="overflow-hidden rounded-xl border bg-white shadow-soft">
+    <section className="overflow-hidden border bg-background">
       <div className="flex flex-wrap items-center justify-between gap-3 px-[18px] pb-3 pt-4">
         <div
           role="tablist"
@@ -142,7 +142,7 @@ export function CatalogTable({
               className={cn(
                 "inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium",
                 filter === option.value
-                  ? "border bg-background text-foreground shadow-sm"
+                  ? "border bg-background text-foreground "
                   : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
               )}
             >
@@ -168,7 +168,7 @@ export function CatalogTable({
         </div>
       </div>
       {catalog.truncated ? (
-        <p className="border-t bg-amber-50 px-[18px] py-2 text-[11px] text-amber-800">
+        <p className="border-t bg-warning/10 px-[18px] py-2 text-[11px] text-warning">
           This project has more than 500 event names; the first 500 by name are
           listed.
         </p>
@@ -177,7 +177,7 @@ export function CatalogTable({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[880px] text-xs">
             <thead>
-              <tr className="border-y bg-[#fbfaf7] text-left text-[11px] text-muted-foreground">
+              <tr className="border-y bg-card text-left text-[11px] text-muted-foreground">
                 <th scope="col" className="px-[18px] py-2 font-medium">
                   Event
                 </th>
@@ -212,8 +212,8 @@ export function CatalogTable({
                 <tr
                   key={event.name}
                   className={cn(
-                    "border-b border-[#f0ede7] align-top last:border-b-0",
-                    (event.deprecated || event.hidden) && "bg-[#fdfcf9]",
+                    "border-b border-border align-top last:border-b-0",
+                    (event.deprecated || event.hidden) && "bg-card",
                   )}
                 >
                   <td className="max-w-[320px] px-[18px] py-3">
@@ -239,7 +239,7 @@ export function CatalogTable({
                       </p>
                     ) : null}
                     {event.similar.length ? (
-                      <p className="mt-1 text-[11px] text-amber-700">
+                      <p className="mt-1 text-[11px] text-warning">
                         Looks like{" "}
                         {event.similar.map((similar, index) => (
                           <span key={similar.name}>
@@ -301,7 +301,7 @@ export function CatalogTable({
                     className={cn(
                       "whitespace-nowrap px-3 py-3",
                       event.status === "stale"
-                        ? "text-amber-700"
+                        ? "text-warning"
                         : "text-muted-foreground",
                     )}
                     title={event.lastSeen ?? undefined}

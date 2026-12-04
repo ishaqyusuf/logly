@@ -2,7 +2,7 @@ import type { RetentionGranularity } from "@logly/utils";
 import { format } from "date-fns";
 
 /** Brand green; heat cells scale its opacity by the retained share. */
-export const RETENTION_COLOR = "#347b56";
+export const RETENTION_COLOR = "#1f8a57";
 
 export function formatRate(rate: number | null | undefined) {
   if (rate === null || rate === undefined) return "—";

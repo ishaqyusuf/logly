@@ -21,7 +21,7 @@ export function SavedFunnels({
   return (
     <nav
       aria-label="Saved funnels"
-      className="flex flex-col gap-1 rounded-xl border bg-white p-3 shadow-soft"
+      className="flex flex-col gap-1 border bg-background p-3"
     >
       <p className="px-2 pb-1 text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
         Saved funnels

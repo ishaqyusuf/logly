@@ -79,7 +79,7 @@ export function ProjectCreateForm({
   if (created) {
     return (
       <div className="space-y-5 py-7">
-        <div className="rounded-xl border border-[#b8d8c1] bg-[#eff8f1] p-4 text-sm text-[#285d3d]">
+        <div className="border border-positive/30 bg-positive/10 p-4 text-sm text-positive">
           <p className="font-medium">{created.project.name} is connected.</p>
           <p className="mt-1 text-xs leading-5">
             Copy these credentials now. Logly stores only their hashes and will
@@ -174,13 +174,13 @@ export function ProjectCreateForm({
           Separate up to 10 HTTPS origins with commas or new lines.
         </span>
       </label>
-      <div className="rounded-xl border border-border bg-white p-4 text-xs leading-5 text-muted-foreground">
+      <div className="border border-border bg-background p-4 text-xs leading-5 text-muted-foreground">
         Valid event names are discovered automatically when your application
         sends them. Logly creates separate client-ingest, server-write, read,
         and admin credentials; each plaintext credential is shown once.
       </div>
       {error ? (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-negative">
           {error}
         </p>
       ) : null}

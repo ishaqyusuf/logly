@@ -22,7 +22,7 @@ export function PercentChange({
     <span
       className={cn(
         "inline-flex items-center gap-0.5 whitespace-nowrap text-[11px] font-medium tabular-nums",
-        positive ? "text-emerald-700" : "text-red-600",
+        positive ? "text-positive" : "text-negative",
         className,
       )}
     >

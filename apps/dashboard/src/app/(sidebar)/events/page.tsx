@@ -14,6 +14,7 @@ import {
 } from "@/lib/dashboard-data";
 import { projectWorkspaceHref } from "@/lib/project-workspace";
 import { loadProjectWorkspace } from "@/lib/project-workspace-server";
+import { getInitialTableSettings } from "@/utils/columns";
 
 export const metadata: Metadata = { title: "Events" };
 export const dynamic = "force-dynamic";
@@ -63,13 +64,15 @@ export default async function EventsPage({
     sort: params.sort as AnalyticsEventQuery["sort"],
     pageSize: 50,
   };
-  const [initialPage, options, initialSummary] = await Promise.all([
+  const [initialPage, options, initialSummary, initialSettings] =
+    await Promise.all([
     getDashboardEventPage(query),
     getDashboardEventOptions({
       organization: workspace.organization?.slug,
       project: workspace.project.slug,
     }),
     getDashboardEventSummary(query),
+    getInitialTableSettings("events"),
   ]);
 
   return (
@@ -95,6 +98,7 @@ export default async function EventsPage({
             options={options}
             initialSummary={initialSummary}
             projectName={workspace.project.name}
+            initialSettings={initialSettings}
             scope={{
               organization: workspace.organization?.slug,
               project: workspace.project.slug,

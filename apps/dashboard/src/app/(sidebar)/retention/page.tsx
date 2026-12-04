@@ -109,7 +109,7 @@ export default async function RetentionPage({
             <RetentionMetrics report={report} />
             <RetentionCurve report={report} />
             <RetentionGrid report={report} releases={releases} />
-            <aside className="flex gap-2.5 rounded-xl border bg-[#faf9f6] px-[18px] py-3 text-[11px] leading-relaxed text-muted-foreground">
+            <aside className="flex gap-2.5 border bg-card px-[18px] py-3 text-[11px] leading-relaxed text-muted-foreground">
               <Info className="mt-0.5 size-3.5 shrink-0" />
               <p>
                 <span className="font-medium text-foreground">
@@ -125,7 +125,7 @@ export default async function RetentionPage({
             </aside>
           </>
         ) : (
-          <section className="flex flex-col items-center rounded-xl border border-dashed bg-white px-6 py-12 text-center">
+          <section className="flex flex-col items-center border border-dashed bg-background px-6 py-12 text-center">
             <Repeat className="size-6 text-muted-foreground" />
             <h3 className="mt-3 text-sm font-semibold">
               No visits recorded for {project.name}

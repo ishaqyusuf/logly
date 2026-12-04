@@ -20,9 +20,9 @@ export function TrackingAlertBanner({
   return (
     <div
       role="status"
-      className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900"
+      className="flex flex-wrap items-center gap-x-3 gap-y-2 border border-negative/30 bg-negative/10 px-4 py-3 text-sm text-negative"
     >
-      <AlertTriangle className="size-4 shrink-0 text-red-600" aria-hidden />
+      <AlertTriangle className="size-4 shrink-0 text-negative" aria-hidden />
       <p className="min-w-0 flex-1">
         <span className="font-semibold">
           {severityLabels[state.status]}
@@ -35,7 +35,7 @@ export function TrackingAlertBanner({
       </p>
       <Link
         href={historyHref}
-        className="flex items-center gap-1 text-xs font-medium text-red-800 underline-offset-2 hover:underline"
+        className="flex items-center gap-1 text-xs font-medium text-negative underline-offset-2 hover:underline"
       >
         Alert history <ArrowRight className="size-3.5" />
       </Link>

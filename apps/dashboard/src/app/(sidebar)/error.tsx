@@ -15,7 +15,7 @@ export default function SidebarError({
   return (
     <div className="grid min-h-[70vh] place-items-center px-4">
       <div className="max-w-sm text-center">
-        <div className="mx-auto mb-5 grid h-11 w-11 place-items-center rounded-full border border-red-200 bg-red-50 text-red-600">
+        <div className="mx-auto mb-5 grid h-11 w-11 place-items-center rounded-full border border-negative/30 bg-negative/10 text-negative">
           <AlertTriangle className="h-5 w-5" />
         </div>
         <h2 className="font-semibold">The dashboard could not load</h2>

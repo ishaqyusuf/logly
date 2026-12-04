@@ -31,7 +31,7 @@ export function RetentionEventSelect({
         id={id}
         value={value ?? ""}
         disabled={pending}
-        className="h-9 w-[180px] bg-white text-xs"
+        className="h-9 w-[180px] bg-background text-xs"
         onChange={(event) => {
           const params = new URLSearchParams(query);
           if (event.target.value) params.set("event", event.target.value);

@@ -2,14 +2,17 @@
 
 import { cn } from "@logly/ui/cn";
 import { TableCell, TableRow } from "@logly/ui/table";
-import {
-  type ColumnOrderState,
-  type ColumnSizingState,
-  flexRender,
-  type Row,
-  type VisibilityState,
+import type {
+  Cell,
+  ColumnOrderState,
+  ColumnSizingState,
+  Row,
+  VisibilityState,
 } from "@tanstack/react-table";
-import { type CSSProperties, memo, type ReactNode } from "react";
+import { flexRender } from "@tanstack/react-table";
+import type React from "react";
+import type { CSSProperties } from "react";
+import { memo } from "react";
 import { ACTIONS_FULL_WIDTH_CELL_CLASS, type TableColumnMeta } from "./types";
 
 interface VirtualRowProps<TData> {
@@ -24,6 +27,7 @@ interface VirtualRowProps<TData> {
   columnOrder?: ColumnOrderState;
   columnVisibility?: VisibilityState;
   isSelected?: boolean;
+  isExporting?: boolean;
 }
 
 function VirtualRowInner<TData>({
@@ -36,49 +40,65 @@ function VirtualRowInner<TData>({
   nonClickableColumns = new Set(["select", "actions"]),
 }: VirtualRowProps<TData>) {
   const cells = row.getVisibleCells();
-  const hasNonStickyBeforeActions = cells.some(
-    (cell) =>
-      cell.column.id !== "actions" &&
-      !(cell.column.columnDef.meta as TableColumnMeta | undefined)?.sticky,
-  );
+  const lastCellId = cells[cells.length - 1]?.column.id ?? "";
+
+  // Check if there are any non-sticky columns visible before actions
+  const hasNonStickyBeforeActions = cells.some((cell) => {
+    if (cell.column.id === "actions") return false;
+    const meta = cell.column.columnDef.meta as TableColumnMeta | undefined;
+    return !(meta?.sticky ?? false);
+  });
+
   return (
     <TableRow
       data-index={row.index}
-      data-state={row.getIsSelected() ? "selected" : undefined}
-      className="group absolute left-0 top-0 flex w-full min-w-full cursor-pointer items-center border-0 hover:bg-muted"
+      className={cn(
+        "group cursor-pointer select-text",
+        "hover:bg-[#F2F1EF] hover:dark:bg-[#0f0f0f]",
+        "flex items-center border-0",
+        "absolute top-0 left-0 w-full min-w-full",
+      )}
       style={{
         height: rowHeight,
         transform: `translateY(${virtualStart}px)`,
         contain: "layout style paint",
       }}
     >
-      {cells.map((cell, index) => {
-        const id = cell.column.id;
+      {cells.map((cell: Cell<TData, unknown>, cellIndex: number) => {
+        const columnId = cell.column.id;
         const meta = cell.column.columnDef.meta as TableColumnMeta | undefined;
-        const actionsFullWidth = id === "actions" && !hasNonStickyBeforeActions;
+        const isSticky = meta?.sticky ?? false;
+        const isActions = columnId === "actions";
         const isLastBeforeActions =
-          index === cells.length - 2 &&
-          cells[cells.length - 1]?.column.id === "actions";
+          cellIndex === cells.length - 2 && lastCellId === "actions";
+        const actionsFullWidth = isActions && !hasNonStickyBeforeActions;
+        const shouldFlex =
+          (isLastBeforeActions && !isSticky) || actionsFullWidth;
+
+        const cellStyle: CSSProperties = {
+          width: actionsFullWidth ? undefined : cell.column.getSize(),
+          ...(!actionsFullWidth && getStickyStyle(columnId)),
+          ...(shouldFlex && { flex: 1 }),
+        };
+
+        const cellClassName = actionsFullWidth
+          ? ACTIONS_FULL_WIDTH_CELL_CLASS
+          : getStickyClassName(columnId, meta?.className);
+
         return (
           <TableCell
             key={cell.id}
             className={cn(
-              "flex h-full items-center border-b border-border",
-              actionsFullWidth
-                ? ACTIONS_FULL_WIDTH_CELL_CLASS
-                : getStickyClassName(id, meta?.className),
-              id === "actions" && "justify-center",
+              "h-full flex items-center border-b border-border",
+              cellClassName,
+              isActions && "justify-center",
             )}
-            style={{
-              width: actionsFullWidth ? undefined : cell.column.getSize(),
-              ...(!actionsFullWidth && getStickyStyle(id)),
-              ...((isLastBeforeActions && !meta?.sticky) || actionsFullWidth
-                ? { flex: 1 }
-                : {}),
+            style={cellStyle}
+            onClick={() => {
+              if (!nonClickableColumns.has(columnId)) {
+                onCellClick?.(row.id, columnId);
+              }
             }}
-            onClick={() =>
-              !nonClickableColumns.has(id) && onCellClick?.(row.id, id)
-            }
           >
             <div className="w-full overflow-hidden truncate">
               {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -90,22 +110,29 @@ function VirtualRowInner<TData>({
   );
 }
 
+// Custom comparison for memo - re-render when row data, position, or column state changes
 function arePropsEqual<TData>(
-  previous: VirtualRowProps<TData>,
-  next: VirtualRowProps<TData>,
-) {
+  prevProps: VirtualRowProps<TData>,
+  nextProps: VirtualRowProps<TData>,
+): boolean {
   return (
-    previous.row.id === next.row.id &&
-    previous.virtualStart === next.virtualStart &&
-    previous.rowHeight === next.rowHeight &&
-    previous.isSelected === next.isSelected &&
-    previous.columnSizing === next.columnSizing &&
-    previous.columnOrder === next.columnOrder &&
-    previous.columnVisibility === next.columnVisibility &&
-    previous.row.original === next.row.original
+    prevProps.row.id === nextProps.row.id &&
+    prevProps.virtualStart === nextProps.virtualStart &&
+    prevProps.rowHeight === nextProps.rowHeight &&
+    // Check if row selection state changed (use prop for reliable comparison)
+    prevProps.isSelected === nextProps.isSelected &&
+    // Check if exporting state changed (for showing loading spinners)
+    prevProps.isExporting === nextProps.isExporting &&
+    // Re-render when column sizing, order, or visibility changes (reference equality)
+    prevProps.columnSizing === nextProps.columnSizing &&
+    prevProps.columnOrder === nextProps.columnOrder &&
+    prevProps.columnVisibility === nextProps.columnVisibility &&
+    // Re-render when row data changes (e.g., category, assigned, status)
+    prevProps.row.original === nextProps.row.original
   );
 }
 
+// Export memoized component with generics
 export const VirtualRow = memo(VirtualRowInner, arePropsEqual) as <TData>(
   props: VirtualRowProps<TData>,
-) => ReactNode;
+) => React.ReactNode;

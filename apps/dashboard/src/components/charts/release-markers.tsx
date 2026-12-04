@@ -9,7 +9,7 @@ import { format } from "date-fns";
 import { useMemo } from "react";
 import { ReferenceLine } from "recharts";
 
-export const RELEASE_MARKER_COLOR = "#b45309";
+export const RELEASE_MARKER_COLOR = "hsl(var(--warning))";
 const TOOLTIP_RELEASE_LIMIT = 3;
 
 /** Releases grouped by the chart bucket they fall in. */
@@ -85,7 +85,7 @@ export function ReleaseTooltipList({
   if (!releases?.length) return null;
   const shown = releases.slice(0, TOOLTIP_RELEASE_LIMIT);
   return (
-    <div className="mt-2 space-y-1.5 border-t border-[#efece6] pt-2">
+    <div className="mt-2 space-y-1.5 border-t border-border pt-2">
       {shown.map((release) => {
         const at = new Date(release.deployedAt);
         return (

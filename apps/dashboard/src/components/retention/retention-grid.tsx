@@ -43,7 +43,7 @@ export function RetentionGrid({
   const cohorts = [...report.cohorts].reverse();
 
   return (
-    <section className="overflow-hidden rounded-xl border bg-white shadow-soft">
+    <section className="overflow-hidden border bg-background">
       <div className="flex flex-wrap items-start justify-between gap-3 px-[18px] pb-3 pt-4">
         <div>
           <h3 className="text-[13px] font-semibold">Cohorts</h3>
@@ -77,7 +77,7 @@ export function RetentionGrid({
             <tr className="text-[11px] text-muted-foreground">
               <th
                 scope="col"
-                className="sticky left-0 z-10 bg-white px-[18px] py-2 text-left font-medium"
+                className="sticky left-0 z-10 bg-background px-[18px] py-2 text-left font-medium"
               >
                 Cohort
               </th>
@@ -96,10 +96,10 @@ export function RetentionGrid({
             </tr>
           </thead>
           <tbody>
-            <tr className="bg-[#faf9f6] font-medium">
+            <tr className="bg-card font-medium">
               <th
                 scope="row"
-                className="sticky left-0 z-10 bg-[#faf9f6] px-[18px] py-2 text-left"
+                className="sticky left-0 z-10 bg-card px-[18px] py-2 text-left"
               >
                 Average
               </th>
@@ -126,7 +126,7 @@ export function RetentionGrid({
                 <tr key={cohort.start}>
                   <th
                     scope="row"
-                    className="sticky left-0 z-10 whitespace-nowrap border-t bg-white px-[18px] py-1.5 text-left font-medium"
+                    className="sticky left-0 z-10 whitespace-nowrap border-t bg-background px-[18px] py-1.5 text-left font-medium"
                   >
                     <span className="flex items-center gap-1.5">
                       {formatCohort(cohort.start, report.granularity)}
@@ -159,7 +159,7 @@ export function RetentionGrid({
                         <div
                           className={cn(
                             "flex h-10 flex-col items-center justify-center rounded-md tabular-nums",
-                            partial && "border border-dashed border-[#cfcac0]",
+                            partial && "border border-dashed border-input",
                             cell.rate > 0.55 && !partial
                               ? "text-white"
                               : "text-foreground",

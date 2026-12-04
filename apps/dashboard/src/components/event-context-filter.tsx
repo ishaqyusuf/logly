@@ -40,7 +40,7 @@ export function EventContextFilter({ project }: { project: string }) {
   return (
     <section
       aria-label="Group and property filters"
-      className="space-y-4 rounded-xl border bg-background p-4"
+      className="space-y-4 border bg-background p-4"
     >
       <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-end">
         <label

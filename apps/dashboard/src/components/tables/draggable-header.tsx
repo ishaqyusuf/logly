@@ -7,17 +7,21 @@ import { TableHead } from "@logly/ui/table";
 import { GripVertical } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 
+interface DraggableHeaderProps {
+  id: string;
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+  disabled?: boolean;
+}
+
 export function DraggableHeader({
   id,
   children,
   className,
   style,
-}: {
-  id: string;
-  children: ReactNode;
-  className?: string;
-  style?: CSSProperties;
-}) {
+  disabled = false,
+}: DraggableHeaderProps) {
   const {
     attributes,
     listeners,
@@ -25,27 +29,38 @@ export function DraggableHeader({
     transform,
     transition,
     isDragging,
-  } = useSortable({ id });
+  } = useSortable({
+    id,
+    disabled,
+  });
+
+  const dragStyle: CSSProperties = {
+    // Use Translate instead of Transform to avoid scaling content
+    transform: CSS.Translate.toString(transform),
+    transition,
+    ...style,
+  };
+
   return (
     <TableHead
       ref={setNodeRef}
       className={cn(
-        "group/header relative flex h-full select-none items-center border-t border-border px-4",
-        isDragging && "z-50 border bg-background",
+        "group/header relative h-full px-4 border-t border-border flex items-center select-none",
+        "shadow-none outline-none ring-0 focus:shadow-none focus:outline-none focus:ring-0 hover:shadow-none",
+        isDragging && "border border-border bg-background z-50",
         className,
       )}
-      style={{
-        transform: CSS.Translate.toString(transform),
-        transition,
-        ...style,
-      }}
+      style={dragStyle}
     >
-      <div className="min-w-0 flex-1 overflow-hidden">{children}</div>
-      <GripVertical
-        className="ml-1 size-3.5 shrink-0 cursor-grab text-muted-foreground opacity-0 group-hover/header:opacity-100"
-        {...attributes}
-        {...listeners}
-      />
+      <div className="flex-1 min-w-0 overflow-hidden">{children}</div>
+      {!disabled && (
+        <GripVertical
+          size={14}
+          className="ml-1 text-muted-foreground opacity-0 group-hover/header:opacity-100 flex-shrink-0 cursor-grab active:cursor-grabbing"
+          {...attributes}
+          {...listeners}
+        />
+      )}
     </TableHead>
   );
 }

@@ -23,7 +23,7 @@ function VersionLabel({ row }: { row: AppVersionRow }) {
         </span>
       )}
       {row.latest ? (
-        <span className="shrink-0 rounded-full bg-[#347b56]/10 px-1.5 py-px text-[10px] font-medium text-[#347b56]">
+        <span className="shrink-0 rounded-full bg-positive/10 px-1.5 py-px text-[10px] font-medium text-positive">
           Latest
         </span>
       ) : null}
@@ -39,7 +39,7 @@ function Builds({ builds }: { builds: AppVersionRow["builds"] }) {
       {shown.map((build) => (
         <span
           key={build.build ?? "none"}
-          className="rounded border bg-[#fbfaf7] px-1.5 py-px font-mono text-[10px]"
+          className="rounded border bg-card px-1.5 py-px font-mono text-[10px]"
           title={`${build.users.toLocaleString()} users`}
         >
           {build.build ?? "no build"}{" "}
@@ -69,7 +69,7 @@ function ShareBar({
       <span className="w-8 text-right tabular-nums">
         {users.toLocaleString()}
       </span>
-      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#f0ede7]">
+      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-accent">
         <span
           className="block h-full rounded-full"
           style={{
@@ -87,7 +87,7 @@ function ShareBar({
 
 export function VersionsTable({ versions }: { versions: AppVersionRow[] }) {
   return (
-    <section className="overflow-hidden rounded-xl border bg-white shadow-soft">
+    <section className="overflow-hidden border bg-background">
       <div className="flex flex-wrap items-center justify-between gap-3 px-[18px] pb-3 pt-4">
         <h3 className="text-[13px] font-semibold">Versions</h3>
         <span className="text-[11px] text-muted-foreground">
@@ -98,7 +98,7 @@ export function VersionsTable({ versions }: { versions: AppVersionRow[] }) {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[860px] text-xs">
             <thead>
-              <tr className="border-y bg-[#fbfaf7] text-left text-[11px] text-muted-foreground">
+              <tr className="border-y bg-card text-left text-[11px] text-muted-foreground">
                 <th scope="col" className="px-[18px] py-2 font-medium">
                   Version
                 </th>
@@ -182,7 +182,7 @@ export function VersionsTable({ versions }: { versions: AppVersionRow[] }) {
           </table>
         </div>
       ) : (
-        <p className="mx-[18px] mb-4 rounded-lg border border-dashed p-6 text-center text-xs text-muted-foreground">
+        <p className="mx-[18px] mb-4 border border-dashed p-6 text-center text-xs text-muted-foreground">
           No mobile events in this range.
         </p>
       )}

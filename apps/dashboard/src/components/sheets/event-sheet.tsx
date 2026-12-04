@@ -35,7 +35,7 @@ export function EventSheet() {
 
   return (
     <Sheet open={open} onOpenChange={(next) => !next && setParams(null)}>
-      <SheetContent className="overflow-y-auto bg-[#fbfaf7] p-0 sm:max-w-[560px]">
+      <SheetContent className="overflow-y-auto bg-card p-0 sm:max-w-[560px]">
         <EventContent
           event={eventQuery.data}
           loading={eventQuery.isLoading}

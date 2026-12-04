@@ -41,7 +41,7 @@ export default async function SettingsPage({
       <ScrollableContent>
         <div className="mx-auto grid min-h-[65vh] max-w-2xl place-items-center text-center">
           <div>
-            <div className="mx-auto grid size-12 place-items-center rounded-xl bg-[#edf3ee] text-[#347b56]">
+            <div className="mx-auto grid size-12 place-items-center bg-positive/10 text-positive">
               <Globe2 className="size-5" />
             </div>
             <h2 className="mt-5 text-xl font-semibold">
@@ -86,7 +86,7 @@ export default async function SettingsPage({
             Configuration and privacy boundaries for this workspace.
           </p>
         </div>
-        <section className="rounded-xl border bg-white shadow-soft">
+        <section className="border bg-background">
           <div className="flex items-center justify-between border-b p-5">
             <div>
               <h3 className="text-sm font-semibold">Project identity</h3>
@@ -124,7 +124,7 @@ export default async function SettingsPage({
             </SettingField>
           </div>
         </section>
-        <section className="rounded-xl border bg-white shadow-soft">
+        <section className="border bg-background">
           <div className="flex items-center justify-between border-b p-5">
             <div>
               <h3 className="text-sm font-semibold">Collector</h3>
@@ -181,7 +181,7 @@ export default async function SettingsPage({
           />
         ) : null}
         <PasskeySettings />
-        <section className="rounded-xl border bg-white shadow-soft">
+        <section className="border bg-background">
           <div className="border-b p-5">
             <h3 className="text-sm font-semibold">Privacy defaults</h3>
             <p className="mt-1 text-xs text-muted-foreground">
@@ -248,7 +248,7 @@ function PrivacyRow({
 }) {
   return (
     <div className="flex items-center gap-4 p-5">
-      <div className="grid size-9 place-items-center rounded-lg bg-[#edf3ee] text-[#347b56]">
+      <div className="grid size-9 place-items-center bg-positive/10 text-positive">
         <Icon className="size-4" />
       </div>
       <div className="flex-1">

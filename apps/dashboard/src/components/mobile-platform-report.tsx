@@ -38,7 +38,7 @@ export function MobilePlatformReport({
             {summary.platforms.map((platform) => (
               <div
                 key={platform.platform}
-                className="flex min-w-0 flex-col gap-4 rounded-xl border bg-muted/20 p-4"
+                className="flex min-w-0 flex-col gap-4 border bg-muted/20 p-4"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
@@ -68,7 +68,7 @@ export function MobilePlatformReport({
             ))}
           </div>
         ) : (
-          <p className="rounded-xl border border-dashed p-6 text-sm text-muted-foreground">
+          <p className="border border-dashed p-6 text-sm text-muted-foreground">
             No mobile events in this period. Android and iOS appear separately
             after the first app session arrives.
           </p>
@@ -91,7 +91,7 @@ export function MobilePlatformReport({
               {summary.versions.slice(0, 8).map((version) => (
                 <li
                   key={`${version.platform}-${version.version}-${version.build ?? "unknown"}`}
-                  className="flex min-w-0 items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm hover:bg-muted/50"
+                  className="flex min-w-0 items-center justify-between gap-3 px-3 py-2 text-sm hover:bg-muted/50"
                 >
                   <span className="min-w-0 truncate">
                     <span className="capitalize">{version.platform}</span>{" "}
@@ -118,7 +118,7 @@ export function MobilePlatformReport({
 
 function Metric({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-xl border bg-background p-4">
+    <div className="border bg-background p-4">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="mt-2 text-2xl font-medium tabular-nums">
         {value.toLocaleString()}

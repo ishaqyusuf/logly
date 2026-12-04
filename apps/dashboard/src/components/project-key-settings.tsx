@@ -53,7 +53,7 @@ export function ProjectKeySettings({
   }
 
   return (
-    <section className="rounded-xl border bg-white shadow-soft">
+    <section className="border bg-background">
       <div className="border-b p-5">
         <h3 className="text-sm font-semibold">Project keys</h3>
         <p className="mt-1 text-xs leading-5 text-muted-foreground">
@@ -144,7 +144,7 @@ export function ProjectKeySettings({
           </>
         )}
         {error ? (
-          <p role="alert" className="text-sm text-red-700">
+          <p role="alert" className="text-sm text-negative">
             {error}
           </p>
         ) : null}

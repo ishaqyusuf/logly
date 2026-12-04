@@ -8,6 +8,7 @@ import type {
 import { EventAnalytics } from "./event-analytics";
 import { DeprecatedEventsProvider } from "./event-catalog/deprecated-events";
 import { EventContextFilter } from "./event-context-filter";
+import type { TableSettings } from "@/utils/table-settings";
 import { DataTable } from "./tables/events/data-table";
 
 export function EventsWorkspace({
@@ -16,12 +17,14 @@ export function EventsWorkspace({
   scope,
   initialSummary,
   projectName,
+  initialSettings,
 }: {
   initialPage: AnalyticsEventPage;
   options: AnalyticsEventFilterOptions;
   scope: { organization?: string; project: string };
   initialSummary: AnalyticsEventSummary;
   projectName: string;
+  initialSettings?: Partial<TableSettings>;
 }) {
   return (
     <DeprecatedEventsProvider names={options.deprecated}>
@@ -32,7 +35,12 @@ export function EventsWorkspace({
           scope={scope}
           projectName={projectName}
         />
-        <DataTable initialPage={initialPage} options={options} scope={scope} />
+        <DataTable
+          initialPage={initialPage}
+          options={options}
+          scope={scope}
+          initialSettings={initialSettings}
+        />
       </div>
     </DeprecatedEventsProvider>
   );

@@ -65,13 +65,13 @@ function TrendTooltip({
   const current = payload.find((item) => item.dataKey === "current")?.value;
   const previous = payload.find((item) => item.dataKey === "previous")?.value;
   return (
-    <div className="min-w-[150px] rounded-[10px] border border-[#e3dfd8] bg-white px-3 py-2 text-xs shadow-[0_12px_32px_rgba(16,16,16,.08)]">
+    <div className="min-w-[150px] border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
       <p className="mb-1.5 text-[11px] text-muted-foreground">
         {formatTooltipLabel(String(label), granularity)}
       </p>
       <p className="flex items-center justify-between gap-4">
         <span className="flex items-center gap-1.5 text-muted-foreground">
-          <span className="size-2 rounded-[2px] bg-[#347b56]" />
+          <span className="size-2 rounded-[2px] bg-positive" />
           {metricLabel}
         </span>
         <span className="font-medium tabular-nums">
@@ -81,7 +81,7 @@ function TrendTooltip({
       {typeof previous === "number" ? (
         <p className="mt-0.5 flex items-center justify-between gap-4">
           <span className="flex items-center gap-1.5 text-muted-foreground">
-            <span className="size-2 rounded-[2px] bg-[#9a958c]/60" />
+            <span className="size-2 rounded-[2px] bg-muted-foreground/60" />
             Previous period
           </span>
           <span className="tabular-nums">{previous.toLocaleString()}</span>
@@ -133,31 +133,31 @@ export function OverviewTrendChart({
               x2="0"
               y2="1"
             >
-              <stop offset="0%" stopColor="#347b56" stopOpacity={0.22} />
-              <stop offset="100%" stopColor="#347b56" stopOpacity={0} />
+              <stop offset="0%" stopColor="var(--chart-fill)" stopOpacity={0.22} />
+              <stop offset="100%" stopColor="var(--chart-fill)" stopOpacity={0} />
             </linearGradient>
           </defs>
           <CartesianGrid
             strokeDasharray="3 3"
             vertical={false}
-            stroke="#e8e5df"
+            stroke="var(--chart-grid)"
           />
           <XAxis
             dataKey="date"
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 11, fill: "#77736c" }}
+            tick={{ fontSize: 11, fill: "var(--chart-axis)" }}
             tickFormatter={(value) => formatTick(String(value), granularity)}
             minTickGap={24}
           />
           <YAxis
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 11, fill: "#77736c" }}
+            tick={{ fontSize: 11, fill: "var(--chart-axis)" }}
             allowDecimals={false}
           />
           <Tooltip
-            cursor={{ stroke: "#cfcac0" }}
+            cursor={{ stroke: "var(--chart-line-secondary)" }}
             content={(props) => (
               <TrendTooltip
                 {...props}
@@ -172,7 +172,7 @@ export function OverviewTrendChart({
             <Line
               type="monotone"
               dataKey="previous"
-              stroke="#9a958c"
+              stroke="var(--chart-line-secondary)"
               strokeWidth={1.5}
               strokeDasharray="4 4"
               dot={false}
@@ -183,10 +183,10 @@ export function OverviewTrendChart({
           <Area
             type="monotone"
             dataKey="current"
-            stroke="#347b56"
+            stroke="var(--chart-line)"
             strokeWidth={2}
             fill="url(#overview-trend-fill)"
-            activeDot={{ r: 4, strokeWidth: 2, fill: "#fff" }}
+            activeDot={{ r: 4, strokeWidth: 2, fill: "hsl(var(--background))" }}
             isAnimationActive={false}
           />
         </ComposedChart>

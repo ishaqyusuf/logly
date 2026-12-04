@@ -132,11 +132,11 @@ export function WorkspaceSelector({
           setOpen((value) => !value);
         }}
         className={cn(
-          "flex h-10 max-w-[min(64vw,360px)] items-center gap-2 rounded-md px-2 text-left text-sm font-medium transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347b56]",
+          "flex h-10 max-w-[min(64vw,360px)] items-center gap-2 rounded-md px-2 text-left text-sm font-medium transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           open && "bg-muted",
         )}
       >
-        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-border bg-white text-[#347b56]">
+        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-border bg-background text-positive">
           <Building2 className="h-3.5 w-3.5" />
         </span>
         <span className="truncate text-muted-foreground">
@@ -148,7 +148,7 @@ export function WorkspaceSelector({
         </span>
         {isTrackingAlertOpen(selectedProject?.trackingAlert?.status) ? (
           <span
-            className="size-2 shrink-0 rounded-full bg-red-500"
+            className="size-2 shrink-0 rounded-full bg-negative"
             role="img"
             aria-label="Tracking alert open"
           />
@@ -159,7 +159,7 @@ export function WorkspaceSelector({
         <div
           id="workspace-selector-menu"
           role="dialog"
-          className="absolute left-0 top-[calc(100%+8px)] z-50 grid w-[26rem] max-w-[calc(100vw-3.5rem)] grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] overflow-hidden rounded-xl border border-border bg-[#fbfaf7] shadow-[0_16px_42px_rgba(15,23,42,0.16)]"
+          className="absolute left-0 top-[calc(100%+8px)] z-50 grid w-[26rem] max-w-[calc(100vw-3.5rem)] grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] overflow-hidden border border-border bg-popover shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
           aria-label="Team and project selector"
         >
           <div className="min-w-0 border-r border-border p-2">
@@ -174,12 +174,12 @@ export function WorkspaceSelector({
                   aria-pressed={organization.id === activeOrganization?.id}
                   onClick={() => setActiveOrganizationId(organization.id)}
                   className={cn(
-                    "flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-xs hover:bg-[#efede7]",
+                    "flex w-full items-center gap-2 px-2 py-2 text-left text-xs hover:bg-accent",
                     organization.id === activeOrganization?.id &&
-                      "bg-[#e8eee9] text-[#286c49]",
+                      "bg-positive/10 text-positive",
                   )}
                 >
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md border border-border bg-white font-semibold">
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md border border-border bg-background font-semibold">
                     {organization.name.slice(0, 1).toUpperCase()}
                   </span>
                   <span className="min-w-0 flex-1 truncate font-medium">
@@ -198,20 +198,20 @@ export function WorkspaceSelector({
               >
                 <input
                   aria-label="Team name"
-                  className="h-9 w-full rounded-md border border-border bg-white px-2 text-xs outline-none focus:border-[#347b56]"
+                  className="h-9 w-full rounded-md border border-border bg-background px-2 text-xs outline-none focus:border-positive"
                   onChange={(event) => setName(event.target.value)}
                   placeholder="Team name"
                   required
                   value={name}
                 />
                 {error ? (
-                  <p role="alert" className="text-xs text-red-700">
+                  <p role="alert" className="text-xs text-negative">
                     {error}
                   </p>
                 ) : null}
                 <div className="flex gap-1">
                   <button
-                    className="h-8 flex-1 rounded-md bg-[#17201b] px-2 text-xs font-medium text-white disabled:opacity-50"
+                    className="h-8 flex-1 rounded-md bg-primary px-2 text-xs font-medium text-white disabled:opacity-50"
                     disabled={submitting}
                     type="submit"
                   >
@@ -250,16 +250,16 @@ export function WorkspaceSelector({
                   }
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "flex items-center gap-2 rounded-lg px-2 py-2 text-xs hover:bg-[#efede7]",
+                    "flex items-center gap-2 px-2 py-2 text-xs hover:bg-accent",
                     item.id === selectedProject?.id &&
-                      "bg-[#e8eee9] font-semibold text-[#286c49]",
+                      "bg-positive/10 font-semibold text-positive",
                   )}
                 >
                   <FolderKanban className="h-3.5 w-3.5 shrink-0" />
                   <span className="min-w-0 flex-1 truncate">{item.name}</span>
                   {isTrackingAlertOpen(item.trackingAlert?.status) ? (
                     <span
-                      className="shrink-0 rounded-full bg-red-50 px-1.5 py-0.5 text-[10px] font-semibold text-red-700"
+                      className="shrink-0 rounded-full bg-negative/10 px-1.5 py-0.5 text-[10px] font-semibold text-negative"
                       title="Tracking volume is far below normal"
                     >
                       {item.trackingAlert?.status === "stopped"

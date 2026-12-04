@@ -1,7 +1,5 @@
 "use client";
 
-import { closestCenter, DndContext } from "@dnd-kit/core";
-import { Table, TableBody } from "@logly/ui/table";
 import type {
   AnalyticsEventFilterOptions,
   AnalyticsEventPage,
@@ -13,21 +11,19 @@ import {
   type RowSelectionState,
   useReactTable,
 } from "@tanstack/react-table";
-import { useVirtualizer } from "@tanstack/react-virtual";
 import dynamic from "next/dynamic";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { EventHeader } from "@/components/event-header";
 import { prefetchGlobalSheets } from "@/components/sheets/global-sheets-provider";
-import { VirtualRow } from "@/components/tables/core/virtual-row";
+import { VirtualTable } from "@/components/tables/core";
 import { useEventFilterParams } from "@/hooks/use-event-filter-params";
 import { useEventParams } from "@/hooks/use-event-params";
-import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
-import { useTableDnd } from "@/hooks/use-table-dnd";
 import { useTableSettings } from "@/hooks/use-table-settings";
+import { getColumnIds, type TableSettings } from "@/utils/table-settings";
 
 import { columns } from "./columns";
 import { EmptyState, NoResults } from "./empty-states";
-import { DataTableHeader } from "./table-header";
+import { useEventTableSort } from "./table-header";
 
 const BottomBar = dynamic(
   () => import("./bottom-bar").then((module) => module.BottomBar),
@@ -35,9 +31,7 @@ const BottomBar = dynamic(
 );
 
 const NON_CLICKABLE_COLUMNS = new Set(["select", "actions"]);
-const COLUMN_IDS = columns
-  .map((column) => column.id)
-  .filter((id): id is string => Boolean(id));
+const COLUMN_IDS = getColumnIds(columns);
 
 function makeSearchParams(query: AnalyticsEventQuery) {
   const params = new URLSearchParams();
@@ -52,12 +46,14 @@ export function DataTable({
   initialPage,
   options,
   scope,
+  initialSettings,
 }: {
   initialPage: AnalyticsEventPage;
   options: AnalyticsEventFilterOptions;
   scope: { organization?: string; project?: string };
+  initialSettings?: Partial<TableSettings>;
 }) {
-  const parentRef = useRef<HTMLDivElement>(null);
+  const sort = useEventTableSort();
   const { filter, hasFilters } = useEventFilterParams();
   const { setParams } = useEventParams();
   const [selectionUsed, setSelectionUsed] = useState(false);
@@ -69,7 +65,11 @@ export function DataTable({
     setColumnSizing,
     columnOrder,
     setColumnOrder,
-  } = useTableSettings("events", COLUMN_IDS);
+  } = useTableSettings({
+    tableId: "events",
+    initialSettings,
+    columnIds: COLUMN_IDS,
+  });
   const sources = filter.sources?.filter(
     (source): source is "browser" | "server" | "mobile" =>
       source === "browser" || source === "server" || source === "mobile",
@@ -151,44 +151,15 @@ export function DataTable({
     onColumnOrderChange: setColumnOrder,
     state: { rowSelection, columnVisibility, columnSizing, columnOrder },
   });
-  const { sensors, handleDragEnd } = useTableDnd(table);
-  const rows = table.getRowModel().rows;
-  const rowVirtualizer = useVirtualizer({
-    count: rows.length,
-    getScrollElement: () => parentRef.current,
-    estimateSize: () => 57,
-    overscan: 10,
-  });
-  useInfiniteScroll({
-    scrollRef: parentRef,
-    rowVirtualizer,
-    rowCount: rows.length,
-    hasNextPage,
-    isFetchingNextPage,
-    fetchNextPage: () => {
-      void fetchNextPage();
-    },
-  });
   const handleCellClick = useCallback(
     (rowId: string) => {
       void setParams({ eventId: rowId, eventType: "details" });
     },
     [setParams],
   );
-  const stickyStyle = useCallback((columnId: string) => {
-    if (columnId === "select")
-      return { position: "sticky" as const, left: 0, zIndex: 12 };
-    if (columnId === "event")
-      return { position: "sticky" as const, left: 46, zIndex: 11 };
-    if (columnId === "actions")
-      return { position: "sticky" as const, right: 0, zIndex: 11 };
-    return {};
-  }, []);
-  const stickyClassName = useCallback(
-    (columnId: string, baseClassName?: string) =>
-      `${baseClassName ?? ""} ${columnId === "select" || columnId === "event" || columnId === "actions" ? "sticky bg-background group-hover:bg-muted" : ""}`,
-    [],
-  );
+  const fetchMore = useCallback(() => {
+    void fetchNextPage();
+  }, [fetchNextPage]);
   const exportEvents = () => {
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(tableData, null, 2)], {
@@ -216,52 +187,29 @@ export function DataTable({
         <EmptyState />
       ) : (
         <div className="relative">
-          <div
-            ref={parentRef}
-            className="h-[620px] min-h-[390px] max-h-[calc(100vh-120px)] overflow-auto overscroll-contain rounded-xl border border-border bg-background shadow-soft scrollbar-hide"
-          >
-            <DndContext
-              id="events-table-dnd"
-              sensors={sensors}
-              collisionDetection={closestCenter}
-              onDragEnd={handleDragEnd}
-            >
-              <Table className="min-w-[900px]">
-                <DataTableHeader table={table} containerRef={parentRef} />
-                <TableBody
-                  onMouseEnter={prefetchGlobalSheets}
-                  onFocus={prefetchGlobalSheets}
-                  className="relative block"
-                  style={{ height: rowVirtualizer.getTotalSize() }}
-                >
-                  {rowVirtualizer.getVirtualItems().map((item) => {
-                    const row = rows[item.index];
-                    return row ? (
-                      <VirtualRow
-                        key={row.id}
-                        row={row}
-                        virtualStart={item.start}
-                        rowHeight={57}
-                        onCellClick={handleCellClick}
-                        nonClickableColumns={NON_CLICKABLE_COLUMNS}
-                        getStickyStyle={stickyStyle}
-                        getStickyClassName={stickyClassName}
-                        columnSizing={columnSizing}
-                        columnOrder={columnOrder}
-                        columnVisibility={columnVisibility}
-                        isSelected={rowSelection[row.id] ?? false}
-                      />
-                    ) : null;
-                  })}
-                </TableBody>
-              </Table>
-            </DndContext>
-            {isFetchingNextPage && (
-              <div className="sticky bottom-0 border-t bg-background/90 py-2 text-center text-xs text-muted-foreground backdrop-blur">
-                Loading more events…
-              </div>
-            )}
-          </div>
+          <VirtualTable
+            tableId="events"
+            table={table}
+            sort={sort}
+            onRowClick={handleCellClick}
+            nonClickableColumns={NON_CLICKABLE_COLUMNS}
+            selectAllLabel="Select all events"
+            height="max(390px, calc(100vh - 290px))"
+            className="border-t"
+            onBodyPointerEnter={prefetchGlobalSheets}
+            infinite={{
+              hasNextPage,
+              isFetchingNextPage,
+              fetchNextPage: fetchMore,
+            }}
+            footer={
+              isFetchingNextPage ? (
+                <div className="sticky bottom-0 border-t bg-background/90 py-2 text-center text-xs text-muted-foreground backdrop-blur">
+                  Loading more events…
+                </div>
+              ) : null
+            }
+          />
           {selectionUsed && (
             <BottomBar
               selected={table

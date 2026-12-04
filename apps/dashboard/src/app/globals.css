@@ -2,14 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Ledger theme (workshop logly/dashboard/shell-redesign, direction 02):
+   Midday-style monochrome surfaces, hairline borders, near-square corners.
+   Green is reserved for the brand mark, positive change and the focused chart line. */
 @layer base {
   :root {
-    --background: 48 20% 98%;
-    --foreground: 30 8% 10%;
-    --border: 35 12% 88%;
-    --muted: 36 16% 94%;
-    --muted-foreground: 30 5% 43%;
-    --accent: 152 45% 41%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 0 0% 7%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 97%;
+    --secondary-foreground: 0 0% 30%;
+    --muted: 0 0% 97%;
+    --muted-foreground: 0 0% 53%;
+    --accent: 40 10% 94%;
+    --accent-foreground: 0 0% 7%;
+    --border: 0 0% 90%;
+    --input: 0 0% 85%;
+    --ring: 0 0% 7%;
+    --positive: 152 68% 28%;
+    --negative: 0 57% 51%;
+    --warning: 36 84% 36%;
+    --brand: 153 66% 19%;
+    --radius: 0.25rem;
+
+    --chart-line: hsl(152 68% 28%);
+    --chart-line-secondary: #a3a3a3;
+    --chart-grid: #ececec;
+    --chart-axis: #8c8c8c;
+    --chart-fill: hsl(152 68% 28%);
+    --chart-bar: #121212;
+    --row-hover: #f2f1ef;
+    --bottom-bar: rgba(247, 247, 247, 0.86);
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 0 0% 76%;
+    --muted: 0 0% 8%;
+    --muted-foreground: 0 0% 53%;
+    --accent: 0 0% 9%;
+    --accent-foreground: 0 0% 98%;
+    --border: 0 0% 11%;
+    --input: 0 0% 16%;
+    --ring: 0 0% 83%;
+    --positive: 153 48% 47%;
+    --negative: 0 82% 68%;
+    --warning: 38 71% 58%;
+    --brand: 153 55% 27%;
+
+    --chart-line: hsl(153 48% 47%);
+    --chart-line-secondary: #5c5c5c;
+    --chart-grid: #1d1d1d;
+    --chart-axis: #6b6b6b;
+    --chart-fill: hsl(153 48% 47%);
+    --chart-bar: #fafafa;
+    --row-hover: #0f0f0f;
+    --bottom-bar: rgba(19, 19, 19, 0.78);
+    color-scheme: dark;
   }
 
   * {
@@ -26,7 +88,11 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
   ::selection {
-    background: rgba(39, 127, 84, 0.18);
+    background: hsl(var(--positive) / 0.18);
+  }
+  :focus-visible {
+    outline: 1.5px solid hsl(var(--ring));
+    outline-offset: 1px;
   }
 }
 
@@ -36,5 +102,15 @@
   }
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -51,7 +51,7 @@ function AdoptionTooltip({
     payload.map((item) => [String(item.dataKey), Number(item.value ?? 0)]),
   );
   return (
-    <div className="min-w-[190px] rounded-[10px] border border-[#e3dfd8] bg-white px-3 py-2 text-xs shadow-[0_12px_32px_rgba(16,16,16,.08)]">
+    <div className="min-w-[190px] border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
       <p className="mb-1.5 text-[11px] text-muted-foreground">
         {formatBucket(String(label), granularity, true)} ·{" "}
         {total.toLocaleString()} users
@@ -130,7 +130,7 @@ export function VersionsAdoptionChart({
   const hasData = report.trend.some((point) => point.total > 0);
 
   return (
-    <section className="overflow-hidden rounded-xl border bg-white shadow-soft">
+    <section className="overflow-hidden border bg-background">
       <div className="flex flex-wrap items-start justify-between gap-3 px-[18px] pb-2 pt-4">
         <div>
           <h3 className="text-[13px] font-semibold">Adoption over time</h3>
@@ -140,7 +140,7 @@ export function VersionsAdoptionChart({
             version of their latest event
           </p>
         </div>
-        <fieldset className="m-0 flex items-center rounded-lg border bg-white p-1">
+        <fieldset className="m-0 flex items-center border bg-background p-1">
           <legend className="sr-only">Chart scale</legend>
           {(["share", "users"] as const).map((option) => (
             <button
@@ -151,7 +151,7 @@ export function VersionsAdoptionChart({
               className={cn(
                 "inline-flex h-7 items-center rounded-md px-2.5 text-xs font-medium",
                 mode === option
-                  ? "border bg-background text-foreground shadow-sm"
+                  ? "border bg-background text-foreground "
                   : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
               )}
             >
@@ -172,13 +172,13 @@ export function VersionsAdoptionChart({
               <CartesianGrid
                 strokeDasharray="3 3"
                 vertical={false}
-                stroke="#e8e5df"
+                stroke="var(--chart-grid)"
               />
               <XAxis
                 dataKey="bucket"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fontSize: 11, fill: "#77736c" }}
+                tick={{ fontSize: 11, fill: "var(--chart-axis)" }}
                 tickFormatter={(value) =>
                   formatBucket(String(value), report.granularity)
                 }
@@ -187,7 +187,7 @@ export function VersionsAdoptionChart({
               <YAxis
                 axisLine={false}
                 tickLine={false}
-                tick={{ fontSize: 11, fill: "#77736c" }}
+                tick={{ fontSize: 11, fill: "var(--chart-axis)" }}
                 allowDecimals={mode === "share"}
                 domain={mode === "share" ? [0, 1] : [0, "auto"]}
                 ticks={mode === "share" ? [0, 0.25, 0.5, 0.75, 1] : undefined}
@@ -196,7 +196,7 @@ export function VersionsAdoptionChart({
                 }
               />
               <Tooltip
-                cursor={{ stroke: "#cfcac0" }}
+                cursor={{ stroke: "var(--chart-line-secondary)" }}
                 content={(props) => (
                   <AdoptionTooltip
                     {...props}
@@ -226,7 +226,7 @@ export function VersionsAdoptionChart({
           </ResponsiveContainer>
         </div>
       ) : (
-        <p className="mx-[18px] mb-4 rounded-lg border border-dashed p-6 text-center text-xs text-muted-foreground">
+        <p className="mx-[18px] mb-4 border border-dashed p-6 text-center text-xs text-muted-foreground">
           No identified app users in this range.
         </p>
       )}

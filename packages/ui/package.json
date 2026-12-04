@@ -57,6 +57,10 @@
     "./field": {
       "types": "./dist/field.d.ts",
       "import": "./dist/field.js"
+    },
+    "./dialog": {
+      "types": "./dist/dialog.d.ts",
+      "import": "./dist/dialog.js"
     }
   },
   "scripts": {

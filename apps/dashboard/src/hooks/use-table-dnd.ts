@@ -2,30 +2,43 @@
 
 import {
   type DragEndEvent,
-  KeyboardSensor,
   PointerSensor,
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
+import { arrayMove } from "@dnd-kit/sortable";
 import type { Table } from "@tanstack/react-table";
+import { useCallback } from "react";
 
+/**
+ * Hook for table column drag-and-drop reordering
+ * Provides sensors and drag end handler for DndContext
+ */
 export function useTableDnd<TData>(table: Table<TData>) {
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
-    useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 8,
+      },
     }),
   );
-  const handleDragEnd = ({ active, over }: DragEndEvent) => {
-    if (!over || active.id === over.id) return;
-    table.setColumnOrder((order) => {
-      const oldIndex = order.indexOf(String(active.id));
-      const newIndex = order.indexOf(String(over.id));
-      return oldIndex < 0 || newIndex < 0
-        ? order
-        : arrayMove(order, oldIndex, newIndex);
-    });
-  };
+
+  const handleDragEnd = useCallback(
+    (event: DragEndEvent) => {
+      const { active, over } = event;
+      if (!over || active.id === over.id) return;
+
+      const currentOrder = table.getAllLeafColumns().map((col) => col.id);
+      const oldIndex = currentOrder.indexOf(active.id as string);
+      const newIndex = currentOrder.indexOf(over.id as string);
+
+      if (oldIndex !== -1 && newIndex !== -1) {
+        const newOrder = arrayMove(currentOrder, oldIndex, newIndex);
+        table.setColumnOrder(newOrder);
+      }
+    },
+    [table],
+  );
+
   return { sensors, handleDragEnd };
 }

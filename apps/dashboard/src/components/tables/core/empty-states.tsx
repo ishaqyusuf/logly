@@ -3,26 +3,35 @@
 import { Button } from "@logly/ui/button";
 import type { ReactNode } from "react";
 
+interface EmptyStateProps {
+  /** Title to display */
+  title: string;
+  /** Description text (can include line breaks with <br />) */
+  description: ReactNode;
+  /** Label for the action button */
+  actionLabel: string;
+  /** Callback when action button is clicked */
+  onAction: () => void;
+}
+
+/**
+ * Generic empty state component for tables
+ * Used when there is no data to display
+ */
 export function EmptyState({
   title,
   description,
   actionLabel,
   onAction,
-}: {
-  title: string;
-  description: ReactNode;
-  actionLabel: string;
-  onAction: () => void;
-}) {
+}: EmptyStateProps) {
   return (
-    <div className="flex min-h-[390px] items-center justify-center rounded-xl border bg-background">
-      <div className="mt-8 flex flex-col items-center">
-        <div className="mb-6 space-y-2 text-center">
-          <h2 className="text-lg font-medium">{title}</h2>
-          <p className="max-w-sm text-sm text-muted-foreground">
-            {description}
-          </p>
+    <div className="flex items-center justify-center">
+      <div className="flex flex-col items-center mt-40">
+        <div className="text-center mb-6 space-y-2">
+          <h2 className="font-medium text-lg">{title}</h2>
+          <p className="text-[#606060] text-sm">{description}</p>
         </div>
+
         <Button variant="outline" onClick={onAction}>
           {actionLabel}
         </Button>
@@ -31,11 +40,20 @@ export function EmptyState({
   );
 }
 
-export function NoResults({ onClear }: { onClear: () => void }) {
+interface NoResultsProps {
+  /** Callback to clear filters */
+  onClear: () => void;
+}
+
+/**
+ * No results state for filtered tables
+ * Used when filters return no matches
+ */
+export function NoResults({ onClear }: NoResultsProps) {
   return (
     <EmptyState
       title="No results"
-      description="Try another search, or adjust the filters."
+      description="Try another search, or adjusting the filters"
       actionLabel="Clear filters"
       onAction={onClear}
     />

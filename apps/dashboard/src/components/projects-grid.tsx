@@ -26,11 +26,11 @@ export function ProjectsGrid({
           onClick={() =>
             void setParams({ projectId: project.id, projectType: "details" })
           }
-          className="group rounded-xl border border-border bg-white p-5 text-left shadow-soft transition hover:-translate-y-0.5 hover:border-[#bfc9c1] hover:shadow-lg"
+          className="group border border-border bg-background p-5 text-left transition hover:-translate-y-0.5 hover:border-input hover:shadow-lg"
         >
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-[#f6f5f1] font-semibold text-[#347b56]">
+              <div className="grid h-10 w-10 place-items-center border border-border bg-muted font-semibold text-positive">
                 {project.name.slice(0, 1)}
               </div>
               <div>
@@ -75,7 +75,7 @@ export function ProjectsGrid({
               {bars.map((height, index) => (
                 <span
                   key={index}
-                  className="w-1 rounded-sm bg-[#dce9df] last:bg-[#4f8c68]"
+                  className="w-1 rounded-sm bg-positive/15 last:bg-positive/80"
                   style={{
                     height: `${Math.max(14, height - projectIndex * 9)}%`,
                   }}

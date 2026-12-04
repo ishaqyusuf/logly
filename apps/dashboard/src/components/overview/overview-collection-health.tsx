@@ -37,7 +37,7 @@ export function OverviewCollectionHealth({
   return (
     <section
       className={cn(
-        "flex flex-col overflow-hidden rounded-xl border bg-white shadow-soft",
+        "flex flex-col overflow-hidden border bg-background",
         className,
       )}
     >
@@ -50,16 +50,16 @@ export function OverviewCollectionHealth({
           className={cn(
             "flex items-center gap-2.5 rounded-[10px] border p-3.5",
             arriving
-              ? "border-[#dbe8df] bg-[#f3f8f4]"
-              : "border-border bg-[#faf9f6]",
+              ? "border-positive/30 bg-positive/5"
+              : "border-border bg-card",
           )}
         >
           <span
             className={cn(
               "size-[7px] shrink-0 rounded-full",
               arriving
-                ? "bg-[#22a06b] shadow-[0_0_0_3px_rgba(34,160,107,.16)]"
-                : "bg-[#a09c93]",
+                ? "bg-positive shadow-[0_0_0_3px_rgba(34,160,107,.16)]"
+                : "bg-muted-foreground",
             )}
             aria-hidden
           />

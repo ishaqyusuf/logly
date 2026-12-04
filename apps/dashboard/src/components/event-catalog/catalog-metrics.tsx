@@ -10,7 +10,7 @@ function Metric({
   hint: string;
 }) {
   return (
-    <div className="rounded-xl border bg-white px-4 py-3 shadow-soft">
+    <div className="border bg-background px-4 py-3">
       <p className="text-[11px] font-medium text-muted-foreground">{label}</p>
       <p className="mt-1 text-xl font-semibold tabular-nums">
         {value.toLocaleString()}

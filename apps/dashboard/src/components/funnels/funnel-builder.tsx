@@ -193,7 +193,7 @@ export function FunnelBuilder({
   return (
     <form
       onSubmit={run}
-      className="flex flex-col gap-5 rounded-xl border bg-white p-5 shadow-soft"
+      className="flex flex-col gap-5 border bg-background p-5"
     >
       <datalist id={`${ids}-events`}>
         {events.map((event) => (
@@ -231,7 +231,7 @@ export function FunnelBuilder({
                   className="ml-3 size-3.5 text-muted-foreground"
                 />
               ) : null}
-              <fieldset className="grid gap-3 rounded-lg border bg-[#fbfaf7] p-3 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.4fr)_auto] md:items-end">
+              <fieldset className="grid gap-3 border bg-card p-3 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.4fr)_auto] md:items-end">
                 <legend className="sr-only">Step {index + 1}</legend>
                 <Field>
                   <FieldLabel htmlFor={`${ids}-event-${index}`}>
@@ -260,7 +260,7 @@ export function FunnelBuilder({
                       Hidden in the event catalog
                     </p>
                   ) : unknown ? (
-                    <p className="text-[11px] text-amber-700">
+                    <p className="text-[11px] text-warning">
                       Not seen in the last 30 days
                     </p>
                   ) : null}
@@ -447,7 +447,7 @@ export function FunnelBuilder({
               <Button
                 type="button"
                 variant="ghost"
-                className="text-red-700"
+                className="text-negative"
                 disabled={busy}
                 onClick={() => {
                   if (confirm(`Delete “${saved.name}”?`)) void send("DELETE");
@@ -465,12 +465,12 @@ export function FunnelBuilder({
         )}
       </div>
       {message ? (
-        <p role="status" className="text-xs text-emerald-700">
+        <p role="status" className="text-xs text-positive">
           {message}
         </p>
       ) : null}
       {error ? (
-        <p role="alert" className="text-xs text-red-700">
+        <p role="alert" className="text-xs text-negative">
           {error}
         </p>
       ) : null}

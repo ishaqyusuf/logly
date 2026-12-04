@@ -22,7 +22,7 @@ function Segment({
   return (
     <nav
       aria-label={label}
-      className="flex items-center rounded-lg border bg-white p-1"
+      className="flex items-center border bg-background p-1"
     >
       {children}
     </nav>
@@ -45,7 +45,7 @@ function SegmentLink({
       className={cn(
         "inline-flex h-7 items-center rounded-md px-2.5 text-xs font-medium",
         active
-          ? "border bg-background text-foreground shadow-sm"
+          ? "border bg-background text-foreground "
           : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
       )}
     >

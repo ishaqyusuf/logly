@@ -133,7 +133,7 @@ export function EmailSettings({
   return (
     <section
       id="email"
-      className="scroll-mt-6 rounded-xl border bg-white shadow-soft"
+      className="scroll-mt-6 border bg-background"
     >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b p-5">
         <div className="min-w-0">
@@ -151,7 +151,7 @@ export function EmailSettings({
         </Badge>
       </div>
       {!delivery.enabled ? (
-        <p className="border-b bg-[#fbf8ef] px-5 py-3 text-xs leading-5 text-[#7a5b12]">
+        <p className="border-b bg-warning/10 px-5 py-3 text-xs leading-5 text-warning">
           {delivery.reason ?? "Email is disabled"}. Opt-ins are saved and take
           effect once the production deployment can send.
         </p>
@@ -223,7 +223,7 @@ export function EmailSettings({
           </p>
         ) : null}
         {error ? (
-          <p className="text-xs text-red-600" role="alert">
+          <p className="text-xs text-negative" role="alert">
             {error}
           </p>
         ) : null}

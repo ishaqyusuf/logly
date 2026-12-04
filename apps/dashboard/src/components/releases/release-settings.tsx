@@ -98,7 +98,7 @@ export function ReleaseSettings({
   return (
     <section
       id="releases"
-      className="scroll-mt-6 rounded-xl border bg-white shadow-soft"
+      className="scroll-mt-6 border bg-background"
     >
       <div className="border-b p-5">
         <h3 className="text-sm font-semibold">Releases</h3>
@@ -141,7 +141,7 @@ export function ReleaseSettings({
               onChange={(event) =>
                 setEnvironment(event.target.value as ReleaseEnvironment)
               }
-              className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs"
+              className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm"
             >
               <option value="production">Production</option>
               <option value="preview">Preview</option>
@@ -197,7 +197,7 @@ export function ReleaseSettings({
               </p>
             ) : null}
             {error ? (
-              <p className="text-xs text-red-600" role="alert">
+              <p className="text-xs text-negative" role="alert">
                 {error}
               </p>
             ) : null}
@@ -208,7 +208,7 @@ export function ReleaseSettings({
         <ul className="divide-y">
           {releases.map((release) => (
             <li key={release.id} className="flex items-start gap-3 px-5 py-3">
-              <Rocket className="mt-0.5 size-4 shrink-0 text-[#b45309]" />
+              <Rocket className="mt-0.5 size-4 shrink-0 text-warning" />
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-center gap-2 text-sm">
                   <span className="truncate font-mono font-medium">
@@ -249,7 +249,7 @@ export function ReleaseSettings({
                 <button
                   type="button"
                   onClick={() => void removeRelease(release)}
-                  className="mt-0.5 text-muted-foreground hover:text-red-600"
+                  className="mt-0.5 text-muted-foreground hover:text-negative"
                   aria-label={`Delete ${release.version}`}
                 >
                   <Trash2 className="size-4" />

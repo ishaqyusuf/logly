@@ -21,12 +21,8 @@ export default async function SidebarLayout({
     <NuqsAdapter>
       <ClientProviders>
         <div className="min-h-screen">
-          <Sidebar
-            organizations={data.organizations}
-            projects={data.projects}
-            user={session.user}
-          />
-          <div className="md:ml-[84px]">
+          <Sidebar user={session.user} />
+          <div className="md:ml-[70px]">
             <Header
               mode={data.mode}
               organizations={data.organizations}

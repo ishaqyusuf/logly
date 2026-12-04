@@ -14,7 +14,7 @@ import { prefetchBottomBar } from "./prefetch-bottom-bar";
 export const columns: ColumnDef<AnalyticsEventRow>[] = [
   {
     id: "select",
-    size: 46,
+    size: 50,
     enableHiding: false,
     enableResizing: false,
     meta: { sticky: true, skeleton: { type: "checkbox" } },
@@ -55,7 +55,7 @@ export const columns: ColumnDef<AnalyticsEventRow>[] = [
     header: "Event",
     cell: ({ row }) => (
       <div className="flex min-w-[190px] items-center gap-3">
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#edf3ee] text-[#347b56]">
+        <span className="grid h-7 w-7 shrink-0 place-items-center border border-border text-muted-foreground">
           <CircleDot className="h-3.5 w-3.5" />
         </span>
         <div className="min-w-0">
@@ -156,7 +156,7 @@ export const columns: ColumnDef<AnalyticsEventRow>[] = [
   },
   {
     id: "actions",
-    size: 48,
+    size: 56,
     enableHiding: false,
     enableResizing: false,
     meta: { skeleton: { type: "icon" }, headerLabel: "" },

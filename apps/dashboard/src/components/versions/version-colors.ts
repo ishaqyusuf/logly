@@ -14,8 +14,8 @@ const VERSION_COLORS = [
 ];
 
 export function versionColor(series: Pick<AppVersionSeries, "key" | "kind">) {
-  if (series.kind === "other") return "#b9b4aa";
-  if (series.kind === "unknown") return "#dedad2";
+  if (series.kind === "other") return "#a3a3a3";
+  if (series.kind === "unknown") return "#d4d4d4";
   const index = Number(series.key.slice(1));
   return VERSION_COLORS[index % VERSION_COLORS.length] ?? "#6b7a8f";
 }

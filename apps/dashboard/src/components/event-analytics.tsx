@@ -115,7 +115,7 @@ export function EventAnalytics({
   if (!summaryQuery.data) {
     return (
       <div
-        className="rounded-xl border p-5"
+        className="border p-5"
         role={summaryQuery.isError ? "alert" : "status"}
       >
         {summaryQuery.isError ? (
@@ -149,8 +149,8 @@ export function EventAnalytics({
         <EventRangeFilter />
       </div>
       <div className="grid gap-4 xl:grid-cols-[280px_minmax(0,1.4fr)_minmax(280px,.8fr)]">
-        <section className="rounded-xl bg-[#17201b] p-5 text-white shadow-soft">
-          <div className="flex items-center justify-between text-emerald-300">
+        <section className="bg-primary p-5 text-white">
+          <div className="flex items-center justify-between text-positive">
             <span className="text-xs font-medium uppercase tracking-[0.12em]">
               Filtered total
             </span>
@@ -165,7 +165,7 @@ export function EventAnalytics({
             <span>{summary.uniqueEventNames}</span>
           </div>
         </section>
-        <section className="rounded-xl border bg-white p-5 shadow-soft">
+        <section className="border bg-background p-5">
           <div className="mb-2 flex items-center justify-between">
             <div>
               <p className="text-sm font-semibold">Event volume</p>
@@ -181,7 +181,7 @@ export function EventAnalytics({
             height={205}
           />
         </section>
-        <section className="overflow-hidden rounded-xl border bg-white shadow-soft">
+        <section className="overflow-hidden border bg-background">
           <div className="border-b p-5">
             <p className="text-sm font-semibold">Momentum</p>
             <p className="mt-1 text-xs text-muted-foreground">
@@ -201,7 +201,7 @@ export function EventAnalytics({
                 <Badge
                   variant="outline"
                   className={
-                    event.change >= 0 ? "text-emerald-700" : "text-red-600"
+                    event.change >= 0 ? "text-positive" : "text-negative"
                   }
                 >
                   {event.change >= 0 ? (
@@ -221,7 +221,7 @@ export function EventAnalytics({
           </div>
         </section>
       </div>
-      <section className="rounded-xl border bg-white p-5 shadow-soft">
+      <section className="border bg-background p-5">
         <div className="mb-5">
           <p className="text-sm font-semibold">Count by event name</p>
           <p className="mt-1 text-xs text-muted-foreground">
@@ -248,7 +248,7 @@ export function EventAnalytics({
                 </div>
                 <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                   <div
-                    className="h-full rounded-full bg-[#4f8c68]"
+                    className="h-full rounded-full bg-positive/80"
                     style={{
                       width: `${Math.max(3, (event.count / maximum) * 100)}%`,
                     }}

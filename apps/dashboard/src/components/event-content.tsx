@@ -26,7 +26,7 @@ export function EventContent({
     return (
       <div className="space-y-4 p-6">
         <div className="h-7 w-48 animate-pulse rounded bg-muted" />
-        <div className="h-64 animate-pulse rounded-xl bg-muted" />
+        <div className="h-64 animate-pulse bg-muted" />
       </div>
     );
   if (!event || error)
@@ -43,7 +43,7 @@ export function EventContent({
           <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
             Context
           </p>
-          <div className="overflow-hidden rounded-xl border border-border bg-white">
+          <div className="overflow-hidden border border-border bg-background">
             <Detail
               icon={Clock3}
               label="Occurred"
@@ -86,7 +86,7 @@ export function EventContent({
           <p className="mb-3 text-sm font-medium">Groups</p>
           {Object.entries(event.groups ?? {}).length ? (
             Object.entries(event.groups ?? {}).map(([type, group]) => (
-              <div key={type} className="mb-3 rounded-xl border p-4 text-sm">
+              <div key={type} className="mb-3 border p-4 text-sm">
                 <p className="font-medium">
                   {String(group.properties?.name ?? group.key)}
                 </p>
@@ -121,11 +121,11 @@ export function EventContent({
             </p>
             <Braces className="size-4 text-muted-foreground" />
           </div>
-          <pre className="overflow-x-auto rounded-xl border border-border bg-[#171a18] p-4 text-xs leading-6 text-[#d5e7da]">
+          <pre className="overflow-x-auto border border-border bg-primary p-4 text-xs leading-6 text-primary-foreground/70">
             {JSON.stringify(event.properties, null, 2)}
           </pre>
         </section>
-        <div className="rounded-xl border border-dashed border-border p-4 text-xs leading-5 text-muted-foreground">
+        <div className="border border-dashed border-border p-4 text-xs leading-5 text-muted-foreground">
           Raw browser identifiers are never displayed or stored. Visitor keys
           are project-scoped and pseudonymous.
         </div>

@@ -46,34 +46,34 @@ export function OverviewChart({
         >
           <defs>
             <linearGradient id="events-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#347b56" stopOpacity={0.24} />
-              <stop offset="100%" stopColor="#347b56" stopOpacity={0} />
+              <stop offset="0%" stopColor="var(--chart-fill)" stopOpacity={0.24} />
+              <stop offset="100%" stopColor="var(--chart-fill)" stopOpacity={0} />
             </linearGradient>
           </defs>
           <CartesianGrid
             strokeDasharray="3 3"
             vertical={false}
-            stroke="#e8e5df"
+            stroke="var(--chart-grid)"
           />
           <XAxis
             dataKey="date"
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 11, fill: "#77736c" }}
+            tick={{ fontSize: 11, fill: "var(--chart-axis)" }}
             tickFormatter={(value) => format(parseISO(value), "MMM d")}
             minTickGap={24}
           />
           <YAxis
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 11, fill: "#77736c" }}
+            tick={{ fontSize: 11, fill: "var(--chart-axis)" }}
             allowDecimals={false}
           />
           <Tooltip
-            cursor={{ stroke: "#cfcac0" }}
+            cursor={{ stroke: "var(--chart-line-secondary)" }}
             content={({ active, payload, label }) =>
               active && payload?.length ? (
-                <div className="min-w-[140px] rounded-[10px] border border-[#e3dfd8] bg-white px-3 py-2 text-xs shadow-[0_12px_32px_rgba(16,16,16,.08)]">
+                <div className="min-w-[140px] border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
                   <p className="mb-1.5 text-[11px] text-muted-foreground">
                     {format(parseISO(String(label)), "MMM d, yyyy")}
                   </p>
@@ -94,7 +94,7 @@ export function OverviewChart({
           <Area
             type="monotone"
             dataKey="events"
-            stroke="#347b56"
+            stroke="var(--chart-line)"
             strokeWidth={2}
             fill="url(#events-fill)"
           />

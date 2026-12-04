@@ -97,7 +97,7 @@ export function EventSearchFilter({ eventNames }: { eventNames: string[] }) {
             >
               <Filter className="size-4" />
               {selectedCount > 0 && (
-                <span className="absolute -right-2 -top-2 grid size-4 place-items-center rounded-full bg-[#347b56] text-[9px] font-semibold text-white">
+                <span className="absolute -right-2 -top-2 grid size-4 place-items-center rounded-full bg-positive text-[9px] font-semibold text-white">
                   {selectedCount}
                 </span>
               )}

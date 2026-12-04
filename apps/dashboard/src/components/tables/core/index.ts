@@ -1,3 +1,4 @@
+// Core table components and utilities
 export { BottomBar } from "./bottom-bar";
 export { EmptyState, NoResults } from "./empty-states";
 export { SkeletonCell } from "./skeleton-cell";
@@ -16,3 +17,9 @@ export {
   type TableScrollState,
 } from "./types";
 export { VirtualRow } from "./virtual-row";
+export {
+  DataTableHeader,
+  type DataTableSort,
+  type SortDirection,
+} from "./data-table-header";
+export { VirtualTable } from "./virtual-table";

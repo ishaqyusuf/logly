@@ -70,7 +70,7 @@ export default async function InsightsPage({
               .map((route) => ({ label: route.route, value: route.count }))}
           />
         </div>
-        <section className="rounded-xl border bg-white p-5 shadow-soft">
+        <section className="border bg-background p-5">
           <div className="mb-5">
             <p className="text-sm font-semibold">Source mix</p>
             <p className="mt-1 text-xs text-muted-foreground">
@@ -81,7 +81,7 @@ export default async function InsightsPage({
             {summary.sources.map((source) => (
               <div
                 key={source.source}
-                className="rounded-xl border bg-[#fbfaf7] p-4"
+                className="border bg-card p-4"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-sm capitalize">{source.source}</span>
@@ -115,7 +115,7 @@ function InsightList({
 }) {
   const maximum = Math.max(...rows.map((row) => row.value), 1);
   return (
-    <section className="rounded-xl border bg-white p-5 shadow-soft">
+    <section className="border bg-background p-5">
       <div className="mb-5">
         <p className="text-sm font-semibold">{title}</p>
         <p className="mt-1 text-xs text-muted-foreground">{description}</p>
@@ -131,8 +131,8 @@ function InsightList({
                 <span
                   className={
                     row.change >= 0
-                      ? "text-xs text-emerald-700"
-                      : "text-xs text-red-600"
+                      ? "text-xs text-positive"
+                      : "text-xs text-negative"
                   }
                 >
                   {row.change >= 0 ? "+" : ""}
@@ -145,7 +145,7 @@ function InsightList({
             </div>
             <div className="h-1.5 overflow-hidden rounded-full bg-muted">
               <div
-                className="h-full rounded-full bg-[#4f8c68]"
+                className="h-full rounded-full bg-positive/80"
                 style={{
                   width: `${Math.max(3, (row.value / maximum) * 100)}%`,
                 }}

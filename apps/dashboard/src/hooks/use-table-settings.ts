@@ -5,81 +5,105 @@ import type {
   ColumnSizingState,
   VisibilityState,
 } from "@tanstack/react-table";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  mergeWithDefaults,
+  normalizeColumnOrder,
+  parseTableSettingsCookie,
+  TABLE_SETTINGS_COOKIE,
+  type TableId,
+  type TableSettings,
+} from "@/utils/table-settings";
 
-type Settings = {
+interface UseTableSettingsProps {
+  tableId: TableId;
+  initialSettings?: Partial<TableSettings>;
+  columnIds?: string[];
+}
+
+interface UseTableSettingsReturn {
   columnVisibility: VisibilityState;
+  setColumnVisibility: React.Dispatch<React.SetStateAction<VisibilityState>>;
   columnSizing: ColumnSizingState;
+  setColumnSizing: React.Dispatch<React.SetStateAction<ColumnSizingState>>;
   columnOrder: ColumnOrderState;
-};
+  setColumnOrder: React.Dispatch<React.SetStateAction<ColumnOrderState>>;
+}
 
-export function useTableSettings(tableId: string, columnIds: string[]) {
-  const storageKey = `logly:table:${tableId}`;
-  const [settings, setSettings] = useState<Settings>({
-    columnVisibility: {},
-    columnSizing: {},
-    columnOrder: columnIds,
-  });
-  const [hydrated, setHydrated] = useState(false);
+const TEN_YEARS_SECONDS = 60 * 60 * 24 * 365 * 10;
+
+/**
+ * Midday's unified table settings hook: column visibility, sizing and order,
+ * persisted to one cookie that the server reads for the first render.
+ * Logly writes the cookie in the browser (debounced) instead of through a
+ * server action, so resizing a column never costs a server invocation.
+ */
+export function useTableSettings({
+  tableId,
+  initialSettings,
+  columnIds,
+}: UseTableSettingsProps): UseTableSettingsReturn {
+  const settings = mergeWithDefaults(initialSettings, tableId);
+
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(
+    settings.columns,
+  );
+  const [columnSizing, setColumnSizing] = useState<ColumnSizingState>(
+    settings.sizing,
+  );
+  const [columnOrder, setColumnOrder] = useState<ColumnOrderState>(
+    columnIds
+      ? normalizeColumnOrder(settings.order, columnIds)
+      : settings.order,
+  );
+
+  const isInitialMount = useRef(true);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const persistSettings = useCallback(
+    (
+      visibility: VisibilityState,
+      sizing: ColumnSizingState,
+      order: ColumnOrderState,
+    ) => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+      debounceRef.current = setTimeout(() => {
+        const existing = document.cookie
+          .split("; ")
+          .find((row) => row.startsWith(`${TABLE_SETTINGS_COOKIE}=`))
+          ?.slice(TABLE_SETTINGS_COOKIE.length + 1);
+        const all = parseTableSettingsCookie(existing);
+        all[tableId] = { columns: visibility, sizing, order };
+        // biome-ignore lint/suspicious/noDocumentCookie: Midday's unified table-settings cookie, read on the server for first paint.
+        document.cookie = `${TABLE_SETTINGS_COOKIE}=${encodeURIComponent(
+          JSON.stringify(all),
+        )}; Path=/; Max-Age=${TEN_YEARS_SECONDS}; SameSite=Lax`;
+      }, 300);
+    },
+    [tableId],
+  );
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(storageKey);
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved) as Partial<Settings>;
-        setSettings((current) => ({
-          ...current,
-          ...parsed,
-          columnOrder: [
-            ...(parsed.columnOrder ?? []).filter(
-              (id) => columnIds.includes(id) && id !== "actions",
-            ),
-            ...columnIds.filter(
-              (id) =>
-                id !== "actions" && !(parsed.columnOrder ?? []).includes(id),
-            ),
-            ...(columnIds.includes("actions") ? ["actions"] : []),
-          ],
-        }));
-      } catch {
-        window.localStorage.removeItem(storageKey);
-      }
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
     }
-    setHydrated(true);
-  }, [columnIds, storageKey]);
+    persistSettings(columnVisibility, columnSizing, columnOrder);
+  }, [columnVisibility, columnSizing, columnOrder, persistSettings]);
 
-  useEffect(() => {
-    if (hydrated)
-      window.localStorage.setItem(storageKey, JSON.stringify(settings));
-  }, [hydrated, settings, storageKey]);
+  useEffect(
+    () => () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    },
+    [],
+  );
 
   return {
-    ...settings,
-    setColumnVisibility: (
-      value: VisibilityState | ((state: VisibilityState) => VisibilityState),
-    ) =>
-      setSettings((current) => ({
-        ...current,
-        columnVisibility:
-          typeof value === "function" ? value(current.columnVisibility) : value,
-      })),
-    setColumnSizing: (
-      value:
-        | ColumnSizingState
-        | ((state: ColumnSizingState) => ColumnSizingState),
-    ) =>
-      setSettings((current) => ({
-        ...current,
-        columnSizing:
-          typeof value === "function" ? value(current.columnSizing) : value,
-      })),
-    setColumnOrder: (
-      value: ColumnOrderState | ((state: ColumnOrderState) => ColumnOrderState),
-    ) =>
-      setSettings((current) => ({
-        ...current,
-        columnOrder:
-          typeof value === "function" ? value(current.columnOrder) : value,
-      })),
+    columnVisibility,
+    setColumnVisibility,
+    columnSizing,
+    setColumnSizing,
+    columnOrder,
+    setColumnOrder,
   };
 }

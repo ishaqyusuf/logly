@@ -38,7 +38,7 @@ export function ProjectSheet({
 
   return (
     <Sheet open={open} onOpenChange={(next) => !next && setParams(null)}>
-      <SheetContent className="overflow-y-auto bg-[#fbfaf7] sm:max-w-[560px]">
+      <SheetContent className="overflow-y-auto bg-card sm:max-w-[560px]">
         {projectType === "create" ? (
           <>
             <SheetHeader className="border-b border-border pb-6 pr-8">
@@ -66,7 +66,7 @@ export function ProjectSheet({
               <SheetDescription>{project.slug}</SheetDescription>
             </SheetHeader>
             <div className="space-y-6 py-7">
-              <div className="overflow-hidden rounded-xl border border-border bg-white">
+              <div className="overflow-hidden border border-border bg-background">
                 <ProjectDetail
                   icon={Globe2}
                   label="Origin"
@@ -88,11 +88,11 @@ export function ProjectSheet({
                 <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                   Install
                 </p>
-                <div className="relative rounded-xl border border-border bg-[#171a18] p-4 font-mono text-xs text-[#d5e7da]">
+                <div className="relative border border-border bg-primary p-4 font-mono text-xs text-primary-foreground/70">
                   bun add @ishaqyusuf/logly-next
                   <button
                     type="button"
-                    className="absolute right-3 top-3 rounded p-1.5 text-[#9eb2a4] hover:bg-white/10"
+                    className="absolute right-3 top-3 rounded p-1.5 text-muted-foreground hover:bg-white/10"
                     aria-label="Copy install command"
                   >
                     <Copy className="h-3.5 w-3.5" />
@@ -108,7 +108,7 @@ export function ProjectSheet({
                     (scope) => (
                       <div
                         key={scope}
-                        className="flex items-center gap-2 rounded-lg border border-border bg-white p-3 text-xs"
+                        className="flex items-center gap-2 border border-border bg-background p-3 text-xs"
                       >
                         <KeyRound className="h-3.5 w-3.5 text-muted-foreground" />
                         {scope}

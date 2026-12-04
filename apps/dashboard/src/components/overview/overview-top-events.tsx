@@ -31,7 +31,7 @@ export function OverviewTopEvents({
   const max = events[0]?.count ?? 0;
   const compared = events.some((event) => event.previousCount !== undefined);
   return (
-    <section className="flex flex-col overflow-hidden rounded-xl border bg-white shadow-soft">
+    <section className="flex flex-col overflow-hidden border bg-background">
       <div className="flex items-center justify-between gap-3 px-[18px] pb-3 pt-4">
         <h3 className="text-[13px] font-semibold">Top events</h3>
         {compared ? (
@@ -45,7 +45,7 @@ export function OverviewTopEvents({
           {events.map((event) => (
             <li
               key={event.name}
-              className="grid grid-cols-[minmax(0,1fr)_auto_72px] items-center gap-x-3 gap-y-1.5 border-t border-[#f0ede7] py-2 text-xs first:border-t-0"
+              className="grid grid-cols-[minmax(0,1fr)_auto_72px] items-center gap-x-3 gap-y-1.5 border-t border-border py-2 text-xs first:border-t-0"
             >
               <span className="truncate font-mono">{event.name}</span>
               <span className="text-right font-medium tabular-nums">
@@ -55,11 +55,11 @@ export function OverviewTopEvents({
                 <TopEventChange event={event} />
               </span>
               <span
-                className="col-span-full h-[3px] overflow-hidden rounded-full bg-[#f0ede7]"
+                className="col-span-full h-[3px] overflow-hidden rounded-full bg-accent"
                 aria-hidden
               >
                 <span
-                  className="block h-full rounded-full bg-[#9cc2aa] [li:first-child_&]:bg-[#347b56]"
+                  className="block h-full rounded-full bg-positive/40 [li:first-child_&]:bg-positive"
                   style={{
                     width: `${max ? (event.count / max) * 100 : 0}%`,
                   }}
@@ -76,7 +76,7 @@ export function OverviewTopEvents({
       <div className="mt-auto flex justify-end border-t px-[18px] py-3">
         <Link
           href={href}
-          className="flex items-center gap-1 text-xs font-medium text-[#347b56]"
+          className="flex items-center gap-1 text-xs font-medium text-positive"
         >
           All events <ArrowRight className="size-3.5" />
         </Link>

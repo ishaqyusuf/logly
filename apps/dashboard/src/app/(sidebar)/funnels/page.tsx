@@ -98,14 +98,14 @@ export default async function FunnelsPage({
             {error ? (
               <p
                 role="alert"
-                className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+                className="border border-negative/30 bg-negative/10 p-4 text-sm text-negative"
               >
                 {error}
               </p>
             ) : null}
             {report ? <FunnelResults report={report} /> : null}
             {!report && !error ? (
-              <p className="rounded-xl border border-dashed bg-white p-6 text-sm text-muted-foreground">
+              <p className="border border-dashed bg-background p-6 text-sm text-muted-foreground">
                 Choose at least two events and run the funnel. A visitor enters
                 at their first step-1 event in the date range; each later step
                 must follow the previous one within the conversion window.

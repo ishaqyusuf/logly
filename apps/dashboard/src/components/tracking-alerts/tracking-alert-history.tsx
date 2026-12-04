@@ -22,7 +22,7 @@ export function TrackingAlertHistory({
   return (
     <section
       id="tracking-alerts"
-      className="scroll-mt-24 rounded-xl border bg-white shadow-soft"
+      className="scroll-mt-24 border bg-background"
     >
       <div className="border-b p-5">
         <h3 className="text-sm font-semibold">Tracking alerts</h3>
@@ -41,9 +41,9 @@ export function TrackingAlertHistory({
               className={cn(
                 "mt-1 size-2 shrink-0 rounded-full",
                 open
-                  ? "bg-red-500"
+                  ? "bg-negative"
                   : report.state.status === "ok"
-                    ? "bg-[#22a06b]"
+                    ? "bg-positive"
                     : "bg-muted-foreground/40",
               )}
               aria-hidden
@@ -73,7 +73,7 @@ export function TrackingAlertHistory({
               {report.history.map((alert) => (
                 <li
                   key={alert.id}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-0.5 border-t border-[#f0ede7] py-2.5 text-xs first:border-t-0"
+                  className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-0.5 border-t border-border py-2.5 text-xs first:border-t-0"
                 >
                   <span className="font-medium">
                     {severityLabels[alert.severity]}
@@ -83,7 +83,7 @@ export function TrackingAlertHistory({
                       "text-right",
                       alert.resolvedAt
                         ? "text-muted-foreground"
-                        : "font-medium text-red-700",
+                        : "font-medium text-negative",
                     )}
                   >
                     {alert.resolvedAt

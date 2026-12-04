@@ -32,7 +32,7 @@ export function CatalogSparkline({
             width={bar}
             height={h}
             rx={0.5}
-            className={value ? "fill-[#9cc2aa]" : "fill-[#ece8e0]"}
+            className={value ? "fill-positive/40" : "fill-accent"}
           />
         );
       })}

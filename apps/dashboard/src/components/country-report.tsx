@@ -53,7 +53,7 @@ export function CountryReport({ summary }: { summary: CountryVisits }) {
               viewBox="0 0 1000 500"
               role="group"
               aria-label="World map of visits by country. The ranked list provides the same counts."
-              className="w-full rounded-lg bg-muted/30"
+              className="w-full bg-muted/30"
             >
               <title>World map of visits by country</title>
               {countries.map((country, index) => {

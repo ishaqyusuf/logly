@@ -111,7 +111,7 @@ export function CatalogEditSheet({
                 rows={4}
                 onChange={(change) => setNotes(change.target.value)}
                 placeholder="Team or person who owns it, replacement name, links"
-                className="min-h-[88px] rounded-md border border-border bg-background px-3 py-2 text-sm shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-foreground/20"
+                className="min-h-[88px] rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-foreground/20"
               />
               <p className="text-[11px] text-muted-foreground">
                 Don&apos;t add email addresses or other personal details.
@@ -153,7 +153,7 @@ export function CatalogEditSheet({
             </div>
           </FieldGroup>
           {error ? (
-            <p role="alert" className="text-xs text-red-600">
+            <p role="alert" className="text-xs text-negative">
               {error}
             </p>
           ) : null}

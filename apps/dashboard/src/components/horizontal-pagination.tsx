@@ -1,38 +1,47 @@
 "use client";
 
 import { Button } from "@logly/ui/button";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { cn } from "@logly/ui/cn";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+
+interface HorizontalPaginationProps {
+  canScrollLeft: boolean;
+  canScrollRight: boolean;
+  onScrollLeft: () => void;
+  onScrollRight: () => void;
+  className?: string;
+}
 
 export function HorizontalPagination({
-  container,
-}: {
-  container: HTMLDivElement | null;
-}) {
-  if (!container || container.scrollWidth <= container.clientWidth) return null;
-  const move = (direction: number) =>
-    container.scrollBy({
-      left: direction * Math.max(240, container.clientWidth / 2),
-      behavior: "smooth",
-    });
+  canScrollLeft,
+  canScrollRight,
+  onScrollLeft,
+  onScrollRight,
+  className,
+}: HorizontalPaginationProps) {
   return (
-    <div className="hidden items-center gap-2 md:flex">
+    <div className={cn("flex items-center space-x-2", className)}>
       <Button
         variant="outline"
-        size="icon"
-        className="size-6 bg-background"
-        onClick={() => move(-1)}
+        size="sm"
+        disabled={!canScrollLeft}
         aria-label="Scroll columns left"
+        className="size-6 p-0"
+        onClick={onScrollLeft}
       >
-        <ChevronLeft className="size-3.5" />
+        <ArrowLeft className={cn("size-3.5", canScrollLeft && "text-primary")} />
       </Button>
       <Button
         variant="outline"
-        size="icon"
-        className="size-6 bg-background"
-        onClick={() => move(1)}
+        size="sm"
+        disabled={!canScrollRight}
         aria-label="Scroll columns right"
+        className="size-6 p-0"
+        onClick={onScrollRight}
       >
-        <ChevronRight className="size-3.5" />
+        <ArrowRight
+          className={cn("size-3.5", canScrollRight && "text-primary")}
+        />
       </Button>
     </div>
   );

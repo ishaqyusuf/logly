@@ -29,7 +29,7 @@ export function SignOutButton({ label }: { label: string }) {
   return (
     <Button
       aria-label={`Sign out ${label}`}
-      className="h-9 w-9 rounded-full border bg-white p-0 text-xs font-semibold text-[#6f6b63]"
+      className="h-9 w-9 rounded-full border bg-background p-0 text-xs font-semibold text-muted-foreground"
       disabled={isPending}
       onFocus={prefetchAuthClient}
       onMouseEnter={prefetchAuthClient}

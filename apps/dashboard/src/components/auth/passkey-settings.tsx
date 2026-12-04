@@ -60,7 +60,7 @@ export function PasskeySettings() {
   }
 
   return (
-    <section className="rounded-xl border bg-white shadow-soft">
+    <section className="border bg-background">
       <div className="border-b p-5">
         <h3 className="text-sm font-semibold">Passkeys</h3>
         <p className="mt-1 text-xs leading-5 text-muted-foreground">
@@ -73,12 +73,12 @@ export function PasskeySettings() {
         {isPending ? (
           <p className="text-sm text-muted-foreground">Loading passkeys…</p>
         ) : passkeys && passkeys.length > 0 ? (
-          <ul className="divide-y rounded-lg border">
+          <ul className="divide-y border">
             {passkeys.map((item) => {
               const label = item.name || "Unnamed passkey";
               return (
                 <li className="flex items-center gap-3 p-3" key={item.id}>
-                  <div className="grid size-8 place-items-center rounded-lg bg-[#edf3ee] text-[#347b56]">
+                  <div className="grid size-8 place-items-center bg-positive/10 text-positive">
                     <KeyRound className="size-4" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -134,12 +134,12 @@ export function PasskeySettings() {
           </p>
         )}
         {error ? (
-          <p className="text-sm text-red-600" role="alert">
+          <p className="text-sm text-negative" role="alert">
             {error}
           </p>
         ) : null}
         {notice ? (
-          <p className="text-sm text-[#347b56]" role="status">
+          <p className="text-sm text-positive" role="status">
             {notice}
           </p>
         ) : null}

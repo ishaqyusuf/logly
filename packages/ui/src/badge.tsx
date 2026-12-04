@@ -9,11 +9,11 @@ const badgeVariants = cva(
       variant: {
         default: "border-transparent bg-foreground text-background",
         outline: "border-border text-muted-foreground",
-        success:
-          "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300",
-        warning:
-          "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300",
+        success: "border-transparent bg-positive/10 text-positive",
+        warning: "border-transparent bg-warning/10 text-warning",
+        danger: "border-transparent bg-negative/10 text-negative",
         muted: "border-transparent bg-muted text-muted-foreground",
+        tag: "rounded-none border-transparent bg-accent text-[10px] font-normal text-muted-foreground",
       },
     },
     defaultVariants: { variant: "default" },

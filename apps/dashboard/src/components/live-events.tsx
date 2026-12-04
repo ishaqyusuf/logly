@@ -28,7 +28,7 @@ export function LiveEvents({
   if (organization) workspace.set("organization", organization);
   const signIn = new URLSearchParams({ return_to: `/live?${workspace}` });
   return (
-    <section className="overflow-hidden rounded-xl border bg-white shadow-soft">
+    <section className="overflow-hidden border bg-background">
       <div className="flex items-center justify-between border-b p-5">
         <div>
           <p className="text-sm font-semibold">Live stream</p>
@@ -71,7 +71,7 @@ export function LiveEvents({
             }
             className="flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-muted/50"
           >
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#edf3ee] text-[#347b56]">
+            <span className="grid size-8 shrink-0 place-items-center bg-positive/10 text-positive">
               <Activity className="size-3.5" />
             </span>
             <div className="min-w-0 flex-1">
