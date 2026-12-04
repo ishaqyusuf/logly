@@ -1,7 +1,7 @@
 # Portfolio reports
 
-Backend implemented locally 2026-12-04 (unreleased). The `/reports` page is
-built separately with the Ledger dashboard redesign. See
+Implemented locally 2026-12-04 (unreleased): backend, API and the `/reports`
+page (Ledger redesign, [ADR 0022](../decisions/0022-ledger-dashboard-and-midday-table-core.md)). See
 [ADR 0021](../decisions/0021-portfolio-reports-scheduled-cross-project-email.md).
 Builds on the [email digest](email-digest.md) channel.
 
@@ -159,3 +159,32 @@ The report is due at:
 - Per-recipient schedules, if operators want different cadences.
 - Retention for `analytics_report_sends`: about one row per recipient per
   period.
+
+## Dashboard page
+
+`/reports` (sidebar Workspace → Reports, badge "New"), admin and database
+mode only; others see a short notice. The server loads the schedule,
+operators, the report and history in process
+(`app/(sidebar)/reports/page.tsx` → `lib/report-service.ts`); the client
+(`components/reports/reports-view.tsx`) saves each change with
+`PUT /api/reports` and refetches `GET /api/reports/portfolio` when cadence,
+scope or exclusions change.
+
+- Schedule panel: on/off switch, Daily / Weekly / Monthly, day (weekly),
+  send hour, IANA time zone, scope (all projects or one organization),
+  recipients (operators) and sections. Shows the next send time, a warning
+  with no recipients, and a note when only the daily cron runs.
+- Totals: visitors and events with change, projects needing attention,
+  releases.
+- Portfolio table (Midday core, `TableId` `portfolio`): project, visitors with
+  a 14-day sparkline, change, events, change, health, top mover, release.
+  Sortable; selecting rows opens the bottom bar to exclude or include
+  projects (`excludedProjectSlugs`).
+- Delivery history table (`report-history`).
+- Preview sheet renders `GET /api/reports/preview` in a sandboxed iframe with
+  subject, recipients and a "Send test to me" action (`POST
+  /api/reports/test`), disabled when email sending is off.
+
+Local check (2026-12-04, 19 projects, ~16k events): `getPortfolioReport`
+took 54 ms daily, 17 ms weekly and 31 ms monthly. At this size Postgres
+seq-scans; larger tables use `analytics_events_project_occurred_idx`.

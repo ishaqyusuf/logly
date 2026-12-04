@@ -17,7 +17,8 @@ old build be dropped. It reads `GET /v1/dashboard/app-versions` (see
   Each visitor counts once per bucket, on the version of their latest event in
   that bucket, so the stack sums to the bucket's users. "Share" normalises each
   bucket to 100%; "Users" shows absolute counts. Tooltip lists users and share.
-- Version table, newest first in semantic order (`1.9.0 < 1.10.0`,
+- Version table (Midday core, `components/tables/versions`, sticky Version
+  column, Columns menu), newest first in semantic order (`1.9.0 < 1.10.0`,
   `1.0.0-beta < 1.0.0`, `1.2 = 1.2.0`, `v` prefix and `+build` ignored):
   - Active users and share: distinct users with any event on the version in
     the range. A user who upgraded counts under both versions.

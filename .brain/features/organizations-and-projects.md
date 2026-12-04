@@ -10,8 +10,10 @@ billing platform.
 
 - Every project belongs to one organization.
 - Organization and project slugs are derived automatically from their names.
-- The desktop sidebar follows GND's compact `84px` rail and hover-expands to
-  `268px`, with navigation and operator identity. The combined team/project
+- The desktop sidebar is a `70px` icon rail that expands to `240px` on hover
+  or focus, with grouped navigation and operator identity (Ledger,
+  [ADR 0022](../decisions/0022-ledger-dashboard-and-midday-table-core.md)).
+  On mobile a hamburger opens the same navigation in a sheet. The combined team/project
   selector sits in the sticky header on desktop and mobile. Its menu shows
   teams beside the active team's projects.
 - The selector always resolves to one project. It can switch organizations,

@@ -1,23 +1,29 @@
 # In Progress
 
-## Dashboard redesign and portfolio reports workshop — 2026-12-04
+## Ledger dashboard redesign and portfolio reports — 2026-12-04
 
-- Status: workshop published, waiting for the owner's pick; no product code
-  changed yet.
-- Review: `https://workshop.localhost/logly/dashboard/shell-redesign` with
-  01 Studio (refined current brand, labeled sidebar), 02 Ledger (Midday
-  monochrome, icon rail, recommended) and 03 Command (top tabs, dark-first).
-  Each covers Overview, Pages as a full Midday core table, and the new
-  Reports screen at desktop and 390px.
-- Findings for implementation: `components/tables/core` is a trimmed Midday
-  copy (no sticky-column, table-scroll, draggable or resizable header pieces);
-  Pages, Versions, Catalog, Funnel results, Retention and Settings → Email
-  still render hand-built tables.
-- Portfolio reports (cross-project email, daily/weekly/monthly, scope,
-  recipients, sections) extend the email digest. `analytics_email_sends`
-  requires `project_id`, so a portfolio send needs a migration. The Hobby
-  cron runs once daily at 07:00 UTC, so a user-chosen delivery time needs an
-  hourly scheduler (Pro plan or external trigger).
+- Status: implemented locally on `main`, unreleased. Nothing pushed, deployed
+  or migrated in production, and no report email sent.
+- Pick: 02 Ledger from `https://workshop.localhost/logly/dashboard/shell-redesign`.
+  [ADR 0022](../decisions/0022-ledger-dashboard-and-midday-table-core.md)
+  covers the theme, shell and table core;
+  [ADR 0021](../decisions/0021-portfolio-reports-scheduled-cross-project-email.md)
+  and [portfolio reports](../features/portfolio-reports.md) cover reports.
+- Tables on the Midday core: Events, Pages, Versions, Catalog, Portfolio and
+  report history. Retention, the funnel breakdown and the email
+  subscription matrix stay plain tables (see ADR 0022).
+- Migration `0015_portfolio_reports` is applied to the local Docker database
+  only.
+- Validation: `bun run typecheck`, `lint`, `test` (dashboard 120 pass) and
+  `build:dashboard` pass. No authenticated route changed rendering mode
+  (all `ƒ`, as before); client chunks 2.5 MB across 38 files. The portfolio
+  read was run against local data (17–54 ms).
+- Browser QA so far: sign-in at desktop and 375px, light and dark, no console
+  errors. Authenticated pages still need a visual pass with an operator
+  session; creating a local QA operator was refused by the permission check.
+- Follow-ups: an hourly scheduler (Vercel Pro or an external trigger) for
+  exact send hours; a retention job for `analytics_report_sends`; a daily
+  rollup if monthly portfolio reads slow down at production volume.
 
 ## API query audit — 2026-12-01
 

@@ -9,9 +9,9 @@ User selected **A — Offset Register** on 2026-09-09 and authorized implementat
 - `@logly/ui/brand` owns `BrandMark`, `BrandWordmark`, `BrandAppIcon`, `brandMarkPath`, and `brandColor`.
 - The 32-unit SVG normalizes the approved concept into two separated rectangular forms with a stepped lower foot and a reversed upper channel. Every placement uses this same geometry.
 - Brand green: `#104E32`. Reversed marks are white. UI wordmark: lowercase `logly`, the existing system font stack, weight 750, tracking -0.055em. This is a live-text adaptation of the concept, not an outlined typeface from the raster board.
-- Desktop sidebar: 28px white mark in a 40px green tile; expanded sidebar shows the wordmark. Home link retains its project context and accessible name.
+- Desktop sidebar (Ledger, 2026-12-04): white mark in a 32px green tile on the 70px rail; the rail expands to 240px and shows the wordmark. Home link retains its project context and accessible name.
 - Mobile header: 24px green mark with accessible Logly label.
-- Sign-in: 44px green mark with 42px wordmark.
+- Sign-in: 44px green mark with 42px wordmark; in dark mode the mark and wordmark use the foreground colour.
 - Next metadata routes `/icon` and `/apple-icon` render 32px and 180px PNGs from the shared component, with 70% mark coverage. Apple applies device-specific corner masking.
 - The two exact icon paths are public in the authentication proxy. Other route protection is unchanged.
 

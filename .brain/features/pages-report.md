@@ -19,6 +19,11 @@ Insights and Settings. It reads `GET /v1/dashboard/pages` (see
   (visitor-day, the same unit as funnels), top 10 each with their share of
   visitor-days. Derived from existing rows with window functions; no session
   model, table or rollup was added.
+- The routes table is a Midday core table (`components/tables/pages`):
+  sticky Route column, client sort on every column, filter by route, a
+  Columns menu (prior-period views and visitors are hidden by default) and
+  CSV export. Entries and exits stay in their own lists because only the
+  top 10 of each are read.
 - Routes appear exactly as recorded. Events from before route templates
   (ADR 0012, SDK 0.3.0) may be raw paths such as `/orders/4812` or GND's
   `/other`; null routes show as "(no route)". No backfill.

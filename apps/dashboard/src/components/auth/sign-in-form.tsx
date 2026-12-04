@@ -1,6 +1,6 @@
 "use client";
 
-import { BrandMark, BrandWordmark, brandColor } from "@logly/ui/brand";
+import { BrandMark, BrandWordmark } from "@logly/ui/brand";
 import { Button } from "@logly/ui/button";
 import { Input } from "@logly/ui/input";
 import { Eye, EyeOff, KeyRound } from "lucide-react";
@@ -86,10 +86,7 @@ export function SignInForm() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
       <div className="w-full max-w-sm">
-        <div
-          className="mb-8 flex items-center justify-center gap-3"
-          style={{ color: brandColor }}
-        >
+        <div className="mb-8 flex items-center justify-center gap-3 text-brand dark:text-foreground">
           <BrandMark size={44} />
           <BrandWordmark className="text-[42px]" />
         </div>

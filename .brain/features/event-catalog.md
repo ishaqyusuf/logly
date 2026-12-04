@@ -27,6 +27,11 @@ adds notes for people and never renames, merges or deletes data.
   - naming hints: "Looks like `quote_opened` (differs by a suffix)".
 - Client-side filters (All, Active, Stale, Naming hints, Deprecated, Hidden)
   and search over names, descriptions and notes.
+- Rendered with the Midday core table (`components/tables/catalog`,
+  virtualized, 57px rows): sortable name, volume, change, first and last
+  seen; Columns menu. Rows show the description (or notes) on one line and a
+  warning icon whose label carries the naming hint. Admins open the edit
+  sheet from the row or its pencil button.
 - Admins (database mode) get an edit button per row opening a sheet:
   description (≤280), owner / notes (≤500), Deprecated, Hide from pickers.
   Non-admins see a note instead.
