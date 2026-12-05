@@ -113,8 +113,8 @@ export function createColumns({
     },
     {
       id: "count",
-      size: 110,
-      minSize: 90,
+      size: 130,
+      minSize: 110,
       meta: { headerLabel: "Volume", className: "justify-end text-right" },
       cell: ({ row }) => (
         <span className="font-medium tabular-nums">

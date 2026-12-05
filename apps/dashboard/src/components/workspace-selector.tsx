@@ -136,13 +136,13 @@ export function WorkspaceSelector({
           open && "bg-muted",
         )}
       >
-        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border border-border bg-background text-foreground">
+        <span className="hidden h-7 w-7 shrink-0 place-items-center rounded-sm border border-border bg-background text-foreground sm:grid">
           <Building2 className="h-3.5 w-3.5" />
         </span>
-        <span className="truncate text-muted-foreground">
+        <span className="hidden truncate text-muted-foreground sm:inline">
           {selectedOrganization?.name ?? "Choose team"}
         </span>
-        <span className="text-muted-foreground">/</span>
+        <span className="hidden text-muted-foreground sm:inline">/</span>
         <span className="truncate font-semibold text-foreground">
           {selectedProject?.name ?? "Choose project"}
         </span>

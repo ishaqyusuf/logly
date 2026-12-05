@@ -72,12 +72,12 @@ function Stat({
   extra?: React.ReactNode;
 }) {
   return (
-    <div className="min-w-0 border-t border-border px-4 py-3.5 first:border-t-0 sm:border-l sm:border-t-0 sm:first:border-l-0">
+    <div className="min-w-0 bg-background px-4 py-3.5">
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="mt-1.5 flex flex-wrap items-baseline gap-2 text-[22px] font-medium tracking-[-0.02em] tabular-nums">
+      <div className="mt-1.5 flex flex-wrap items-baseline gap-2 text-[22px] font-medium tracking-[-0.02em] tabular-nums">
         {value}
         {extra}
-      </p>
+      </div>
     </div>
   );
 }
@@ -281,7 +281,7 @@ export function ReportsView({
       {!settings.sending.enabled ? (
         <p className="border border-warning/30 bg-warning/10 px-4 py-2.5 text-xs text-warning">
           Email sending is off
-          {settings.sending.reason ? `: ${settings.sending.reason}` : ""}. You
+          {settings.sending.reason ? `. ${settings.sending.reason}` : ""}. You
           can still preview the report.
         </p>
       ) : null}
@@ -509,7 +509,7 @@ export function ReportsView({
         </fieldset>
       </section>
 
-      <div className="grid border border-border sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-px border border-border bg-border lg:grid-cols-4">
         <Stat
           label={`Visitors · ${cadenceWord}`}
           value={totals ? totals.visitors.toLocaleString() : "—"}

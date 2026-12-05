@@ -95,7 +95,8 @@ export function SearchMenu({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-9 min-w-0 flex-1 items-center gap-2.5 px-1 text-left text-[13px] text-muted-foreground transition-colors hover:text-foreground md:max-w-[420px]"
+        aria-label="Find anything"
+        className="flex h-9 w-9 shrink-0 items-center justify-center gap-2.5 text-left text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:w-auto sm:min-w-0 sm:flex-1 sm:shrink sm:justify-start sm:px-1 md:max-w-[420px]"
       >
         <Search className="h-4 w-4 shrink-0" />
         <span className="hidden truncate sm:inline">Find anything…</span>

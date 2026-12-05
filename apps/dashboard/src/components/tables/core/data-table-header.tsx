@@ -180,6 +180,15 @@ export function DataTableHeader<TData>({
               );
             })}
           </SortableContext>
+          {headerGroup.headers.filter((h) => isVisible(h.column.id)).at(-1)
+            ?.column.id !== "actions" && (
+            // Without an actions column, an empty cell carries the header
+            // border to the right edge of the card.
+            <TableHead
+              aria-hidden
+              className="h-full flex-1 border-t border-border p-0"
+            />
+          )}
         </TableRow>
       ))}
     </TableHeader>

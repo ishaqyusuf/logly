@@ -149,8 +149,8 @@ export function EventAnalytics({
         <EventRangeFilter />
       </div>
       <div className="grid gap-4 xl:grid-cols-[280px_minmax(0,1.4fr)_minmax(280px,.8fr)]">
-        <section className="bg-primary p-5 text-primary-foreground">
-          <div className="flex items-center justify-between text-positive">
+        <section className="border bg-background p-5">
+          <div className="flex items-center justify-between text-muted-foreground">
             <span className="text-xs font-medium uppercase tracking-[0.12em]">
               Filtered total
             </span>
@@ -159,13 +159,11 @@ export function EventAnalytics({
           <p className="mt-8 text-4xl font-medium tracking-[-0.05em] tabular-nums">
             {summary.totalEvents.toLocaleString()}
           </p>
-          <p className="mt-2 text-sm text-primary-foreground/60">
+          <p className="mt-2 text-sm text-muted-foreground">
             events in {projectName}
           </p>
-          <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-4 text-xs">
-            <span className="text-primary-foreground/50">
-              Unique event names
-            </span>
+          <div className="mt-8 flex items-center justify-between border-t border-border pt-4 text-xs">
+            <span className="text-muted-foreground">Unique event names</span>
             <span>{summary.uniqueEventNames}</span>
           </div>
         </section>

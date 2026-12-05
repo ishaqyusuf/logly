@@ -114,8 +114,8 @@ export const columns: ColumnDef<AppVersionRow>[] = [
   },
   {
     id: "platforms",
-    size: 130,
-    minSize: 110,
+    size: 150,
+    minSize: 130,
     meta: { headerLabel: "iOS · Android", className: "justify-end text-right" },
     cell: ({ row }) => (
       <span className="tabular-nums text-muted-foreground">

@@ -106,6 +106,14 @@ function VirtualRowInner<TData>({
           </TableCell>
         );
       })}
+      {lastCellId !== "actions" && (
+        // Without an actions column, an empty cell carries the row border to
+        // the right edge of the card.
+        <TableCell
+          aria-hidden
+          className="h-full flex-1 border-b border-border p-0"
+        />
+      )}
     </TableRow>
   );
 }
