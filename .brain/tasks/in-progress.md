@@ -18,9 +18,13 @@
   `build:dashboard` pass. No authenticated route changed rendering mode
   (all `ƒ`, as before); client chunks 2.5 MB across 38 files. The portfolio
   read was run against local data (17–54 ms).
-- Browser QA so far: sign-in at desktop and 375px, light and dark, no console
-  errors. Authenticated pages still need a visual pass with an operator
-  session; creating a local QA operator was refused by the permission check.
+- Browser QA (2026-12-05, operator session on `https://logly.localhost`):
+  sign-in, Overview, Events, Pages, Versions, Catalog with the edit sheet,
+  Reports with the email preview, the shell, search and mobile menu, at
+  desktop and 390px in dark and light. Fixes from that pass are in `7335043`
+  (Reports hydration error, table rows reaching the card edge without an
+  actions column, phone header, Events total card); no console errors after.
+  Workshop implementation recorded against the 02 Ledger pick.
 - Follow-ups: an hourly scheduler (Vercel Pro or an external trigger) for
   exact send hours; a retention job for `analytics_report_sends`; a daily
   rollup if monthly portfolio reads slow down at production volume.
